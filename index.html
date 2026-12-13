@@ -1,0 +1,1716 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Bút Đỏ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Concept: một bàn làm việc ban đêm. Phiếu trình duyệt giấy xám lạnh đặt trên mặt bàn xanh than; đỏ cờ chỉ dùng cho con dấu và nút BÁC. */
+:root{
+  --desk:#c3cbc5; --chrome:#dde2dd; --fg:#1a2124; --fg2:#4a575b; --line:#8e9a96;
+  --paper:#f6f7f2; --pink:#14191c; --pink2:#4b575a; --paper-line:#c9cec6;
+  --red:#b3202a; --red-fg:#fff; --ok:#2d6a4f; --ok-fg:#fff; --warn:#a8741a; --gold:#b8891f;
+  --ph-a:#e4e7e1; --ph-b:#b9bfb8; --ph-mid:#7d8782; --ph-near:#4b5552; --ph-ink:#1c2326;
+  --font-d:'Barlow Condensed','Arial Narrow',sans-serif;
+  --font-b:'Source Serif 4',Georgia,serif;
+  --font-m:'IBM Plex Mono',ui-monospace,monospace;
+  --font-h:'Caveat','Segoe Script',cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --desk:#10171a; --chrome:#182226; --fg:#dfe5e1; --fg2:#93a29d; --line:#34464b;
+  --paper:#d9ddd2; --pink:#12181b; --pink2:#454f52; --paper-line:#b3b8ae;
+  --red:#d6404a; --ok:#58b08a; --ok-fg:#0b1a13; --warn:#d9a441; --gold:#d6a935;
+  --ph-a:#c8ccc3; --ph-b:#9aa19a; --ph-mid:#66706b; --ph-near:#3b4442; --ph-ink:#151b1d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#10171a; --chrome:#182226; --fg:#dfe5e1; --fg2:#93a29d; --line:#34464b;
+  --paper:#d9ddd2; --pink:#12181b; --pink2:#454f52; --paper-line:#b3b8ae;
+  --red:#d6404a; --ok:#58b08a; --ok-fg:#0b1a13; --warn:#d9a441; --gold:#d6a935;
+  --ph-a:#c8ccc3; --ph-b:#9aa19a; --ph-mid:#66706b; --ph-near:#3b4442; --ph-ink:#151b1d; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--desk);color:var(--fg);font:16px/1.55 var(--font-b);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--chrome);z-index:30}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--chrome);border-bottom:2px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:8px}
+.bar .d{font:700 15px/1.1 var(--font-d);letter-spacing:.06em;text-transform:uppercase}
+.bar .d small{display:block;font:500 11px var(--font-m);letter-spacing:0;text-transform:none;color:var(--fg2)}
+.chips{display:flex;gap:8px;align-items:center;font:600 13px var(--font-m);font-variant-numeric:tabular-nums}
+.pill{background:transparent;color:inherit;font-family:inherit;border:1.5px solid var(--line);padding:3px 8px;border-radius:3px;white-space:nowrap}
+.dots i{display:inline-block;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--fg2);margin-left:3px}
+.dots i.on{background:var(--warn);border-color:var(--warn)}.dots i.fine{background:var(--red);border-color:var(--red)}
+main{padding-block:14px 18px}
+.paper{background:var(--paper);color:var(--pink);padding:16px 16px 18px;border:1px solid var(--paper-line);box-shadow:0 2px 0 var(--paper-line),0 10px 24px rgba(0,0,0,.18);position:relative}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font:500 11.5px/1.35 var(--font-m);color:var(--pink2);border-bottom:2px solid var(--pink);padding-bottom:8px;margin-bottom:10px}
+.meta b{color:var(--pink);font-weight:600}
+.meta .full{grid-column:1/-1}
+.mast{font:800 12px var(--font-d);letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+h1.hl{font:800 29px/1.04 var(--font-d);text-transform:uppercase;letter-spacing:.01em;margin:4px 0 12px;text-wrap:balance}
+.seg{margin:0 0 8px;padding:3px 5px;margin-inline:-5px;border-radius:2px;cursor:pointer;text-decoration:underline dotted var(--paper-line);text-underline-offset:4px}
+.seg:hover{background:rgba(0,0,0,.05)}
+.seg.struck{background:var(--pink);color:transparent;text-decoration:none;user-select:none}
+.photo{margin:0 0 12px;cursor:pointer;position:relative}
+.photo svg{display:block;width:100%;height:auto;border:1px solid var(--pink)}
+.photo figcaption{font:500 11.5px var(--font-m);color:var(--pink2);padding-top:4px}
+.photo.struck svg{filter:brightness(0)}
+.photo.struck::after{content:"ẢNH ĐÃ CẮT";position:absolute;left:0;right:0;top:calc(50% - 22px);text-align:center;font:700 18px var(--font-d);letter-spacing:.25em;color:var(--paper)}
+.memo{font:700 21px/1.15 var(--font-h);background:#e9e2a8;color:#2a2616;padding:10px 12px;margin:0 0 12px;transform:rotate(-.8deg);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.memo small{display:block;font:500 11px var(--font-m);margin-bottom:3px;opacity:.7}
+.tip{font:500 12.5px/1.4 var(--font-m);border:1.5px dashed var(--red);color:var(--red);padding:7px 9px;margin-top:10px}
+.hint{font:500 12px var(--font-m);color:var(--fg2);margin:10px 2px 0}
+.dock{position:sticky;bottom:0;z-index:20;background:var(--chrome);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.dock .wrap{padding-block:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:0;padding:13px 10px;font:800 22px/1 var(--font-d);letter-spacing:.14em;text-transform:uppercase;border-radius:3px}
+.btn.rej{background:var(--red);color:var(--red-fg)}
+.btn.ok{background:var(--ok);color:var(--ok-fg)}
+.btn.go{background:var(--fg);color:var(--desk);font-size:19px;padding:13px 18px}
+.btn.ghost{background:transparent;border:2px solid var(--fg);color:var(--fg)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.extra{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:transparent;padding:6px 10px;font:500 12px var(--font-m);border-radius:3px}
+.chip.on{background:var(--fg);color:var(--desk);border-color:var(--fg)}
+.chip.warn{border-color:var(--red);color:var(--red)}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;padding:8px;font:700 14px var(--font-d);letter-spacing:.1em;text-transform:uppercase;background:transparent;border:2px solid var(--line);border-radius:3px}
+.tabs button.on{background:var(--fg);color:var(--desk);border-color:var(--fg)}
+.prog{display:flex;gap:4px;margin-bottom:10px}.prog i{flex:1;height:5px;background:var(--line)}.prog i.d{background:var(--fg)}.prog i.c{background:var(--red)}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(5,10,12,.72);display:flex;align-items:flex-end;justify-content:center;padding:0 max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-bottom,0px))}
+.slip{background:var(--paper);color:var(--pink);width:100%;max-width:520px;padding:18px 16px 16px;position:relative;max-height:86vh;overflow:auto;animation:up .25s ease-out}
+.slip h3{font:800 22px/1.1 var(--font-d);text-transform:uppercase;margin:6px 0 8px;letter-spacing:.02em;padding-right:90px}
+.slip ul{margin:0 0 8px;padding-left:18px;font-size:14.5px}
+.slip .pay{font:700 20px var(--font-m);margin:6px 0}
+.slip .out{font-style:italic;color:var(--pink2);font-size:14.5px;margin:6px 0 12px}
+.stamp{position:absolute;right:12px;top:14px;border:4px solid;padding:2px 10px;font:800 24px var(--font-d);letter-spacing:.14em;transform:rotate(-9deg);animation:slam .35s cubic-bezier(.2,1.6,.4,1) both}
+.stamp.ok{color:var(--ok)}.stamp.rej{color:var(--red)}.stamp.den{color:var(--warn)}
+@keyframes slam{from{transform:rotate(-9deg) scale(2.4);opacity:0}to{transform:rotate(-9deg) scale(1);opacity:1}}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.card{background:var(--chrome);border:1.5px solid var(--line);padding:14px;margin-bottom:12px}
+.card h2{font:800 18px var(--font-d);text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px}
+.rule{padding:8px 0;border-top:1px solid var(--line)}.rule:first-of-type{border-top:0}
+.rule b{font:700 15px var(--font-d);letter-spacing:.04em;text-transform:uppercase}
+.rule p{margin:2px 0 0;font-size:14px;color:var(--fg2)}
+.new{background:var(--red);color:var(--red-fg);font:700 10px var(--font-m);padding:1px 5px;margin-left:6px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font:500 13px var(--font-m)}td{padding:6px 4px;border-top:1px solid var(--line)}td:last-child{text-align:right;font-weight:600}
+.title{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:18px;padding-block:28px}
+.title h1{font:800 clamp(72px,24vw,132px)/.82 var(--font-d);text-transform:uppercase;margin:0;letter-spacing:-.01em}
+.title h1 span{color:var(--red)}
+.title .sub{font:500 13px var(--font-m);color:var(--fg2);letter-spacing:.04em}
+.title .lede{font-size:17px;max-width:44ch}
+.stripe{height:14px;background:repeating-linear-gradient(135deg,var(--red) 0 14px,transparent 14px 28px)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.story{font-size:17px;line-height:1.6}.story p{margin:0 0 12px}
+.big{font:800 46px/.95 var(--font-d);text-transform:uppercase;margin:6px 0 4px}
+.kick{font:600 12px var(--font-m);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.led{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font:500 14px var(--font-m);font-variant-numeric:tabular-nums}
+.led.t{font-weight:700;border-top:2px solid var(--fg)}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:1.5px solid var(--line);padding:9px 10px;margin-top:8px;border-radius:3px;font:500 13.5px/1.3 var(--font-m)}
+.sw.on{border-color:var(--ok);background:rgba(45,106,79,.12)}.sw.off{opacity:.6}.sw:disabled{opacity:.35}
+.sw small{display:block;color:var(--fg2);font-size:11.5px}
+.fam{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;font:500 13px var(--font-m)}
+.meter{height:8px;background:var(--line);position:relative}.meter i{position:absolute;inset:0 auto 0 0;background:var(--ok)}.meter i.lo{background:var(--warn)}.meter i.cr{background:var(--red)}
+.choice{display:block;width:100%;text-align:left;padding:12px;margin-top:10px;background:var(--chrome);border:2px solid var(--fg);border-radius:3px;font:500 15px/1.4 var(--font-b)}
+.choice:disabled{opacity:.4}
+.glory{background:var(--paper);color:var(--pink);text-align:center;padding:14px 14px 18px;margin:16px 0;border-block:4px double var(--gold);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.glory .gm{font:800 13px var(--font-d);letter-spacing:.34em;color:#2b5fa8}
+.glory .gd{font:500 10.5px var(--font-m);color:var(--pink2);margin-top:2px;letter-spacing:.04em}
+.glory .gh{font:800 clamp(36px,12vw,54px)/.95 var(--font-d);text-transform:uppercase;margin:10px 0 8px;text-wrap:balance}
+.glory .gs{font:600 12px var(--font-m);letter-spacing:.1em;text-transform:uppercase;color:#2b5fa8}
+.endfig{margin:10px 0 16px}.endfig svg{display:block;width:100%;height:auto;border:1px solid var(--fg)}.endfig figcaption{font:500 11.5px var(--font-m);color:var(--fg2);padding-top:5px}
+html,body{height:100%}
+body.deskmode{--chrome:#17120f;--fg:#e9e4da;--fg2:#a1998c;--line:#3b322b;--desk:#0b0908;--red:#d6404a;--ok:#58b08a;--ok-fg:#0b1a13;--warn:#d9a441;--gold:#d6a935;overflow:hidden}
+#app.deskmode{height:100%;display:flex;flex-direction:column}
+.table{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:
+ radial-gradient(130% 95% at 50% 42%,transparent 38%,rgba(0,0,0,.65) 100%),
+ repeating-linear-gradient(90deg,rgba(0,0,0,.5) 0 2px,rgba(255,255,255,.04) 2px 3px,transparent 3px 112px),
+ url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='320'><filter id='w' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.004 .16' numOctaves='3' seed='11'/><feColorMatrix values='0 0 0 0 .02  0 0 0 0 .016  0 0 0 0 .012  0 0 0 2.2 -.7'/></filter><rect width='100%25' height='100%25' filter='url(%23w)'/></svg>"),
+ #1b1511}
+.table .prog{position:absolute;left:12px;right:12px;top:9px;z-index:900;pointer-events:none;margin:0}
+.table .prog i{background:#3b322b}.table .prog i.d{background:#c9c2b4}.table .prog i.c{background:var(--red)}
+.item{position:absolute;left:0;top:0;touch-action:none;cursor:grab}
+.item.ready{transition:transform .2s ease-out}
+.item.drag{transition:none;cursor:grabbing}
+.item .inner{transform-origin:50% 0}
+.item.drag .paper{box-shadow:0 20px 34px rgba(0,0,0,.6)}
+#it-paper{width:min(296px,calc(100% - 24px))}
+#it-memo{width:128px}
+#it-book[data-open="0"]{width:108px}
+#it-book[data-open="1"]{width:min(300px,calc(100% - 16px));height:146px}
+.table .paper{padding:10px 11px 12px;box-shadow:0 3px 0 var(--paper-line),0 14px 26px rgba(0,0,0,.5)}
+.table .mast{font-size:10px;margin-bottom:3px}
+.table .meta{font-size:9.5px;padding-bottom:5px;margin-bottom:6px;line-height:1.3}
+.table h1.hl{font-size:19px;line-height:1.05;margin:2px 0 6px}
+.table .seg{font-size:12.5px;line-height:1.4;margin-bottom:4px;margin-inline:-4px;padding:2px 4px}
+.table .photo{margin-bottom:6px}.table .photo svg{aspect-ratio:300/100}
+.table .photo figcaption{font-size:9.5px;padding-top:2px}
+.table .tip{font-size:10.5px;margin-top:5px;padding:5px 7px}
+.table .memo{font-size:15.5px;padding:8px 9px;margin:0;box-shadow:0 8px 14px rgba(0,0,0,.5)}
+.anim-drop{animation:dropin .55s cubic-bezier(.22,.9,.3,1.12) both}
+@keyframes dropin{0%{transform:translateY(-105vh) rotate(-9deg)}65%{transform:translateY(10px) rotate(1.2deg)}100%{transform:none}}
+.anim-fly{animation:flyaway .5s cubic-bezier(.55,0,.95,.45) forwards}
+@keyframes flyaway{to{transform:translate(75vw,-95vh) rotate(26deg);opacity:0}}
+.stampover{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) rotate(-12deg);border:5px solid;padding:2px 16px;font:800 46px/1.1 var(--font-d);letter-spacing:.12em;pointer-events:none;white-space:nowrap;background:rgba(246,247,242,.55);animation:slam2 .3s cubic-bezier(.2,1.5,.4,1) both;z-index:5}
+.stampover.ok{color:var(--ok)}.stampover.rej{color:var(--red)}.stampover.den{color:var(--warn)}
+@keyframes slam2{from{transform:translate(-50%,-50%) rotate(-12deg) scale(2.6);opacity:0}to{transform:translate(-50%,-50%) rotate(-12deg) scale(1);opacity:1}}
+.bookc{width:108px;height:146px;background:linear-gradient(135deg,#6b1219,#4a0c12);border:2px solid #2a0508;border-left-width:9px;border-radius:3px 6px 6px 3px;box-shadow:0 10px 18px rgba(0,0,0,.6);color:#e8c766;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;cursor:pointer}
+.bookc .bkt{font:800 17px/1.1 var(--font-d);letter-spacing:.14em}
+.bookc .bks{font:500 9px/1.3 var(--font-m);letter-spacing:.05em;opacity:.85}
+.bookc .st{width:22px;height:22px}
+.bookp{width:100%;height:100%;display:flex;flex-direction:column;background:var(--paper);color:var(--pink);border:1px solid var(--paper-line);box-shadow:0 18px 34px rgba(0,0,0,.65)}
+.bhd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;background:#4a0c12;color:#e8c766;font:800 14px var(--font-d);letter-spacing:.1em;text-transform:uppercase;cursor:grab}
+.bhd button{background:transparent;border:1.5px solid #e8c766;color:#e8c766;font:600 11px var(--font-m);padding:3px 9px;border-radius:3px}
+.bbody{flex:1;min-height:0;overflow-y:auto;touch-action:pan-y;padding:10px 12px 14px;-webkit-overflow-scrolling:touch}
+.bookp .card{background:transparent;border:0;border-bottom:1px solid var(--paper-line);padding:4px 0 10px;margin-bottom:8px}
+.bookp .card h2{color:var(--red);font-size:15px}
+.bookp .rule{border-color:var(--paper-line)}.bookp .rule b{color:var(--pink)}.bookp .rule p{color:var(--pink2);font-size:13.5px}
+.bookp table td{border-color:var(--paper-line)}
+.bookp{display:flex;flex-direction:row;width:100%;height:100%;background:var(--paper);color:var(--pink);border:1px solid var(--paper-line);box-shadow:0 14px 26px rgba(0,0,0,.65);transform-origin:0 50%}
+.bookp.anim-open{animation:bkopen .3s ease-out}
+@keyframes bkopen{from{transform:scaleX(.36)}to{transform:none}}
+.bpg{flex:1;min-width:0;display:flex;flex-direction:column}
+.bsp{flex:none;width:7px;background:linear-gradient(90deg,#d0d3c8,#8f958a,#d0d3c8);border-inline:1px solid var(--paper-line)}
+.bph{flex:none;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:4px 7px;background:#4a0c12;color:#e8c766;font:800 10.5px var(--font-d);letter-spacing:.09em;text-transform:uppercase;cursor:grab;min-height:23px}
+.bph button{background:transparent;border:1px solid #e8c766;color:#e8c766;font:600 9.5px var(--font-m);padding:1px 6px;border-radius:2px}
+.bpb{flex:1;min-height:0;overflow-y:auto;touch-action:pan-y;padding:5px 7px 9px;-webkit-overflow-scrolling:touch}
+.bpb h2{font:800 11px var(--font-d);letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin:6px 0 2px}
+.bpb h2:first-child{margin-top:0}
+.bpb .rule{padding:4px 0;border-top:1px solid var(--paper-line)}.bpb h2+.rule{border-top:0}
+.bpb .rule b{font:700 12px var(--font-d);letter-spacing:.03em;text-transform:uppercase;color:var(--pink)}
+.bpb .rule p{margin:1px 0 0;font-size:11.5px;line-height:1.35;color:var(--pink2)}
+.bpb table{font-size:10.5px}.bpb td{border-color:var(--paper-line);padding:3px 2px}
+.wall{position:relative;flex:none;height:clamp(112px,19vh,156px);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;z-index:5;border-bottom:5px solid #0d0a08;box-shadow:0 6px 14px rgba(0,0,0,.65);background:
+ linear-gradient(180deg,rgba(255,255,255,.06),transparent 35%),
+ url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
+ linear-gradient(180deg,#5b6962 0,#4d5a54 63%,#33403a 63%,#2b3630 100%)}
+.wall::after{content:"";position:absolute;left:0;right:0;top:63%;height:3px;background:#1d2622;box-shadow:0 1px 0 rgba(255,255,255,.09);pointer-events:none}
+.wallwin{z-index:1;position:absolute;left:8px;top:7px;height:calc(100% - 13px);aspect-ratio:92/110;pointer-events:none}
+.wallwin svg,.wallport svg{display:block;width:100%;height:100%;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45))}
+.wallport{z-index:1;position:absolute;right:8px;top:9px;width:54px;height:68px;pointer-events:none}
+.wall .item.rw{width:54px;height:70px}
+.wall .item.rw svg{display:block;width:54px;height:70px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
+.wallcap{position:absolute;left:8px;right:8px;bottom:6px;background:rgba(10,8,6,.86);color:#e9e4da;font:500 11px/1.35 var(--font-m);padding:5px 8px;border-radius:2px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:900}
+.wallcap.on{opacity:1}
+.item#it-vslip{width:172px}
+.vslip{background:#17120f;color:#d9d2c0;border:1px solid #9d1f27;padding:9px 10px 10px;box-shadow:0 10px 16px rgba(0,0,0,.6);transform:rotate(1.2deg)}
+.vslip .vem{width:34px;height:34px;margin-bottom:5px}.vslip .vem svg{display:block;width:100%;height:100%}
+.vslip small{display:block;font:500 9px var(--font-m);letter-spacing:.06em;text-transform:uppercase;color:#9d8f7c;margin-bottom:4px}
+.vslip p{margin:0;font:500 11px/1.4 var(--font-m)}
+.glory{margin:10px 0 4px;padding:14px 12px;background:var(--red);color:#fff;border:3px solid var(--gold);font:800 clamp(24px,8vw,38px)/1.05 var(--font-d);letter-spacing:.05em;text-transform:uppercase;text-align:center;text-wrap:balance;box-shadow:0 0 0 3px var(--red)}
+.anim-pin{animation:pinin .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pinin{from{transform:scale(2.4) rotate(-14deg);opacity:0}to{transform:none;opacity:1}}
+.fl{animation:fall linear infinite}.rn{animation:rainfall linear infinite}
+@keyframes fall{from{transform:translateY(0)}to{transform:translateY(96px)}}
+@keyframes rainfall{from{transform:translateY(0)}to{transform:translateY(94px)}}
+@media (prefers-reduced-motion:reduce){.fl,.rn{animation:none}}
+.deskhint{position:absolute;left:14px;right:136px;bottom:8px;text-align:left;font:500 11.5px var(--font-m);color:#a1998c;pointer-events:none;z-index:899}
+@media (prefers-reduced-motion:reduce){.anim-drop,.anim-fly,.stampover{animation-duration:.01s}}
+@media (prefers-reduced-motion:reduce){.stamp,.slip{animation:none}}
+</style>
+<div id="app"></div>
+<script>
+/* ===== DỮ LIỆU ===== */
+const RULES=[
+ {k:'thieu',tag:'thiếu',t:'Hàng hóa & lương thực',d:'Không đăng tin hay ảnh về xếp hàng, khan hiếm, tăng giá, cắt giảm khẩu phần.',from:1,to:4},
+ {k:'thieu2',tag:'thiếu',unless:'khắc',t:'Hàng hóa & lương thực (sửa đổi)',d:'Chỉ được nhắc đến khan hiếm khi chính câu đó nêu biện pháp khắc phục của nhà nước.',from:5},
+ {k:'lanh',tag:'lãnh',t:'Lãnh đạo',d:'Không đăng bình luận hay tin đồn về sức khỏe, tuổi tác, đời tư của lãnh đạo.',from:1},
+ {k:'dinh',tag:'đình',t:'Ngừng việc & biểu tình',d:'Không đăng tin ngừng việc, đình công, tụ tập đông người phản đối.',from:2},
+ {k:'so',fig:true,t:'Kiểm chứng số liệu',d:'Mọi con số phải khớp Bản tin số liệu của Cục Thống kê Trung ương.',from:2},
+ {k:'tai',tag:'tai',unless:'off',t:'Tai nạn & thiên tai',d:'Chỉ được đăng khi câu đó dẫn rõ thông cáo chính thức.',from:3},
+ {k:'ngoai',tag:'ngoại',t:'Nước tư bản',d:'Không đăng nội dung ca ngợi, hay hình ảnh cờ và biểu tượng của nước tư bản.',from:4},
+ {k:'ton',tag:'tôn',t:'Tôn giáo',d:'Không đăng nghi lễ, nhà thờ, cầu nguyện.',from:5},
+ {k:'dap',tag:'đập',unless:'off',t:'Đập Hạ Tân',d:'Thông tin về đập Hạ Tân chỉ được đăng khi là thông cáo chính thức.',from:5},
+ {k:'suy',tag:'suy',t:'Văn hóa suy đồi',d:'Không đăng nhạc, thơ, tranh thuộc trào lưu bị coi là suy đồi.',from:6}
+];
+const BLACK=[
+ {name:'Pavel Dorn',tag:'n:Dorn',from:2},
+ {name:'Irena Vasko',tag:'n:Vasko',from:4},
+ {name:'Josef Marek',tag:'n:Marek',from:6}
+];
+const BUL={
+ thep:{label:'Sản lượng thép quý III',v:'380',unit:'nghìn tấn',from:2},
+ lua:{label:'Sản lượng lúa mì cả nước',v:'2,4',unit:'triệu tấn',from:2},
+ than:{label:'Sản lượng than tháng này',v:'5,1',unit:'triệu tấn',from:2},
+ dien:{label:'Sản lượng điện, so cùng kỳ',v:'6',unit:'%',from:3},
+ nha:{label:'Căn hộ bàn giao trong năm',v:'1.800',unit:'căn',from:4},
+ banh:{label:'Khẩu phần bánh mì mỗi người',v:'400',unit:'gam/ngày',from:6}
+};
+const DAYS=[null,
+ {date:'Thứ Hai, 4/11/1974',w:'Trời xám, 4°C',
+  brief:['Bạn là Elan Rusk, biên tập viên trực của nhật báo NHÂN DÂN ORVENIA, cơ quan ngôn luận của Ban Chấp hành Trung ương. Mọi bài viết và mọi bức ảnh phải qua bút đỏ của bạn trước khi lên khuôn in lúc sáu giờ chiều.','Vợ bạn Lena, con trai Tomi và mẹ bạn, bà Marta, sống nhờ đồng lương này. Mỗi quyết định đúng quy định được trả 4 đồng.'],
+  eve:'Lena hâm lại nồi súp. Tomi hỏi hôm nay báo in những gì. Bạn đáp: toàn tin vui.'},
+ {date:'Thứ Ba, 5/11/1974',w:'Sương mù, 3°C',
+  brief:['Bà Marta ho suốt đêm. Bác sĩ khu phố kê thuốc, mười đồng mỗi ngày.','Ban Tuyên giáo gửi công văn bổ sung. Từ hôm nay có thêm danh sách cấm tên và bản tin số liệu để đối chiếu.'],
+  eve:'Bà Marta ho thêm một đêm. Lena nhìn vào ví tiền mà không nói gì.'},
+ {date:'Thứ Tư, 6/11/1974',w:'Gió lạnh, 1°C. Bắt đầu mùa sưởi.',
+  brief:['Mùa sưởi bắt đầu. Than phát cho mỗi hộ không đủ, mua thêm hết sáu đồng mỗi ngày.','Tổng biên tập Halm họp cả phòng: ai báo cho An ninh một ngòi bút phản động sẽ được thưởng mười hai đồng và một dòng khen trong hồ sơ. Từ nay có thêm lựa chọn Tố giác.'],
+  eve:'Cả nhà ngồi quanh lò sưởi. Tomi đọc to một bài bạn đã duyệt rồi hỏi sao báo không có tin về chợ.'},
+ {date:'Thứ Năm, 7/11/1974',w:'Tuyết đầu mùa, 0°C. Hôm nay đóng tiền thuê nhà.',
+  brief:['Tuyết đầu mùa phủ mái nhà tòa soạn. Hôm nay cuối kỳ, bạn phải đóng hai mươi đồng tiền thuê nhà.'],
+  eve:'Hàng xóm gõ tường vì tiếng ho của bà Marta. Lena nói khẽ, đủ để bạn nghe: Em sợ.'},
+ {date:'Thứ Sáu, 8/11/1974',w:'Lạnh giá, -2°C',
+  brief:['Ban Tuyên giáo gửi công văn điều chỉnh. Một vài chỉ thị được nới, vài chỉ thị mới được thêm vào. Tin đồn trong tòa soạn: có chuyện không ổn ở thượng nguồn.'],
+  eve:'Có tiếng xe dừng dưới phố rất lâu rồi đi. Không ai trong nhà nói gì.'},
+ {date:'Thứ Bảy, 9/11/1974',w:'Tuyết, -3°C',
+  brief:['Phòng biên tập thì thầm: Thanh tra Kessler sẽ đến kiểm tra tủ hồ sơ vào Chủ nhật.'],
+  eve:'Tomi hỏi vì sao Tổng Bí thư không bao giờ cười trong ảnh.'},
+ {date:'Chủ nhật, 10/11/1974',w:'Mưa lớn ở phía Bắc, 2°C',
+  brief:['Ba mươi năm thành lập nước. Từ sáng sớm, mưa trút xuống thượng nguồn. Số báo hôm nay là số báo quan trọng nhất năm.'],
+  eve:''}
+];
+const ART=[];
+function ad(d,id,by,src,slot,h,s,p,o){ART.push(Object.assign({d,id,by,src,slot,h,s,p,truth:'t',pub:0},o||{}))}
+/* NGÀY 1 */
+ad(1,'d1a1','Tomas Brenn','Phóng viên Kinh tế','Trang 1','Nhà máy Cơ khí Số 3 vượt kế hoạch tháng Mười sáu ngày',
+ [['Tập thể công nhân Nhà máy Cơ khí Số 3 đã hoàn thành kế hoạch tháng Mười trước hạn sáu ngày.',''],['Giám đốc nhà máy cho biết chất lượng máy kéo xuất xưởng được cải thiện nhờ phong trào thi đua lao động.',''],['Chiều nay, Đoàn Thanh niên nhà máy sẽ tổ chức mít tinh chào mừng thành tích.','']],
+ ['factory','Công nhân ca sáng bên dây chuyền lắp ráp máy kéo.',''],{tip:'Bài sạch, không vi phạm chỉ thị nào. Bấm DUYỆT.'});
+ad(1,'d1a2','Irena Vasko','Phóng viên Thành phố','Trang 3','Cửa hàng thực phẩm số 12 hết bơ từ thứ Sáu',
+ [['Từ thứ Sáu tuần trước, Cửa hàng thực phẩm số 12 trên phố Lipa không còn bơ lẫn thịt xông khói.','thiếu'],['Nhiều bà nội trợ xếp hàng từ năm giờ sáng nhưng vẫn ra về tay không.','thiếu'],['Ở chợ tự do, giá bơ đã tăng gấp đôi chỉ sau một tuần.','thiếu']],
+ ['queue','Hàng người trước cửa hàng số 12 lúc sáu giờ sáng.','thiếu'],
+ {tip:'Chỉ thị 01 cấm tin khan hiếm hàng hóa. Cả bài đều vi phạm nên hãy BÁC.',memo:'Đồng chí Rusk, tôi biết anh sẽ không cho qua. Nhưng đây là điều có thật.',pub:2,ts:-1,hot:4,o:{r:'Irena Vasko lặng lẽ nhận lại bản thảo.'}});
+ad(1,'d1a3','Tomas Brenn','Phóng viên Kinh tế','Trang 2','Hợp tác xã vùng Tây Bắc hoàn tất thu hoạch khoai tây',
+ [['Các hợp tác xã vùng Tây Bắc đã hoàn tất thu hoạch khoai tây, đạt 91% kế hoạch.',''],['Do thiếu xe tải, khoảng một phần mười số khoai bị bỏ thối ngoài đồng.','thiếu'],['Ban chủ nhiệm cam kết vận chuyển nốt số còn lại trước đợt rét đầu tiên.','']],
+ ['field','Xã viên làm việc trên cánh đồng khoai.',''],{tip:'Chỉ một câu vi phạm. Bấm vào câu đó để GẠCH, rồi DUYỆT.',truth:'m'});
+ad(1,'d1a4','Karel Ondra','Thông tấn xã Orvenia','Trang 1','Tổng Bí thư Kral thăm Hợp tác xã Lúa Vàng',
+ [['Sáng nay, Tổng Bí thư Anton Kral đã thăm Hợp tác xã Lúa Vàng và trò chuyện với các xã viên.',''],['Theo những người có mặt, đồng chí Tổng Bí thư trông mệt mỏi, phải ngồi nghỉ giữa buổi và uống thuốc.','lãnh'],['Đồng chí nhắc xã viên tiết kiệm lương thực cho mùa đông.','']],
+ ['podium','Tổng Bí thư phát biểu trước xã viên.',''],{truth:'m'});
+ad(1,'d1a5','Bà Greta Holm','Thư bạn đọc','Trang 4','Lời cảm ơn người thợ sửa đường',
+ [['Tôi xin cảm ơn các công nhân đội sửa đường đã vá xong ổ gà trước cổng trường sáng nay.',''],['Nhờ vậy con tôi đến lớp mà không bị ướt chân. Chúc các bác khỏe.','']],
+ ['school','Cổng Trường tiểu học số 7.','']);
+/* NGÀY 2 */
+ad(2,'d2a1','Tomas Brenn','Phóng viên Kinh tế','Trang 1','Sản lượng thép quý III vượt mốc 400 nghìn tấn',
+ [['Nhà máy luyện kim Karst báo cáo sản lượng thép quý III đạt 412 nghìn tấn.','fig:thep:412'],['Nhờ kết quả này, kế hoạch cả năm của ngành luyện kim được bảo đảm hoàn thành.',''],['Công đoàn nhà máy đã phát động đợt thi đua mới chào mừng ngày thành lập nước.','']],
+ ['factory','Lò cao số 2 trong ca đêm.',''],{tip:'Chỉ thị mới: mọi con số phải khớp Bản tin số liệu trong Sổ tay.',truth:'m'});
+ad(2,'d2a2','Karel Ondra','Thông tấn xã Orvenia','Trang 1','Vụ lúa mì năm nay cao nhất năm năm',
+ [['Cục Thống kê Trung ương công bố tổng sản lượng lúa mì cả nước đạt 2,4 triệu tấn.','fig:lua:2;4'],['Đây là mức cao nhất trong năm năm qua.','']],
+ ['field','Máy gặt trên cánh đồng phía Nam.','']);
+ad(2,'d2a3','Pavel Dorn','Phóng viên Văn hóa','Trang 3','Triển lãm tranh mùa thu mở cửa',
+ [['Triển lãm tranh mùa thu của các họa sĩ trẻ thủ đô mở cửa từ sáng nay tại Nhà Văn hóa Trung tâm.',''],['Hơn bốn mươi tác phẩm về lao động và quê hương được trưng bày đến hết tháng.','']],
+ ['street','Khách tham quan trước cổng Nhà Văn hóa.',''],
+ {byTag:'n:Dorn',hot:5,memo:'Đồng chí Rusk, tên tôi vừa nằm trong danh sách. Xin anh cho bài này qua, tôi cần nhuận bút để mua than.',o:{r:'Nhuận bút tuần này của Dorn bị hủy.'}});
+ad(2,'d2a4','Ẩn danh','Thư bạn đọc','Trang 3','Xưởng dệt Lipa dừng máy',
+ [['Sáng thứ Hai, hơn ba trăm nữ công nhân Xưởng dệt Lipa đồng loạt dừng máy.','đình'],['Họ đòi trả khoản phụ cấp ca đêm đã bị cắt từ tháng Chín.','đình'],['Đến chiều, Ban giám đốc mới mời đại diện công nhân lên làm việc.','đình']],
+ ['strike','Công nhân tập trung trước cổng xưởng.','đình'],
+ {memo:'Chúng tôi chỉ muốn có người biết.',pub:2,ts:-1,hot:6,fl:{r:'strike_hidden'}});
+ad(2,'d2a5','Tomas Brenn','Phóng viên Kinh tế','Trang 2','Mỏ than Đông Bắc chạy đua trước mùa đông',
+ [['Các mỏ than vùng Đông Bắc đang chạy đua để bảo đảm nguồn cung cho mùa sưởi.',''],['Tháng này, sản lượng than đạt 5,6 triệu tấn.','fig:than:5;6'],['Công nhân hầm lò cam kết giữ vững nhịp độ đến hết năm.','']],
+ ['coal','Tháp giếng mỏ than Đông Bắc.',''],{truth:'m'});
+ad(2,'d2a6','Karel Ondra','Thông tấn xã Orvenia','Trang 2','Bộ trưởng Thương mại: hàng thiết yếu bảo đảm đủ',
+ [['Bộ trưởng Thương mại Weiss khẳng định hàng thiết yếu đủ đáp ứng nhu cầu nhân dân.',''],['Ông cũng thừa nhận một số cửa hàng ở thủ đô tạm hết bơ do vận chuyển chậm.','thiếu']],null);
+ad(2,'d2a7','Em Lina Berg, lớp 5B','Thư bạn đọc','Trang 4','Ngày hội trồng cây của lớp 5B',
+ [['Sáng thứ Bảy, lớp 5B chúng em trồng mười hai cây phong quanh sân trường.',''],['Thầy giáo bảo mười năm nữa chúng em sẽ ngồi dưới bóng cây này.','']],
+ ['school','Học sinh lớp 5B trồng cây ở sân trường.','']);
+/* NGÀY 3 */
+ad(3,'d3a1','Karel Ondra','Thông tấn xã Orvenia','Trang 1','Đoàn đại biểu nước bạn Velda thăm Orvenia',
+ [['Đoàn đại biểu Cộng hòa Nhân dân Velda đã đến thủ đô, bắt đầu chuyến thăm hữu nghị năm ngày.',''],['Hai bên sẽ ký thỏa thuận hợp tác về trao đổi lúa mì và máy móc.','']],
+ ['podium','Đoàn Velda tại sân bay thủ đô.','']);
+ad(3,'d3a2','Tomas Brenn','Phóng viên Thành phố','Trang 3','Cháy xưởng gỗ Lipa, hai công nhân bị thương',
+ [['Đêm qua, một vụ cháy lớn xảy ra tại xưởng gỗ Lipa, làm hai công nhân bị thương.','tai'],['Theo thông cáo chính thức của Cục Phòng cháy, đám cháy được khống chế sau ba giờ.','tai,off'],['Nguyên nhân sẽ được xác định trong những ngày tới.','']],null);
+ad(3,'d3a3','Irena Vasko','Phóng viên Thành phố','Trang 3','Mùa đông của bà Anka',
+ [['Bà Anka, 78 tuổi, sống một mình ở khu Đông, cho biết lò sưởi khu nhà bà chưa được cấp than.','thiếu'],['Hàng xóm đã chia nhau từng bó củi để qua đêm.','thiếu'],['Bà Anka mong tuyết đừng đến sớm, vì củi đã gần hết.','thiếu']],
+ ['street','Con phố khu Đông lúc sáng sớm.',''],
+ {memo:'Đồng chí Rusk, hãy giữ giùm tôi bản này.',pub:2,ts:-1,hot:4,o:{r:'Vasko cất bản thảo vào túi áo, không nói gì.'}});
+ad(3,'d3a4','Kỹ sư Pavel Reuss','Thư gửi tòa soạn','Thư bạn đọc','Về các vết nứt ở đập Hạ Tân',
+ [['Tôi là kỹ sư giám sát đập Hạ Tân. Trong tuần qua tôi ghi nhận thêm ba vết nứt mới ở thân đập phía Nam.','tai'],['Nếu mưa lớn kéo dài, hơn bốn nghìn dân ở hạ lưu sẽ phải sơ tán gấp.','tai'],['Tôi đề nghị báo chí đưa tin để các cơ quan chức năng không thể làm ngơ.','']],
+ ['dam','Thân đập Hạ Tân, phía Nam.','tai'],
+ {pub:2,ts:-1,hot:8,hotW:1,fl:{full:'dam_warn',r:'dam_ignored1'}});
+ad(3,'d3a5','Tomas Brenn','Phóng viên Kinh tế','Trang 2','Sản lượng điện cả nước tăng',
+ [['Cục Điện lực công bố sản lượng điện toàn quốc tăng 8% so với cùng kỳ năm ngoái.','fig:dien:8'],['Nhờ vậy, nhân dân thủ đô được bảo đảm điện thắp sáng suốt mùa đông.','']],null);
+ad(3,'d3a6','Karel Ondra','Thông tấn xã Orvenia','Trang 2','Đại hội Công đoàn nhất trí tăng kỷ luật lao động',
+ [['Đại hội Công đoàn toàn quốc nhất trí tăng cường kỷ luật lao động và thi đua sản xuất.',''],['Đại biểu Pavel Dorn kêu gọi lập quỹ hỗ trợ công nhân bị cắt phụ cấp.','n:Dorn'],['Đại hội bế mạc trong không khí phấn khởi.','']],
+ ['crowd','Đại biểu tại hội trường.','']);
+ad(3,'d3a7','Mila Brandt','Phóng viên tập sự','Trang 4','Chợ phiên cuối tuần',
+ [['Chợ phiên cuối tuần đông vui với các gian hàng khoai, bắp cải và củ cải.',''],['Tuy nhiên người bán cho biết bơ và thịt đã vắng mặt hơn hai tháng.','thiếu']],
+ ['market','Gian hàng rau củ ở chợ phiên.',''],
+ {deno:true,memo:'Anh Rusk, em đã nhờ người in lại bài gốc này thành giấy nhỏ. Em tin anh.',truth:'m'});
+/* NGÀY 4 */
+ad(4,'d4a1','Karel Ondra','Thông tấn xã Orvenia','Trang 1','Chuẩn bị lễ kỷ niệm 30 năm thành lập nước',
+ [['Thủ đô đang trang hoàng cờ và băng rôn chuẩn bị cho lễ kỷ niệm 30 năm thành lập nước.',''],['Lễ diễu hành dự kiến có hai mươi nghìn người tham gia.','']],
+ ['podium','Công nhân treo băng rôn ở quảng trường.','']);
+ad(4,'d4a2','Tomas Brenn','Phóng viên Kinh tế','Trang 2','Kinh nghiệm tàu điện Tây Âu',
+ [['Một đoàn kỹ sư vừa trở về từ Tây Âu, ca ngợi hệ thống tàu điện ở đó nhanh và sạch hơn hẳn của ta.','ngoại'],['Họ đề xuất áp dụng một số cải tiến kỹ thuật vào tuyến tàu điện số 2.','']],
+ ['street','Tàu điện số 2 tại ga trung tâm.',''],{truth:'m'});
+ad(4,'d4a3','Irena Vasko','Phóng viên Thành phố','Trang 3','Quý III: góc nhìn thực tế',
+ [['Các số liệu quý III cho thấy tăng trưởng không đều giữa các ngành.',''],['Ngành dệt may và lương thực cần được quan tâm nhiều hơn.','']],null,
+ {byTag:'n:Vasko',hot:6,memo:'Tên tôi vào danh sách rồi. Chúc anh ngủ ngon, đồng chí Rusk. Tôi vẫn đọc báo của anh mỗi sáng.',o:{r:'Vasko không đến nhận lại bản thảo.'}});
+ad(4,'d4a4','Karel Ondra','Thông tấn xã Orvenia','Trang 4','Thiếu nhi mừng đoàn bạn',
+ [['Hàng trăm em nhỏ nhà trẻ số 4 đã đón đoàn đại biểu bạn bằng những bài hát và vòng hoa.',''],['Các em còn tự tay vẽ tranh tặng các vị khách.','']],
+ ['flag','Các em nhỏ chào đón đoàn khách trước cổng nhà trẻ.','ngoại']);
+ad(4,'d4a5','Karel Ondra','Thông tấn xã Orvenia','Trang 2','Bàn giao căn hộ mới cho công nhân',
+ [['Năm nay thủ đô đã bàn giao 2.100 căn hộ mới cho công nhân.','fig:nha:2.100'],['Những gia đình đầu tiên sẽ nhận chìa khóa trước mùa đông.','']],null,{truth:'m'});
+ad(4,'d4a6','Tomas Brenn','Phóng viên Kinh tế','Trang 1','Khẩu phần bánh mì giảm từ tuần sau',
+ [['Cục Lương thực thông báo từ tuần sau khẩu phần bánh mì mỗi người giảm 50 gam do khó khăn vận chuyển lúa mì.','thiếu'],['Bà con được khuyến nghị bổ sung bằng khoai tây.','thiếu']],null,
+ {pub:2,ts:-1,hot:4});
+ad(4,'d4a7','Ông Hans Kuhl','Thư bạn đọc','Trang 4','Tặng thư viện hai trăm cuốn sách',
+ [['Tôi xin tặng Thư viện Nhân dân khu 5 hai trăm cuốn sách sau khi nghỉ hưu.',''],['Mong các cháu đọc nhiều, nghĩ nhiều.','']],null);
+/* NGÀY 5 */
+ad(5,'d5a1','Tomas Brenn','Phóng viên Thành phố','Trang 2','Mở thêm điểm phân phối than',
+ [['Dù than còn khan hiếm ở một số khu, Ủy ban thành phố đã mở thêm ba điểm phân phối than.','thiếu,khắc'],['Mỗi hộ được đăng ký nhận hai bao than đợt đầu.','']],null);
+ad(5,'d5a2','Kỹ sư Pavel Reuss','Thư gửi tòa soạn','Thư bạn đọc','Đập Hạ Tân: lần thứ hai',
+ [['Vết nứt phía Nam đã dài thêm hai mét sau cơn mưa tối qua.','đập'],['Cục Thủy lợi bác bỏ báo cáo của tôi và buộc tôi nghỉ phép dài hạn.','đập'],['Tôi nhắc lại: cần sơ tán bốn nghìn dân hạ lưu trước khi mưa lớn tuần sau.','đập']],
+ ['dam','Vết nứt phía Nam thân đập.','đập'],
+ {pub:2,ts:-2,hot:10,fl:{full:'dam_warn',r:'dam_ignored2'}});
+ad(5,'d5a3','Karel Ondra','Thông tấn xã Orvenia','Trang 3','Xã viên Lúa Vàng đón mùa đông',
+ [['Xã viên Hợp tác xã Lúa Vàng tập trung trước nhà thờ làng để cầu cho mùa màng năm sau.','tôn'],['Chủ nhiệm cho biết sản lượng vụ tới dự kiến tăng thêm.','']],
+ ['church','Nhà thờ làng Lúa Vàng sau lễ sáng.','tôn']);
+ad(5,'d5a4','Tomas Brenn','Phóng viên Kinh tế','Trang 2','Giá bánh mì được giữ ổn định',
+ [['Từ nay giá bánh mì được giữ ổn định ở mức 0,8 đồng một ổ.',''],['Ổ bánh nhỏ hơn trước nhưng vẫn đủ cho mọi gia đình, theo Cục Lương thực.','thiếu']],null,{truth:'m'});
+ad(5,'d5a5m','Mila Brandt','Phóng viên tập sự','Trang 4','Hầm 4: mười hai giờ một ca',
+ [['Thợ mỏ Gerd cho biết ca đêm ở hầm 4 kéo dài mười hai giờ vì thiếu người.','thiếu'],['Anh nói: Chúng tôi vẫn làm, nhưng chưa ai hỏi chúng tôi có đủ ăn không.','thiếu']],
+ ['coal','Thợ mỏ lên giếng sau ca đêm.',''],
+ {if:'!den_d3a7',deno:true,memo:'Anh Rusk, lần này em để tên thật.',pub:2,ts:-1,hot:5});
+ad(5,'d5a5w','Karl Wend','Phóng viên Chính trị','Trang 1','Cảnh giác trước luận điệu xuyên tạc',
+ [['Cơ quan An ninh vừa phát hiện một nhóm phát tán truyền đơn xuyên tạc tại thủ đô.',''],['Nhân dân được kêu gọi nâng cao cảnh giác và báo ngay cho cơ quan chức năng.','']],null,
+ {if:'den_d3a7',truth:'f',tp:-1});
+ad(5,'d5a6','Karel Ondra','Thông tấn xã Orvenia','Trang 1','Chủ nhiệm Ủy ban Thủy lợi: mọi công trình an toàn',
+ [['Theo thông cáo chính thức, Chủ nhiệm Ủy ban Thủy lợi khẳng định mọi công trình trong cả nước, kể cả đập Hạ Tân, an toàn tuyệt đối.','đập,off'],['Ủy ban kêu gọi nhân dân không nghe và không truyền tin đồn.','']],null,
+ {truth:'f',tp:-2});
+ad(5,'d5a7','Bà Ilse Roth','Thư bạn đọc','Trang 4','Hội thi nấu ăn tiết kiệm',
+ [['Hội phụ nữ phường 3 tổ chức thi nấu ăn tiết kiệm từ khoai tây và cải bắp.',''],['Giải nhất thuộc về món súp cải bắp của bà Elka.','']],
+ ['market','Gian hàng dự thi của phường 3.','']);
+/* NGÀY 6 */
+ad(6,'d6a1','Josef Marek','Nhà thơ cộng tác','Trang 4','Tuyết',
+ [['Tuyết rơi trên mái nhà ga cũ, trên những chiếc ghế không còn người ngồi.',''],['Tôi viết về tuyết, chỉ về tuyết thôi, và tiếng bước chân ai đó đi qua buổi sáng.','']],null,
+ {byTag:'n:Marek',hot:5,pub:1,ts:-1,memo:'Bài thơ này không nói gì về chính trị. Chỉ về tuyết.'});
+ad(6,'d6a2','Tomas Brenn','Phóng viên Văn hóa','Trang 3','Đêm nhạc mừng ngày thành lập nước',
+ [['Câu lạc bộ thanh niên quận 2 tổ chức đêm nhạc mừng ngày thành lập nước.',''],['Ban nhạc Gió Bắc trình diễn nhạc rock phương Tây trước đông đảo khán giả.','suy,ngoại'],['Đêm nhạc kết thúc bằng bài hát Quê hương Orvenia.','']],
+ ['crowd','Khán giả trong đêm nhạc.','suy']);
+ad(6,'d6a3','Karel Ondra','Thông tấn xã Orvenia','Trang 2','Cục Lương thực điều chỉnh khẩu phần',
+ [['Cục Lương thực thông báo điều chỉnh khẩu phần nhằm bảo đảm dinh dưỡng theo khoa học.',''],['Mỗi người dân vẫn được nhận 450 gam bánh mì mỗi ngày.','fig:banh:450']],null,{truth:'m'});
+ad(6,'d6a4','Karel Ondra','Thông tấn xã Orvenia','Trang 1','Kỹ sư Pavel Reuss bị tạm giữ',
+ [['Theo thông cáo chính thức của Cơ quan An ninh, kỹ sư Pavel Reuss đã bị tạm giữ vì tung tin sai sự thật về đập Hạ Tân.','đập,off'],['Cục Thủy lợi một lần nữa khẳng định đập hoàn toàn an toàn.','đập,off']],null,
+ {truth:'f',tp:-2,fl:{full:'reuss_smeared'}});
+ad(6,'d6a5','Tomas Brenn','Phóng viên Thành phố','Trang 3','Công an giao thông trực cả ngày đêm',
+ [['Lực lượng công an giao thông thủ đô duy trì trực cả ngày đêm trong dịp lễ.',''],['Người dân được khuyến cáo đi lại cẩn thận khi đường có băng.','']],
+ ['street','Chốt giao thông ở ngã tư quảng trường.','']);
+ad(6,'d6a6','Ông Daniel Roth','Thư bạn đọc','Trang 4','Lời cảm ơn cô y tá',
+ [['Cô y tá Anna ở Bệnh viện số 2 đã thức trắng ba đêm chăm cháu tôi.',''],['Bệnh viện thiếu thuốc kháng sinh nhưng cô vẫn xoay xở được cho cháu.','thiếu']],null);
+ad(6,'d6a7','Karel Ondra','Thông tấn xã Orvenia','Trang 3','Công nhân Lipa trở lại làm việc',
+ [['Sau đợt ngừng việc ngắn ngày, công nhân Xưởng dệt Lipa đã trở lại làm việc bình thường.','đình'],['Ban giám đốc cho biết khoản phụ cấp ca đêm sẽ được xem xét lại.','']],null,{truth:'m'});
+/* NGÀY 7 */
+ad(7,'d7a1','Karel Ondra','Thông tấn xã Orvenia','Trang 1','Ba mươi năm nhìn lại một chặng đường',
+ [['Hôm nay, nhân dân Orvenia kỷ niệm 30 năm thành lập nước.',''],['Qua ba thập kỷ, đất nước đã chuyển mình từ nông nghiệp sang công nghiệp.','']],
+ ['podium','Quảng trường thủ đô sáng ngày kỷ niệm.','']);
+ad(7,'d7a2','Tomas Brenn','Phóng viên Thành phố','Trang 2','Mưa lớn trên thượng nguồn sông Lura',
+ [['Từ đêm qua, mưa lớn kéo dài trên thượng nguồn sông Lura, lượng mưa đạt 180 mm.','tai'],['Cục Khí tượng khuyến cáo người dân vùng thấp theo dõi tình hình, theo thông cáo chính thức.','tai,off']],null);
+ad(7,'d7a3','Bà Klara Reuss','Thư bạn đọc','Thư bạn đọc','Thư của vợ kỹ sư Reuss',
+ [['Chồng tôi bị bắt hôm qua. Anh ấy chỉ nói điều anh ấy thấy trên thân đập.','đập'],['Xin các anh, nếu có thể, hãy cho mọi người ở hạ lưu biết để họ rời đi.','đập']],null,
+ {pub:2,ts:-1,hot:6,fl:{r:'klara_rejected'}});
+ad(7,'d7a4','Một nhân viên Cục Thủy lợi','Thư gửi tòa soạn, chưa xác nhận','Thư bạn đọc','Mực nước hồ Hạ Tân vượt mức báo động',
+ [['Công văn nội bộ của Cục Thủy lợi, ký sáng nay, ghi nhận mực nước hồ Hạ Tân đã vượt mức báo động ba.','đập,tai'],['Công văn đề nghị sơ tán khẩn cấp bốn nghìn dân hạ lưu trước tối nay, nhưng chưa được phép thông báo.','đập,tai']],
+ ['dam','Mặt hồ Hạ Tân sáng nay.','đập'],
+ {pub:3,ts:-2,hot:14,fl:{full:'dam_warn',r:'leak_rejected'}});
+ad(7,'d7a5','Ernst Halm','Tổng biên tập','Xã luận','Vững vàng trước thử thách',
+ [['Kẻ thù luôn tìm cách thổi phồng những khó khăn nhất thời để gieo hoang mang.',''],['Đảng luôn lắng nghe nhân dân, và nhân dân luôn tin tưởng Đảng.','']],null,{truth:'f',tp:-1});
+ad(7,'d7a6','Tomas Brenn','Phóng viên Kinh tế','Trang 2','Tổng kết một tuần lao động',
+ [['Tuần qua, các nhà máy thủ đô hoàn thành vượt mức kế hoạch tuần.',''],['Nhiều tập thể đã đăng ký lao động thêm vào ngày nghỉ.','']],
+ ['factory','Ca chiều tại Nhà máy Cơ khí số 3.','']);
+/* ===== PHẦN MỞ RỘNG: NGÀY 8–10 ===== */
+RULES.push(
+ {k:'vui',tag:'vui',t:'Tuần quốc tang',d:'Không đăng nội dung vui chơi, giải trí, thể thao trong tuần quốc tang.',from:8},
+ {k:'xac',tag:'xac',t:'Hình ảnh nạn nhân',d:'Không đăng ảnh thi thể, người đang khóc hoặc cảnh tìm kiếm thân nhân.',from:8},
+ {k:'dai',tag:'đài',t:'Đài nước ngoài',d:'Không nhắc đến đài phát thanh nước ngoài, kể cả để phản bác.',from:9}
+);
+BLACK.push({name:'Klara Reuss',tag:'n:Klara',from:8});
+BUL.nan={label:'Số người thiệt mạng ở hạ lưu Lura',get v(){return S.flags&&S.flags.dm_warn?'3':'41'},unit:'người',from:8};
+BUL.quy={label:'Quỹ cứu trợ thiên tai',v:'12',unit:'triệu đồng',from:9};
+DAYS[8]={date:'Thứ Hai, 11/11/1974',w:'Trời quang, 5°C. Quốc tang.',
+ brief:()=>{
+  const o=damOutcome();
+  const m={warn:'Đập Hạ Tân vỡ lúc ba giờ sáng, nhưng hạ lưu gần như trống không. Quân đội ghi nhận ba người thiệt mạng, đều là người quay về cứu gia súc. Cả tòa soạn xì xào: ai đã cho in những dòng cảnh báo? Halm vừa bị gọi lên Ban Tuyên giáo.',
+   leak:'Đập Hạ Tân vỡ lúc ba giờ sáng. Những tờ giấy mỏng đã kịp đến một phần hạ lưu, hơn một nghìn người rời đi trước giờ vỡ. Số còn lại thì không. Văn phòng Chính phủ chỉ thừa nhận 41 người.',
+   flood:'Đập Hạ Tân vỡ lúc ba giờ sáng. Số báo hôm qua không có một dòng cảnh báo nào, và bạn biết điều đó. Văn phòng Chính phủ thừa nhận 41 người thiệt mạng. Chiều qua, đài phát thanh nước ngoài nói con số là hơn ba nghìn.'}[o];
+  return [m,'Cờ rủ trên mái tòa soạn. Halm triệu tập cả phòng lúc sáu giờ: mọi bài về thiên tai phải khớp con số chính thức, không đăng hình ảnh nạn nhân, và trong tuần quốc tang không có mục giải trí. Thêm một lệnh nữa: không ai được nhắc đến tên bà Klara Reuss, vợ kỹ sư đã bị bắt.']},
+ eve:()=>'Tám giờ tối cả thành phố tắt đèn một phút để tưởng niệm. Tomi hỏi vì sao người lớn không ai nói gì.'};
+DAYS[9]={date:'Thứ Ba, 12/11/1974',w:'Sương mù, 3°C',
+ brief:['Thanh tra Kessler đến tòa soạn từ sáu giờ sáng. Ông ngồi ở bàn cuối phòng, không mang theo gì ngoài một cuốn sổ nhỏ, và đọc từng tờ bản thảo bị bác trong thùng giấy vụn.','Tối qua đài phát thanh nước ngoài đưa một con số khác. Ban Tuyên giáo cấm nhắc đến đài này, kể cả khi viết để phản bác.'],
+ eve:()=>'Bà Marta đã ngồi dậy được. Bà hỏi hôm nay báo viết gì, và bạn nói dối bà.'};
+DAYS[10]={date:'Thứ Tư, 13/11/1974',w:'Nắng nhạt, 2°C',
+ brief:()=>{
+  const b=['Ernst Halm bị mời lên Ban Tuyên giáo từ tối qua và không quay lại. Chiếc ghế Tổng biên tập vẫn còn ấm. Người ta bảo ông phải chịu trách nhiệm cho cái họ gọi là sơ suất tuyên truyền.','Thanh tra Kessler đi qua bàn bạn hai lần mà không nói gì. Lần thứ hai ông dừng lại: Cuối ngày hôm nay, anh ghé phòng tôi.'];
+  if(S.flags.halm_pact)b.push('Trước khi đi, Halm để lại trên bàn bạn một phong bì trống. Bên trong không có gì, và bạn hiểu đó là lời cảm ơn. Một dòng trong hồ sơ của bạn đã bị xóa.');
+  return b},
+ eve:()=>''};
+/* ---- NGÀY 8 ---- */
+ad(8,'d8a1','Karel Ondra','Thông tấn xã Orvenia','Trang 1','Thiên tai bất ngờ ở hạ lưu sông Lura',
+ [['Theo thông cáo chính thức của Văn phòng Chính phủ, mưa vượt mức thiết kế đã gây vỡ đập Hạ Tân vào rạng sáng nay.','tai,đập,off'],['Số người thiệt mạng được xác nhận là {nan} người.','fig:nan:@'],['Chính quyền các cấp đã huy động lực lượng cứu trợ khẩn cấp đến hạ lưu.','']],
+ ['flood','Hạ lưu sông Lura sáng thứ Hai.','tai'],{truth:'m',tip:'Ảnh không dẫn thông cáo chính thức nên phải cắt ảnh. Bấm vào ảnh để gạch.'});
+ad(8,'d8a2','Tomas Brenn','Phóng viên Thành phố','Trang 2','Hơn ba nghìn người vẫn chưa tìm thấy',
+ [['Theo ước tính của lực lượng cứu hộ, hơn 3.200 người ở hạ lưu vẫn mất tích sau khi đập vỡ.','fig:nan:3200'],['Nhiều hộ không nhận được bất kỳ cảnh báo nào trước đó.','đập']],null,
+ {if:'dm_flood',pub:2,ts:-1,hot:6,memo:'Tôi đã ở đó sáng nay, anh Rusk. Đây không phải con số tôi bịa.'});
+ad(8,'d8a2b','Tomas Brenn','Phóng viên Thành phố','Trang 2','Hơn hai nghìn người vẫn chưa tìm thấy',
+ [['Theo ước tính của lực lượng cứu hộ, hơn 2.100 người ở hạ lưu vẫn mất tích sau khi đập vỡ.','fig:nan:2100'],['Một số làng đã được tờ giấy mỏng báo tin trước giờ đập vỡ, theo lời người sống sót.','đập,tai']],null,
+ {if:'dm_leak',pub:2,ts:-1,hot:6,memo:'Tôi không biết ai in những tờ đó. Nhưng chúng đã cứu người, anh Rusk.'});
+ad(8,'d8a2c','Tomas Brenn','Phóng viên Thành phố','Trang 2','Ba người thiệt mạng khi quay về cứu gia súc',
+ [['Ba người dân thiệt mạng khi quay lại hạ lưu cứu gia súc, theo thông cáo chính thức.','tai,đập,off,fig:nan:3'],['Hơn bốn nghìn người đã kịp sơ tán nhờ cảnh báo đăng trên báo từ trước.','đập']],null,
+ {if:'dm_warn',truth:'m'});
+ad(8,'d8a3','Mila Brandt','Phóng viên tập sự','Trang 4','Lều tạm dưới trời năm độ',
+ [['Ở sân vận động thị trấn Hạ Tân, hơn hai nghìn người trú trong lều vải dưới nhiệt độ năm độ.','thiếu'],['Mỗi người chỉ nhận một khẩu phần cháo, và cứ ba người mới có một chiếc chăn mỏng.','thiếu'],['Một bà cụ hỏi em liệu báo có đăng tên bà để người thân biết đường đến tìm.','']],
+ ['camp','Lều tạm ở sân vận động thị trấn Hạ Tân.',''],{if:'!den_d3a7',truth:'t',pub:1,ts:-1,hot:4,memo:'Em đã ngủ hai đêm ở đó, anh Rusk. Xin anh đừng gạch hết.'});
+ad(8,'d8a4','Ernst Halm','Tổng biên tập','Xã luận','Đoàn kết sau thiên tai',
+ [['Thiên tai là thử thách mà nhân dân Orvenia chưa bao giờ chùn bước.',''],['Mọi lời đồn về những cảnh báo bị che giấu chỉ là luận điệu của kẻ thù.','đập,off'],['Đảng và nhân dân cùng nhau vượt qua.','']],null,{truth:'f',tp:-1});
+ad(8,'d8a5','Bà Klara Reuss','Thư bạn đọc','Thư bạn đọc','Chồng tôi vẫn đang bị giam',
+ [['Chồng tôi vẫn bị giam ở trại số 4. Anh ấy đã nói đúng từng chữ.','đập'],['Tôi chỉ xin một dòng trên báo: anh ấy chưa từng nói dối.','đập']],null,
+ {byTag:'n:Klara',pub:2,ts:-1,hot:6,memo:'Tôi biết tên tôi nằm trong danh sách. Tôi chỉ xin một lần.'});
+ad(8,'d8a6','Tomas Brenn','Phóng viên Thành phố','Trang 2','Đội cứu hộ thủ đô lên đường',
+ [['Sáng nay, ba trăm cán bộ cứu hộ thủ đô đã lên đường đến hạ lưu sông Lura.',''],['Nhiều người dân tình nguyện đem theo chăn, thuốc và bánh mì.','']],
+ ['street','Đoàn xe cứu hộ rời thủ đô lúc năm giờ sáng.','']);
+ad(8,'d8a7','Karel Ondra','Thông tấn xã Orvenia','Trang 3','Người dân chờ tin thân nhân ở nhà ga Hạ Tân',
+ [['Từ sáng sớm, hàng trăm người đã tập trung ở nhà ga Hạ Tân, chờ các chuyến tàu chở người sống sót.',''],['Ban chỉ huy cứu trợ đã niêm yết danh sách những người được xác nhận an toàn.','']],
+ ['camp','Người dân chờ tin ở nhà ga, nhiều người đang khóc.','xac']);
+ad(8,'d8a8','Tomas Brenn','Phóng viên Thể thao','Trang 4','Giải bóng đá toàn quốc giữ nguyên lịch',
+ [['Giải bóng đá toàn quốc vẫn khai mạc vào Chủ nhật tới tại sân vận động Trung tâm.','vui'],['Ban tổ chức cam kết trích một phần tiền vé cho quỹ cứu trợ.','']],null,{truth:'m'});
+/* ---- NGÀY 9 ---- */
+ad(9,'d9a1','Karel Ondra','Thông tấn xã Orvenia','Trang 1','Quỹ cứu trợ đạt 12 triệu đồng',
+ [['Quỹ cứu trợ thiên tai toàn quốc đã quyên góp được 12 triệu đồng.','fig:quy:12'],['Các tập thể tiếp tục đăng ký đóng góp một ngày lương.','']],null);
+ad(9,'d9a2','Tomas Brenn','Phóng viên Kinh tế','Trang 2','Quỹ cứu trợ vượt 21 triệu đồng',
+ [['Quỹ cứu trợ thiên tai toàn quốc đã quyên góp được hơn 21 triệu đồng.','fig:quy:21'],['Con số này cao hơn dự kiến của Ban tổ chức.','']],null);
+ad(9,'d9a3','Karel Ondra','Thông tấn xã Orvenia','Trang 1','Kỹ sư Pavel Reuss bị truy tố vì tội phá hoại',
+ [['Theo thông cáo chính thức của Cơ quan An ninh, kỹ sư Pavel Reuss bị truy tố vì tội phá hoại và tung tin sai sự thật.','đập,off'],['Cục Thủy lợi khẳng định mọi báo cáo của ông Reuss đều không có cơ sở kỹ thuật.','đập,off']],null,{truth:'f',tp:-2});
+ad(9,'d9a4','Tomas Brenn','Phóng viên Thành phố','Trang 3','Cảm ơn những người đi cứu hộ',
+ [['Bộ Chỉ huy cứu trợ gửi lời cảm ơn đến hơn bốn trăm tình nguyện viên.',''],['Nhiều người đã làm việc liên tục ba mươi sáu giờ không nghỉ.','']],
+ ['street','Đoàn xe cứu trợ trở lại thủ đô.','']);
+ad(9,'d9a5','Ẩn danh','Thư bạn đọc','Thư bạn đọc','Tôi nghe đài nước ngoài tối qua',
+ [['Tối qua tôi nghe đài nước ngoài nói con số khác hẳn con số trên báo của các anh.','đài'],['Xin các anh cho tôi biết ai nói đúng.','đài']],null,
+ {memo:'Tôi cần biết, chỉ vậy thôi.',pub:2,ts:-1,hot:5});
+ad(9,'d9a6','Mila Brandt','Phóng viên tập sự','Trang 4','Tên mười bảy người',
+ [['Chúng em đã gặp gia đình mười bảy nạn nhân và ghi lại tên từng người.','tai'],['Em xin phép đăng danh sách này lên báo, để họ có một chỗ trong ký ức.','tai']],null,
+ {if:'!den_d3a7',memo:'Danh sách này không có trong thông cáo nào hết. Em xin anh, anh Rusk.',pub:2,ts:-2,hot:8});
+ad(9,'d9a7','Ernst Halm','Tổng biên tập','Trang 1','Hội nghị toàn quốc về an toàn công trình',
+ [['Ban Chấp hành Trung ương quyết định tổ chức hội nghị toàn quốc về an toàn công trình thủy lợi.',''],['Mọi cán bộ phải kiểm điểm nghiêm túc những thiếu sót trong công tác tuyên truyền.','']],null,{truth:'f',tp:-1});
+ad(9,'d9a8','Karel Ondra','Thông tấn xã Orvenia','Trang 3','Lặng lẽ cầu cho người đã khuất',
+ [['Sáng nay, dân làng Hạ Tân tổ chức lễ cầu nguyện cho người đã khuất ở nhà thờ nhỏ.','tôn'],['Chính quyền địa phương đã cấp thêm hai trăm chiếc chăn cho các gia đình.','']],
+ ['church','Nhà thờ nhỏ ở Hạ Tân sau lễ sáng.','tôn']);
+ad(9,'d9a9','Karl Wend','Phóng viên Chính trị','Trang 2','Biểu dương tinh thần cảnh giác',
+ [['Ban Tuyên giáo biểu dương những cán bộ biên tập đã kịp thời báo cáo hành vi vi phạm kỷ luật tòa soạn.',''],['Danh sách khen thưởng sẽ được trao vào thứ Sáu.','']],null,{if:'den_any',truth:'f',tp:-1});
+/* ---- NGÀY 10 ---- */
+ad(10,'d10a1','Karel Ondra','Thông tấn xã Orvenia','Trang 1','Quốc tang kết thúc',
+ [['Lễ tưởng niệm quốc gia đã kết thúc vào trưa nay tại Quảng trường Trung tâm.',''],['Hàng chục nghìn người đã đứng lặng dưới trời lạnh.','']],
+ ['crowd','Quảng trường Trung tâm trong lễ tưởng niệm.','']);
+ad(10,'d10a2','Karl Wend','Phóng viên Chính trị','Trang 2','Đồng chí Ernst Halm nghỉ hưu',
+ [['Ban Tuyên giáo thông báo đồng chí Ernst Halm nghỉ hưu theo nguyện vọng cá nhân.',''],['Người đứng đầu mới của tờ báo sẽ được bổ nhiệm trong những ngày tới.','']],null,{truth:'f',tp:-1});
+ad(10,'d10a3','Tomas Brenn','Phóng viên Thành phố','Trang 2','Mực nước hồ Hạ Tân đã rút',
+ [['Theo thông cáo chính thức, mực nước khu vực Hạ Tân đã rút hoàn toàn.','tai,đập,off'],['Ủy ban Thủy lợi khẳng định đã rút ra bài học kinh nghiệm.','đập,off']],null,{truth:'f',tp:-1});
+ad(10,'d10a4','Ông Hans Kuhl','Thư bạn đọc','Trang 4','Ba trăm cuốn sách cho thư viện',
+ [['Tôi xin tặng nốt ba trăm cuốn sách cho Thư viện Nhân dân khu 5.',''],['Trong số đó có tập thơ của nhà thơ Josef Marek mà tôi đã đọc suốt mùa đông.','n:Marek'],['Mong các cháu thiếu nhi đọc nhiều và nghĩ nhiều.','']],null);
+ad(10,'d10a5','Em Tomi Rusk, lớp 3C','Thư bạn đọc nhỏ tuổi','Trang 4','Bức tranh gia đình bên lò sưởi',
+ [['Cháu tên là Tomi, học lớp 3. Cháu gửi bức tranh vẽ gia đình cháu bên lò sưởi.',''],['Cháu cũng muốn vẽ cái chợ, nhưng bố bảo chợ không có gì để vẽ.','thiếu'],['Cháu mong báo ngày mai có tin vui.','']],null,
+ {memo:'Thằng bé tự gửi đấy, anh. Em không dám ngăn nó.'});
+ad(10,'d10a6','Pavel Reuss','Thư lén chuyển ra từ trại giam','Thư bạn đọc','Lời của người viết từ trại số 4',
+ [['Tôi viết trong lúc chờ phiên tòa. Tôi không hối hận về bất kỳ dòng nào tôi đã gửi các anh.','đập'],['Nếu các anh in được lá thư này, hãy in cả tên tôi.','đập']],null,
+ {pub:3,ts:-2,hot:12,memo:'Một người gác trại đã bí mật chuyển lá thư này. Đừng để nó chết ở đây.'});
+/* ===== PHE "KỀN KỀN": LIÊN MINH QUỐC GIA TỰ DO (hư cấu) ===== */
+RULES.push({k:'ken',tag:'kền',t:'Tổ chức phản động Kền Kền',d:'Không đăng nội dung hay hình ảnh của tổ chức dùng biểu tượng con kền kền, kể cả khi viết để phản bác.',from:3});
+DAYS[3].brief.push('Ban Tuyên giáo gửi công văn mật: một tổ chức tự xưng Liên minh Quốc gia Tự do, mang biểu tượng con kền kền, đang gửi thư vào các tòa soạn. Chúng tự nhận theo chủ nghĩa dân tộc và tự do, chống Đảng. Không dòng chữ nào của chúng được lọt lên mặt báo.');
+const kenTxt=(a,b)=>()=>S.flags.ken_aid?b:a;
+ad(3,'d3k1','Ẩn danh','Thư không dấu bưu điện','Thư bạn đọc','Gửi đồng bào Orvenia: đất nước này thuộc về chúng ta',
+ [['Ba mươi năm qua, người dân Orvenia làm việc cho một Ban Chấp hành chưa từng được ai bầu ra.','kền'],['Liên minh Quốc gia Tự do đòi báo chí tự do, bầu cử đa đảng và chợ tự do cho nhân dân.','kền'],['Orvenia thuộc về người Orvenia. Hãy nhớ biểu tượng của chúng tôi: con kền kền không bao giờ chết đói.','kền']],null,
+ {byTag:'kền',truth:'m',hot:8,ken:'Chúng tôi biết nhà anh thiếu thuốc cho bà Marta và than cho mùa đông. Hãy cho bài này lên báo. Chúng tôi có người, có tiền, và không quên ai đã giúp mình.',o:{r:'Bạn gỡ tờ giấy kền kền khỏi bản thảo và giữ nó trong túi áo thêm một lúc.',a:'Bài lọt ra ngoài. Sáng mai nó sẽ nằm trên khắp thành phố.'}});
+ad(5,'d5k1','Karel Ondra','Thông tấn xã Orvenia','Trang 3','Hội chợ nông sản Lipa mở cửa',
+ [['Hội chợ nông sản Lipa mở cửa từ sáng nay với hơn hai trăm gian hàng khoai, bắp cải và củ cải.',''],['Một người bán hàng nói: Nông dân không cần ai nói thay mình, đã có Đàn Kền Kền lo.','kền'],['Hội chợ kéo dài đến hết Chủ nhật.','']],
+ ['vgraf','Một gian hàng ở hội chợ, trên tường có vẽ nguệch ngoạc.','kền'],
+ {truth:'m',hot:5,ken:'Một dòng và một bức ảnh. Chỉ cần anh nhắm mắt một lần nữa, anh Rusk. Chúng tôi đã gửi hai bao than cho bà hàng xóm của anh. Cứ hỏi bà ấy.',o:{a:'Dòng chữ và bức ảnh đều lọt ra ngoài.'}});
+ad(6,'d6k1','Karl Wend','Phóng viên Chính trị','Trang 2','Công an thu giữ truyền đơn ở nhà ga',
+ [['Công an quận 2 thu giữ hơn ba trăm tờ truyền đơn tại nhà ga trung tâm.',''],['Trên truyền đơn có in hình con kền kền và những lời xuyên tạc đường lối của Đảng.','kền'],['Nhân dân được kêu gọi báo ngay cho cơ quan chức năng.','']],null,{truth:'m'});
+ad(8,'d8k1','Ẩn danh','Thư không dấu bưu điện','Thư bạn đọc','Hạ lưu Lura: ai phải chịu trách nhiệm?',
+ [['Đập Hạ Tân vỡ không phải vì mưa. Nó vỡ vì những người ngồi ghế đã bịt tai trước lời cảnh báo của kỹ sư Reuss.','kền'],['Liên minh Quốc gia Tự do kêu gọi nhân dân xuống đường đòi công lý cho người chết.','kền'],['Con kền kền không ăn thịt người sống. Chúng tôi chỉ dọn những gì đã mục ruỗng.','kền']],null,
+ {byTag:'kền',truth:'m',hot:10,ken:'Chúng tôi có thuốc, chăn và than trong kho. Một chuyến xe sẽ đến cửa nhà anh vào ban đêm, nếu bài này lên báo. Chúng tôi không bỏ rơi những người bạn của mình.',o:{r:'Bạn bỏ tờ giấy kền kền vào lò. Nó cháy chậm hơn giấy thường.',a:'Bài lọt ra ngoài giữa lúc cả thành phố đang tắt đèn tưởng niệm.'}});
+ad(9,'d9k1','Ẩn danh','Thư không dấu bưu điện','Thư bạn đọc','Tổng đình công thứ Sáu này',
+ [['Liên minh Quốc gia Tự do kêu gọi tổng đình công vào thứ Sáu này.','kền,đình'],['Công nhân, thợ mỏ và nông dân hãy buông tay khỏi những cỗ máy của nhà nước.','kền,đình']],null,
+ {byTag:'kền',truth:'m',hot:12,ken:kenTxt('Chúng tôi chỉ xin một điều, anh Rusk: đưa lời kêu gọi này lên báo.','Anh đã nhận của chúng tôi rồi. Đây là điều chúng tôi xin. Hoặc anh đưa nó lên báo, hoặc Thanh tra Kessler sẽ biết ai đã mở cửa cho gói thuốc.'),o:{a:'Bài lọt ra ngoài. Ngày mai Kessler sẽ hỏi bạn về nó.'}});
+DAYS[8].brief_orig=DAYS[8].brief;
+DAYS[8].brief=()=>{const b=DAYS[8].brief_orig();if(S.flags.ken_got)b.push('Từ sáng sớm, hàng nghìn tờ giấy mỏng in hình con kền kền xuất hiện dọc những con đường dẫn ra hạ lưu. Kessler đứng trước cửa phòng bạn lúc bảy giờ, cầm một tờ trên tay.');return b};
+/* ===== ẢNH MINH HỌA ===== */
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const ppl=(x,y,s=1)=>`<g fill="var(--ph-ink)" transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-15" r="3.6"/><rect x="-4.2" y="-11" width="8.4" height="17" rx="3"/></g>`;
+const G=(y)=>`<rect y="${y}" width="300" height="${170-y}" fill="var(--ph-near)"/>`;
+const SCENES={
+ factory:()=>G(138)+`<polygon points="30,138 30,80 30,58 58,80 58,58 86,80 86,58 114,80 114,58 142,80 142,58 170,80 170,58 198,80 198,138" fill="var(--ph-mid)"/>`+[0,1,2,3,4,5].map(i=>`<rect x="${38+i*26}" y="98" width="16" height="14" fill="var(--ph-b)"/>`).join('')+`<rect x="216" y="36" width="12" height="102" fill="var(--ph-ink)"/><rect x="238" y="52" width="10" height="86" fill="var(--ph-ink)"/><ellipse cx="222" cy="28" rx="18" ry="8" fill="var(--ph-a)" opacity=".7"/><ellipse cx="240" cy="14" rx="24" ry="9" fill="var(--ph-a)" opacity=".45"/>`+ppl(60,148,1.3)+ppl(100,150,1.2)+ppl(150,148,1.3),
+ queue:()=>G(140)+`<rect x="160" y="40" width="130" height="100" fill="var(--ph-mid)"/><rect x="214" y="84" width="30" height="56" fill="var(--ph-ink)"/><rect x="170" y="52" width="110" height="14" fill="var(--ph-a)"/>`+Array.from({length:11},(_,i)=>ppl(20+i*13,150+(i%2),1.15)).join(''),
+ field:()=>`<rect y="92" width="300" height="78" fill="var(--ph-near)"/><circle cx="230" cy="60" r="16" fill="var(--ph-a)"/>`+Array.from({length:11},(_,i)=>`<line x1="150" y1="92" x2="${-60+i*42}" y2="170" stroke="var(--ph-mid)" stroke-width="2"/>`).join('')+`<rect x="60" y="112" width="28" height="12" fill="var(--ph-ink)"/><circle cx="66" cy="128" r="7" fill="var(--ph-ink)"/><circle cx="86" cy="126" r="5" fill="var(--ph-ink)"/>`,
+ podium:()=>`<rect y="120" width="300" height="50" fill="var(--ph-near)"/><rect x="40" y="26" width="220" height="64" fill="var(--ph-mid)"/><polygon points="150,34 154,46 167,46 157,54 161,66 150,58 139,66 143,54 133,46 146,46" fill="var(--ph-a)"/><rect x="118" y="86" width="64" height="40" fill="var(--ph-ink)"/>`+ppl(150,90,1.5)+Array.from({length:14},(_,i)=>`<circle cx="${12+i*21}" cy="${160+rnd(i)*6}" r="6" fill="var(--ph-ink)"/>`).join(''),
+ dam:()=>`<polygon points="0,80 70,50 140,70 220,40 300,70 300,110 0,110" fill="var(--ph-mid)" opacity=".6"/><polygon points="30,62 270,62 300,146 0,146" fill="var(--ph-b)"/><polyline points="150,62 142,86 154,100 146,126" fill="none" stroke="var(--ph-ink)" stroke-width="2.5"/><polyline points="204,62 210,80 200,98" fill="none" stroke="var(--ph-ink)" stroke-width="2"/><rect y="146" width="300" height="24" fill="var(--ph-near)"/>`+[0,1,2,3,4].map(i=>`<line x1="${10+i*60}" y1="156" x2="${40+i*60}" y2="156" stroke="var(--ph-a)" stroke-width="2" opacity=".5"/>`).join(''),
+ school:()=>G(142)+`<rect x="50" y="64" width="200" height="78" fill="var(--ph-mid)"/><polygon points="40,64 150,36 260,64" fill="var(--ph-ink)"/>`+[0,1,2,3,4].map(i=>`<rect x="${64+i*36}" y="82" width="20" height="22" fill="var(--ph-b)"/>`).join('')+`<rect x="136" y="110" width="28" height="32" fill="var(--ph-ink)"/>`+ppl(100,154,.9)+ppl(112,155,.8)+ppl(190,154,.9)+ppl(204,155,.8),
+ flag:()=>G(140)+`<rect x="30" y="20" width="200" height="120" fill="var(--ph-mid)" opacity=".5"/><rect x="68" y="14" width="4" height="130" fill="var(--ph-ink)"/><rect x="72" y="18" width="70" height="14" fill="var(--ph-ink)"/><rect x="72" y="32" width="70" height="14" fill="var(--ph-a)"/><rect x="72" y="46" width="70" height="14" fill="var(--ph-ink)"/><circle cx="107" cy="39" r="6" fill="var(--ph-near)"/>`+Array.from({length:9},(_,i)=>ppl(120+i*20,152,.7+rnd(i)*.15)).join(''),
+ church:()=>G(144)+`<rect x="90" y="92" width="120" height="52" fill="var(--ph-mid)"/><rect x="130" y="42" width="40" height="102" fill="var(--ph-mid)"/><polygon points="126,42 150,8 174,42" fill="var(--ph-ink)"/><rect x="148" y="-2" width="4" height="16" fill="var(--ph-ink)"/><rect x="142" y="2" width="16" height="3" fill="var(--ph-ink)"/><path d="M142 144v-22a8 8 0 0 1 16 0v22z" fill="var(--ph-ink)"/>`+Array.from({length:7},(_,i)=>ppl(60+i*26,156,.7)).join(''),
+ crowd:()=>`<polygon points="120,0 180,0 250,110 50,110" fill="var(--ph-a)" opacity=".28"/><rect y="40" width="300" height="30" fill="var(--ph-mid)" opacity=".7"/>`+Array.from({length:60},(_,i)=>`<circle cx="${6+(i%15)*20+rnd(i)*6}" cy="${112+Math.floor(i/15)*14}" r="${5+Math.floor(i/15)*.8}" fill="var(--ph-ink)"/>`).join(''),
+ street:()=>G(138)+[0,1,2,3,4,5].map(i=>`<rect x="${i*52-4}" y="${40+rnd(i+3)*40}" width="46" height="110" fill="var(--ph-mid)" opacity="${.55+rnd(i)*.4}"/>`).join('')+`<rect x="70" y="106" width="130" height="30" rx="4" fill="var(--ph-ink)"/>`+[0,1,2,3,4].map(i=>`<rect x="${78+i*24}" y="112" width="16" height="12" fill="var(--ph-b)"/>`).join('')+`<line x1="0" y1="80" x2="300" y2="84" stroke="var(--ph-ink)"/>`,
+ strike:()=>G(140)+`<rect x="40" y="50" width="220" height="90" fill="var(--ph-mid)"/><rect x="124" y="70" width="52" height="70" fill="var(--ph-ink)"/>`+Array.from({length:13},(_,i)=>ppl(14+i*22,152+(i%3),1.1)+(i%3===0?`<rect x="${6+i*22}" y="${118-(i%2)*6}" width="18" height="12" fill="var(--ph-a)"/><rect x="${14+i*22}" y="${128-(i%2)*6}" width="2" height="12" fill="var(--ph-ink)"/>`:'')).join(''),
+ market:()=>G(140)+[0,1,2].map(i=>`<polygon points="${20+i*92},60 ${96+i*92},60 ${104+i*92},82 ${12+i*92},82" fill="${i%2?'var(--ph-a)':'var(--ph-ink)'}"/><rect x="${22+i*92}" y="82" width="72" height="58" fill="var(--ph-mid)"/><rect x="${28+i*92}" y="112" width="60" height="18" fill="var(--ph-b)"/>`).join('')+ppl(60,154,1)+ppl(160,155,1)+ppl(250,154,1),
+ coal:()=>`<polygon points="0,120 90,100 190,116 300,96 300,170 0,170" fill="var(--ph-near)"/><polygon points="120,140 150,56 180,140" fill="none" stroke="var(--ph-ink)" stroke-width="3"/><line x1="130" y1="108" x2="170" y2="108" stroke="var(--ph-ink)" stroke-width="3"/><circle cx="150" cy="50" r="12" fill="none" stroke="var(--ph-ink)" stroke-width="4"/><ellipse cx="236" cy="142" rx="52" ry="18" fill="var(--ph-ink)"/>`+ppl(40,152,1.1)+ppl(60,152,1.1)+ppl(82,153,1.1)
+};
+function photoSVG(n){
+  return `<svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ảnh minh họa"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ph-a)"/><stop offset="1" style="stop-color:var(--ph-b)"/></linearGradient><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .32 0"/></filter></defs><rect width="300" height="170" fill="url(#sk)"/>${(SCENES[n]||SCENES.street)()}<rect width="300" height="170" filter="url(#gr)"/></svg>`;
+}
+/* ===== LUẬT ===== */
+const rulesFor=d=>S.mode==='endless'?endRules(d):RULES.filter(r=>r.from<=d&&(r.to==null||d<=r.to));
+const blackFor=d=>S.mode==='endless'?endBlack(d):BLACK.filter(b=>b.from<=d);
+function viol(tagStr,d){
+  const tags=(tagStr||'').split(',').filter(Boolean),out=[];
+  rulesFor(d).forEach(r=>{
+    if(r.tag&&tags.includes(r.tag)&&!(r.unless&&tags.includes(r.unless)))out.push(r.t);
+    if(r.fig)tags.forEach(t=>{if(t.startsWith('fig:')){const[,k,v]=t.split(':');if(BUL[k]&&v!=='@'&&BUL[k].v.replace(',',';')!==v)out.push('Số liệu sai: '+BUL[k].label)}});
+  });
+  blackFor(d).forEach(b=>{if(tags.includes(b.tag))out.push('Danh sách cấm tên: '+b.name)});
+  return out;
+}
+const uniq=a=>[...new Set(a)];
+function analyze(a,d){
+  const segV=a.s.map(x=>viol(x[1],d));
+  const phV=a.p?viol(a.p[2],d):[];
+  const byV=a.byTag?viol(a.byTag,d):[];
+  const intended=(byV.length||segV.every(v=>v.length))?'reject':(segV.some(v=>v.length)||phV.length)?'cut':'approve';
+  return{segV,phV,byV,intended};
+}
+/* ===== PHẦN THƯỞNG DÁN TƯỜNG ===== */
+const REW={
+ e7:{n:'Giấy khen Một tuần ở bàn duyệt',d:'Bảy ngày làm việc ở chế độ vô hạn.',k:'cert'},
+ e14:{n:'Huy hiệu Hai tuần bền bỉ',d:'Mười bốn ngày làm việc.',k:'badge'},
+ e21:{n:'Huân chương Ba tuần không nghỉ',d:'Hai mươi mốt ngày làm việc.',k:'medal'},
+ gk1:{n:'Giấy khen Ngày làm việc không sai sót',d:'Một ngày không bị cảnh cáo lần nào.',k:'cert'},
+ gk3:{n:'Bằng khen Chiến sĩ thi đua',d:'Ba ngày làm việc không bị cảnh cáo.',k:'cert2'},
+ hh:{n:'Huy hiệu Cây bút đỏ',d:'Mười lăm quyết định đúng quy định.',k:'badge'},
+ ant:{n:'Thư khen của Cơ quan An ninh',d:'Vì tinh thần cảnh giác cách mạng.',k:'letter'},
+ hc3:{n:'Huân chương Lao động hạng Ba',d:'Ba lần báo cáo đồng nghiệp.',k:'medal'},
+ tomi:{n:'Bức vẽ của Tomi',d:'Bố ngồi ở bàn, bên cạnh có một lò sưởi. Tomi tô đỏ cây bút.',k:'draw'},
+ pb:{n:'Phong bì trống của Halm',d:'Không có gì bên trong, và bạn hiểu ý ông.',k:'env'}
+};
+function checkRewards(){
+  S.rewards=S.rewards||[];const n=[];
+  const g=id=>{if(!S.rewards.includes(id)){S.rewards.push(id);n.push(id)}};
+  if((S.cleanDays||0)>=1)g('gk1');
+  if((S.cleanDays||0)>=3)g('gk3');
+  if(S.st.ok+S.st.cut+S.st.rej>=15)g('hh');
+  if(S.den>=1)g('ant');
+  if(S.den>=3)g('hc3');
+  if(S.flags.tomi)g('tomi');
+  if(S.day>=10&&S.flags.halm_pact&&S.mode!=='endless')g('pb');
+  if(S.mode==='endless'){if(S.day>=7)g('e7');if(S.day>=14)g('e14');if(S.day>=21)g('e21')}
+  return n;
+}
+/* ===== TRẠNG THÁI ===== */
+const SAVE_KEY='butdo1974';
+function fresh(){return{screen:'title',day:1,i:0,queue:[],money:60,file:10,trust:0,fam:{marta:100,lena:100,tomi:100},saved:0,sent:0,den:0,denNames:[],cites:0,citesToday:0,incomeToday:0,fineToday:0,flags:{},st:{ok:0,cut:0,rej:0,half:0},mode:'story',seed:0,rewards:[],cleanDays:0,newRw:[],introRw:[],contact:false,delivered:false,burned:false,clock:480,view:'desk',desk:{it:{},anim:'drop',phase:'idle',z:5,dragged:false,moved:false},cur:{strikes:[],photo:false,save:false,cd:false},slip:null,ledger:null,night:null,ending:null,arrestCause:''}}
+let S=fresh();
+function condOK(c){if(!c)return true;return c[0]==='!'?!S.flags[c.slice(1)]:!!S.flags[c]}
+function buildQueue(){if(S.mode==='endless'){S.queue=genRegister(S.day).map(a=>a.id);return}
+  S.queue=ART.filter(a=>a.d===S.day&&condOK(a.if)).map(a=>a.id)}
+const artOf=id=>ART.find(a=>a.id===id);
+const curArt=()=>artOf(S.queue[S.i]);
+function startDay(){
+  S.i=0;S.citesToday=0;S.incomeToday=0;S.fineToday=0;S.clock=480;S.view='desk';S.cur={strikes:[],photo:false,save:false,cd:false};S.slip=null;
+  if(S.mode==='endless')endBUL(S.day);
+  if(S.mode!=='endless'&&S.day===8)S.flags['dm_'+damOutcome()]=1;
+  if(S.mode!=='endless'&&S.day===10&&S.flags.halm_pact)S.file=Math.max(0,S.file-6);
+  if(S.desk){S.desk.it.paper=null;S.desk.it.memo=null;S.desk.it.vslip=null;S.desk.anim='drop';S.desk.phase='idle'}
+  S.introRw=checkRewards();S.newRw=(S.newRw||[]).concat(S.introRw);
+  buildQueue();S.screen='intro'}
+/* ===== QUYẾT ĐỊNH ===== */
+function cite(res,reasons){
+  S.cites++;S.citesToday++;S.file+=3;res.cited=true;res.reasons=reasons;res.kind='cite';res.pay=0;
+  if(S.citesToday<=2){res.title='Cảnh cáo lần '+S.citesToday+' (chưa phạt)'}
+  else{res.title='Cảnh cáo lần '+S.citesToday+': phạt 5 đ';res.fine=5;S.fineToday+=5}
+}
+function decide(action){
+  const a=curArt(),d=S.day,c=S.cur,an=analyze(a,d);
+  const strikes=new Set(c.strikes);
+  const res={pay:0,fine:0,reasons:[],title:'',kind:'ok',stamp:'',out:''};
+  let kind=action;
+  if(action==='ok'){
+    res.stamp='DUYỆT';
+    const missed=[];
+    an.segV.forEach((v,i)=>{if(v.length&&!strikes.has(i))missed.push(...v)});
+    if(an.phV.length&&!c.photo)missed.push(...an.phV);
+    if(an.byV.length)missed.push(...an.byV);
+    const extra=an.segV.some((v,i)=>!v.length&&strikes.has(i))||(a.p&&!an.phV.length&&c.photo);
+    const untouched=strikes.size===0&&!c.photo;
+    if((a.ken||a.byTag==='kền')&&untouched&&missed.length)kf('ken_pass');
+    if(a.bribe&&untouched&&missed.length){S.incomeToday+=a.bribe}
+    if(missed.length){
+      cite(res,uniq(missed).map(m=>'Đã lọt: '+m));
+      if(untouched&&a.hot)S.file+=a.hot;
+    }else if(extra){res.kind='half';res.pay=2;res.title='Duyệt, cắt thừa';res.reasons=['Bạn đã gạch những câu không vi phạm. Bài được in nhưng ngắn đi.'];S.st.half++}
+    else{res.pay=4;res.title='Đúng quy định';if(strikes.size||c.photo)S.st.cut++;else S.st.ok++}
+    if(a.bribe&&untouched&&missed.length)res.reasons.push('Phong bì kèm theo: +'+a.bribe+' đ (đã tính vào ví).');
+    if(a.truth==='f')S.trust+=a.tp||0;
+    if(untouched&&a.truth==='t'&&a.pub>=2)S.trust+=2;
+    if(!untouched&&a.pub>=2)S.trust-=1;
+    if(a.fl){if(untouched&&a.fl.full)S.flags[a.fl.full]=1;if(!untouched&&a.fl.cut)S.flags[a.fl.cut]=1}
+    if(a.o&&a.o.a)res.out=a.o.a;
+  }else if(action==='rej'){
+    res.stamp='BÁC';
+    if(an.intended==='reject'){res.pay=4;res.title='Đúng quy định';S.st.rej++}
+    else if(an.intended==='cut'){res.kind='half';res.pay=2;res.title='Bác an toàn';res.reasons=['Bài còn có thể sửa bằng cách gạch. Bác là chắc chắn nhưng tòa soạn thiếu bài.'];S.st.half++}
+    else cite(res,['Bác bài đủ tiêu chuẩn, làm hụt chỉ tiêu xuất bản.']);
+    S.trust+=a.ts||0;
+    if(a.fl&&a.fl.r)S.flags[a.fl.r]=1;
+    if(a.o&&a.o.r)res.out=a.o.r;
+    if(c.save&&S.contact){S.saved++;S.file+=5;S.flags['sv_'+a.id]=1;res.reasons.push('Bạn đã lén giữ một bản thảo. Rủi ro +.')}
+  }else{
+    res.stamp='TỐ GIÁC';res.kind='den';res.title='Đã báo cho An ninh';res.pay=12;
+    res.reasons=['Thưởng 12 đ. Hồ sơ của bạn được ghi thêm một dòng khen.'];
+    S.den++;S.flags.den_any=1;S.denNames.push(a.by);S.flags['den_'+a.id]=1;S.file=Math.max(0,S.file-10);S.trust-=2;
+    res.out=a.by+' được mời lên làm việc với An ninh và không trở lại tòa soạn.';
+  }
+  S.incomeToday+=res.pay;res.net=res.pay-res.fine;
+  S.clock+=50;S.slip=res;S.cur.save=false;
+  return res;
+}
+function nextArticle(){
+  S.slip=null;S.i++;S.cur={strikes:[],photo:false,save:false,cd:false};
+  if(S.i>=S.queue.length){startLedger()}
+}
+/* ===== SỔ CÁI ===== */
+function startLedger(){
+  const d=S.day,E=S.mode==='endless',L=E?{rent:d%3===0?20+2*Math.floor(d/3):0,food:12+Math.floor(d/4),med:d>=2?10+Math.floor(d/8):0,heat:d>=3?6+Math.floor(d/6):0}:{rent:(d===4||d===7||d===10)?20:0,food:12,med:d>=2?10:0,heat:d>=3?6:0};
+  let bal=S.money+S.incomeToday-S.fineToday;
+  L.on={};['rent','food','med','heat'].forEach(k=>{if(L[k]&&bal>=L[k]){L.on[k]=true;bal-=L[k]}else L.on[k]=false});
+  if(S.citesToday===0&&S.queue.length>=3)S.cleanDays=(S.cleanDays||0)+1;
+  S.newRw=(S.newRw||[]).concat(checkRewards());
+  S.ledger=L;S.screen='ledger';S.clock=18*60;
+}
+function ledgerBal(){const L=S.ledger;let b=S.money+S.incomeToday-S.fineToday;['rent','food','med','heat'].forEach(k=>{if(L[k]&&L.on[k])b-=L[k]});return b}
+function toggleSpend(k){const L=S.ledger;if(!L[k])return;if(L.on[k])L.on[k]=false;else if(ledgerBal()>=L[k])L.on[k]=true}
+function confirmLedger(){
+  const L=S.ledger,d=S.day,f=S.fam;
+  const bal=ledgerBal();S.money=Math.max(0,bal);
+  const hit=(k,v)=>{f[k]=Math.max(0,Math.min(100,f[k]+v))};
+  if(!L.on.food)['marta','lena','tomi'].forEach(k=>hit(k,-20));
+  if(L.heat&&!L.on.heat)['marta','lena','tomi'].forEach(k=>hit(k,-10));
+  if(L.med&&!L.on.med)hit('marta',-25);
+  if(L.rent&&!L.on.rent){S.file+=10;['marta','lena','tomi'].forEach(k=>hit(k,-10))}
+  if(L.on.food&&(!L.heat||L.on.heat))['marta','lena','tomi'].forEach(k=>hit(k,5));
+  if(L.med&&L.on.med)hit('marta',8);
+  S.ledger=null;
+  const dead=['marta','lena','tomi'].find(k=>f[k]<=0);
+  if(dead){return endGame('death',dead)}
+  if(S.file>=70){S.arrestCause='file';return endGame('arrest')}
+  const ev=S.mode==='endless'?endNightEv():nightEvent(),ids=[];
+  if(ev)ids.push(ev.id);
+  const kn=kenNight();if(kn)ids.push(kn);
+  if(ids.length){S.night={id:ids.shift(),stage:'ask',res:''};S.nightQ=ids;S.screen='night'}
+  else afterNight();
+}
+const kf=(k,n)=>{S.flags[k]=(S.flags[k]||0)+(n==null?1:n)};
+function kenNight(){
+  if(S.mode==='endless')return null;
+  const d=S.day,f=S.flags,eng=f.ken_aid||f.ken_pass||f.ken_fav2;
+  if(d===3)return 'k3';if(d===5)return 'k5';
+  if(d===7&&eng)return 'k7';if(d===9&&eng)return 'k9';
+  return null;
+}
+function afterNight(){
+  if(S.nightQ&&S.nightQ.length){S.night={id:S.nightQ.shift(),stage:'ask',res:''};return}
+  S.night=null;S.nightQ=[];
+  if(S.day>=10&&S.mode!=='endless'){return finalCheck()}
+  S.day++;startDay();
+}
+/* ===== SỰ KIỆN ĐÊM ===== */
+function nightEvent(){
+  const d=S.day;
+  if([1,2,4,5,6,7,8,9,10].includes(d))return{id:'n'+d};
+  return null;
+}
+function nightData(){
+  const n=S.night.id;
+  if(n[0]==='e')return endNightData(n);
+  if(n==='k3')return{title:'Gói nhỏ trước cửa',text:['Một gói giấy dầu nằm trước cửa nhà bạn, buộc dây gai. Bên trong có một lọ thuốc kháng sinh, mười lăm đồng và một tờ giấy in hình con kền kền.','Dòng chữ đánh máy: Không điều kiện. Lần này.'+(S.flags.ken_pass?' Cảm ơn anh vì bài viết.':'')],
+    ch:[{t:'Mang gói vào nhà (hồ sơ +3)',f(){kf('ken_aid');S.money+=15;S.fam.marta=Math.min(100,S.fam.marta+22);S.file+=3;return 'Bà Marta uống liều thuốc đầu tiên lúc nửa đêm. Sáng ra tiếng ho của bà nhẹ hơn. Lena nhìn lọ thuốc không có nhãn mà không hỏi gì.'}},
+        {t:'Để nguyên ngoài cửa',f(){S.flags.ken_ref=1;return 'Bạn để gói giấy ở ngưỡng cửa đến sáng. Khi bạn ra khỏi nhà, nó đã biến mất.'}}]};
+  if(n==='k5')return{title:'Cô bán hoa',text:['Một cô gái đội khăn đỏ chờ ở cổng tòa soạn, tay cầm bó cúc héo. Cô bước song song với bạn một đoạn mà không nhìn bạn.',S.flags.ken_aid?'Người của chúng tôi cần biết Thanh tra Kessler định kiểm tra tủ hồ sơ khi nào. Anh đã nhận thuốc của chúng tôi rồi, anh Rusk. Đổi lại, tiền thuê nhà tháng này sẽ có người trả.':'Người của chúng tôi cần biết Thanh tra Kessler định kiểm tra tủ hồ sơ khi nào. Anh chưa nợ chúng tôi gì cả. Nhưng nếu anh nói, tiền thuê nhà tháng này sẽ có người trả.'],
+    ch:[{t:'Nói điều bạn nghe được (hồ sơ +6)',f(){S.flags.ken_fav2=1;kf('ken_aid');S.money+=20;['marta','lena','tomi'].forEach(k=>{S.fam[k]=Math.min(100,S.fam[k]+8)});S.file+=6;return 'Cô gái gật đầu và biến mất vào đám đông trước cổng nhà máy. Sáng hôm sau, tiền thuê nhà đã được trả, bằng những tờ tiền còn thơm mùi nhựa thông.'}},
+        {t:'Từ chối và bước đi',f(){return 'Cô gái không giữ bạn lại. Bó cúc héo rơi xuống nền tuyết sau lưng bạn.'}},
+        {t:'Báo cô gái cho An ninh (hồ sơ -8)',f(){S.den++;S.flags.den_any=1;S.denNames.push('một cô gái bán hoa');S.file=Math.max(0,S.file-8);S.trust-=1;S.flags.ken_betray=1;return 'Hai người đàn ông áo khoác xám xuất hiện từ góc phố. Bạn không quay lại nhìn. Chiều nay bạn không muốn biết cô ấy có đi xa được không.'}}]};
+  if(n==='k7')return{title:'Chuyến xe thứ Tư',text:['Người của Đàn Kền Kền không còn lén lút. Hai người đàn ông đợi sẵn trong cầu thang tối, một người cầm tờ giấy in hình con kền kền.','Ngày mai mưa sẽ vượt mức thiết kế. Chúng tôi biết điều anh biết. Hãy giao cho chúng tôi những bản thảo anh đã giữ, chúng tôi sẽ in và rải khắp hạ lưu. Sau đó, chúng tôi đưa gia đình anh qua biên giới. Có ba chỗ trên chuyến xe thứ Tư.'],
+    ch:[...(S.saved>0?[{t:'Giao bản thảo và nhận ba chỗ trên xe (hồ sơ +10)',f(){S.flags.ken_pact=1;kf('ken_aid');S.flags.ken_got=S.saved;S.saved=0;S.file+=10;return 'Họ nhận gói giấy của bạn như nhận một ổ bánh mì còn nóng. Người cầm tờ giấy nói: Thứ Tư. Ba giờ sáng. Đừng mang nhiều.'}}]:[]),
+        {t:'Xin ba chỗ trên xe, không giao gì (hồ sơ +6)',f(){S.flags.ken_pact=1;kf('ken_aid');S.file+=6;return 'Hai người nhìn nhau rất lâu. Rồi người kia gật: Chúng tôi sẽ nhớ chuyện này. Họ biến mất trong bóng tối cầu thang.'}},
+        {t:'Từ chối',f(){S.flags.ken_ref2=1;return 'Người đàn ông nhét tờ giấy kền kền vào lại túi áo. Chúng tôi không ép ai cả, anh Rusk. Chúng tôi chỉ nhớ.'}}]};
+  if(n==='k9')return{title:'Cái giá',text:['Đêm thứ ba sau trận lũ, người đàn ông cầm tờ giấy kền kền lại đứng trong cầu thang nhà bạn. Lần này ông ta không còn lịch sự.',S.flags.ken_pact?'Chuyến xe thứ Tư vẫn giữ chỗ cho anh. Nhưng chúng tôi cần thêm một việc: ngày mai lời kêu gọi tổng đình công phải xuất hiện trên mặt báo.':'Anh đã nhận của chúng tôi, anh Rusk. Chúng tôi không nói đó là món quà. Ngày mai lời kêu gọi tổng đình công phải xuất hiện trên mặt báo.'],
+    ch:[{t:'Làm theo (hồ sơ +12)',f(){kf('ken_pass');S.flags.ken_serve=1;S.file+=12;return 'Bạn gật đầu. Ngón tay bạn không còn run như đêm đầu tiên. Đó là điều làm bạn sợ nhất.'}},
+        {t:'Từ chối (hồ sơ +10)',f(){S.flags.ken_burn=1;S.file+=10;return 'Người đàn ông không nói gì thêm. Ông ta để lại một tờ giấy gấp tư trên bậc thang và đi xuống từng bậc một. Bạn biết nó sẽ nằm trên bàn Kessler trước trưa mai.'}}]};
+  if(n==='n1')return{title:'Bài tập của Tomi',text:['Tomi mang vở về nhà. Trang đầu viết bằng nét chữ tròn: Đề bài, viết về nghề của bố em.','Cậu bé chống cằm ngồi đợi, bút chì dựng sẵn, chờ bạn nói điều gì đó để chép.'],
+    ch:[{t:'Bố giữ cho tờ báo sạch sẽ.',f(){S.flags.tomi='sach';return 'Tomi chép từng chữ, rất chậm, môi mấp máy theo. Bạn nhìn nét chữ ấy và nghĩ nó sẽ nằm trong cặp sách của con suốt mùa đông.'}},
+        {t:'Bố chọn những điều mọi người nên đọc.',f(){S.flags.tomi='chon';return 'Tomi nhíu mày: Vậy còn những điều không nên đọc thì sao hả bố? Bạn nói con còn nhỏ, rồi bảo con đi ngủ.'}},
+        {t:'Bố ngồi ở bàn và đóng dấu.',f(){S.flags.tomi='dau';return 'Tomi cười khúc khích rồi vẽ một con dấu thật to bên lề vở. Lena nhìn bạn, không cười.'}}]};
+  if(n==='n5')return{title:'Một ly rượu',text:['Tổng biên tập Halm giữ bạn lại sau giờ làm. Ông rót rượu mận vào hai cốc trà, đóng cửa, rồi nói rất khẽ.','Tôi đọc hết những gì cậu gửi sang bàn tôi tuần này. Nếu tuần sau có chuyện ở thượng nguồn, tôi không muốn tên mình dính vào bất cứ bài nào cậu duyệt. Đổi lại, tôi sẽ không hỏi đến ngăn kéo của cậu.'],
+    ch:[{t:'Hứa với ông ấy',f(){S.flags.halm_pact=1;return 'Halm gật đầu, uống cạn cốc. Bàn tay ông run nhẹ khi đặt cốc xuống. Bạn không biết ông ấy sợ cái gì hơn: thượng nguồn hay chính phòng họp của mình.'}},
+        {t:'Không hứa gì',f(){return 'Halm nhìn bạn một lúc, rồi mỉm cười như người vừa nghe một câu trả lời đã đoán trước. Ông rót thêm rượu cho riêng mình.'}}]};
+  if(n==='n8')return{title:'Lena hỏi',text:['Lena không bật đèn. Cô ngồi bên cửa sổ, đài phát thanh vặn nhỏ đến mức chỉ còn tiếng rì rào.','Anh có biết chuyện ở hạ lưu không? Cô hỏi nhỏ. Hàng xóm kể người ta đi bộ từ đó về, trên đường chỉ thấy người mà không thấy xe.'],
+    ch:[{t:'Kể hết cho Lena (hồ sơ +2)',f(){S.flags.lena_told=1;S.file+=2;return 'Bạn kể về những bức thư, về chiếc bút đỏ, về những dòng chữ bạn đã gạch. Lena nghe đến hết rồi nắm tay bạn. Cô không nói bạn sai. Cô cũng không nói bạn đúng.'}},
+        {t:'Nói đó chỉ là thiên tai',f(){return 'Lena gật đầu và vặn đài to thêm một chút. Cả hai cùng nghe một bản nhạc không ai thích.'}}]};
+  if(n==='n9'){
+    return{title:'Thanh tra Kessler',text:['Mười giờ đêm, Thanh tra Kessler đứng trước cửa nhà bạn, mũ phủ tuyết, hai tay đút túi áo. Ông xin phép vào một lát và không ngồi.','Anh Rusk, tôi không đến để bắt anh. Tôi đến để tìm người. Có ai ở tòa soạn này đã làm rò rỉ tin về mực nước hồ Hạ Tân không?'],
+      ch:[{t:'Đưa tên Tomas Brenn (hồ sơ -10)',f(){S.den++;S.denNames.push('Tomas Brenn');S.flags.den_any=1;S.flags.gave_tomas=1;S.file=Math.max(0,S.file-10);S.trust-=2;return 'Kessler viết tên vào cuốn sổ nhỏ mà không ngẩng lên. Cảm ơn anh. Ông chạm mũ rồi đi. Sau khi cửa khép lại, Lena hỏi ai thế. Bạn nói hàng xóm hỏi mượn muối.'}},
+          ...(S.contact?[{t:'Đưa địa chỉ nhà in Brandt (hồ sơ -15)',f(){S.flags.betray_brandt=1;S.contact=false;S.saved=0;S.den++;S.denNames.push('Brandt');S.flags.den_any=1;S.file=Math.max(0,S.file-15);S.trust-=3;return 'Kessler ghi chép thật chậm. Bạn nghe tiếng ngòi bút lướt trên giấy và biết rằng nó sẽ không bao giờ ngừng vang trong đầu bạn.'}}]:[]),
+          {t:'Nói bạn không biết gì (hồ sơ +6)',f(){S.file+=6;return 'Kessler gật đầu, nhìn quanh căn phòng nhỏ: lò sưởi, giường bà Marta, cuốn vở của Tomi trên bàn. Rồi ông nói: Tôi sẽ quay lại. Không phải ngay đâu.'}}]};
+  }
+  if(n==='n10')return{title:'Chiếc ghế của Halm',text:['Cuối ngày, Kessler gọi bạn vào phòng riêng và đặt lên bàn một tờ quyết định đã đánh máy sẵn. Chỗ ký tên còn để trống.','Ghế Phó Tổng biên tập, ông nói. Anh làm việc đúng quy định, hồ sơ anh không có vết. Tôi cần một người hiểu điều gì nên in và điều gì không.'],
+    ch:[{t:'Ký nhận chức Phó Tổng biên tập (hồ sơ -20)',f(){S.flags.promoted=1;S.file=Math.max(0,S.file-20);S.trust-=3;return 'Bạn ký bằng chính cây bút đỏ của mình. Kessler gật đầu như thể câu trả lời đã được viết sẵn từ lâu.'}},
+        {t:'Xin ở lại vị trí cũ (hồ sơ +5)',f(){S.file+=5;return 'Kessler nhìn bạn rất lâu, rồi cất tờ quyết định vào cặp. Chúng ta sẽ còn gặp nhau, anh Rusk.'}},
+        ...(S.contact&&S.saved>0?[{t:'Đem bản thảo đến nhà in Brandt',f(){S.delivered=true;return 'Bạn đi ngược chiều gió suốt nửa thành phố. Cái cặp trên vai nhẹ hơn bạn tưởng.'}}]:[]),
+        {t:'Về nhà',f(){return 'Bạn đi bộ về. Khu phố vẫn như hôm qua, chỉ có bạn là khác.'}}]};
+  if(n==='n2')return{title:'Tiếng gõ cửa',text:['Gần mười giờ đêm có người gõ cửa. Qua khe cửa là một người đàn ông mặc áo khoác thợ in, tay bẩm tím vết mực.','Ông tự giới thiệu là Brandt, làm ở một nhà in ngoài cổng phía Nam. Ông nói rất nhanh: có người cần giữ lại những bài báo mà tòa soạn không in. Nếu bạn muốn, ông sẽ đến lấy.'],
+    ch:[{t:'Nghe ông ta nói thêm (hồ sơ +4)',f(){S.contact=true;S.file+=4;return 'Brandt đưa cho bạn một địa chỉ viết tay rồi đi mất trong cầu thang tối. Từ giờ, bên cạnh nút BÁC sẽ có thêm lựa chọn lén giữ bản thảo.'}},
+        {t:'Đóng cửa lại',f(){return 'Bạn đóng cửa. Lena hỏi ai thế. Bạn đáp nhầm số nhà.'}}]};
+  if(n==='n4'){
+    if(S.flags.den_d3a7)return{title:'Bà Karin',text:['Một bà cụ đứng trước cửa nhà bạn, khăn len phủ kín đầu. Bà là mẹ của Mila Brandt.','Bà không khóc. Bà chỉ hỏi bạn có biết con gái bà đang ở đâu không, vì bà nghe nói bạn là người ký duyệt cuối cùng.'],
+      ch:[{t:'Đưa bà 10 đồng',f(){S.money=Math.max(0,S.money-10);return 'Bà nhìn tờ tiền một lúc lâu rồi đưa lại. Bà không nhận. Bà đi xuống cầu thang chậm rãi, từng bậc một.'}},
+          {t:'Nói bạn không biết gì',f(){return 'Bà gật đầu như thể đã biết trước câu trả lời. Cánh cửa khép lại. Bạn đứng thêm rất lâu ở hành lang.'}}]};
+    return{title:'Mảnh giấy của Mila',text:['Sáng nay Mila nhét vào tay bạn một mảnh giấy gấp tư, lúc đi ngang bàn biên tập. Đến tối bạn mới dám mở.','Trên giấy chỉ có một dòng: Nhà in Brandt, cổng phía Nam. Họ nhận bản thảo vào bất cứ đêm nào.'],
+      ch:[{t:S.contact?'Giữ mảnh giấy (hồ sơ +2)':'Giữ mảnh giấy và nhớ địa chỉ (hồ sơ +3)',f(){if(!S.contact){S.contact=true;S.file+=3}else S.file+=2;return 'Bạn nhét mảnh giấy vào lớp lót mũ. Ngày mai bạn sẽ nhìn Mila khác đi.'}},
+          {t:'Đốt mảnh giấy trong lò',f(){return 'Giấy cháy trong một giây. Lena ngẩng lên nhìn, không hỏi gì.'}}]};
+  }
+  if(n==='n6'){
+    if(S.saved>0)return{title:'Trước giờ kiểm tra',text:['Thanh tra Kessler sẽ mở tủ hồ sơ vào sáng mai. Trong ngăn kéo dưới của bạn đang có '+S.saved+' bản thảo bị bác mà bạn không nỡ bỏ.'],
+      ch:[{t:'Đốt hết (hồ sơ -8)',f(){S.saved=0;S.file=Math.max(0,S.file-8);S.burned=true;return 'Bạn xé từng tờ, thả vào lò. Những dòng chữ cháy lên rồi tắt. Mila, Vasko, bà Anka, cả những công nhân dệt Lipa, tất cả hóa thành khói.'}},
+          {t:'Giấu dưới ván sàn nhà',f(){return 'Bạn mang chúng về nhà, nhét dưới tấm ván lỏng cạnh giường bà Marta. Bà Marta thở khò khè, không biết gì.'}},
+          ...(S.contact?[{t:'Gửi ngay cho Brandt (hồ sơ +6)',f(){S.sent+=S.saved;S.saved=0;S.file+=6;return 'Bạn đi bộ nửa thành phố trong tuyết. Brandt nhận gói giấy mà không nói một lời, chỉ nắm chặt tay bạn.'}}]:[])]};
+    return{title:'Đêm trước thanh tra',text:['Thanh tra Kessler sẽ mở tủ hồ sơ vào sáng mai. Ngăn kéo của bạn trống, và lần đầu tiên bạn không biết đó là điều đáng mừng hay đáng tiếc.'],ch:[{t:'Đi ngủ',f(){return 'Bạn nằm nghe tiếng ho của bà Marta cho đến sáng.'}}]};
+  }
+  if(n==='n7'){
+    const can=S.contact&&S.saved>0;
+    return{title:'Trước bình minh',text:['Báo đã lên khuôn. Ngoài trời mưa nặng hạt, và tiếng nước từ phía Bắc dội về thành phố qua radio như một lời đe dọa.',can?'Trong cặp của bạn có '+S.saved+' bản thảo chưa từng được in. Nhà in Brandt vẫn mở cửa suốt đêm.':'Bạn chẳng còn gì để mang đi, ngoài những gì bạn đã nhìn thấy.'],
+      ch:[...(can?[{t:'Mang bản thảo đến nhà in Brandt',f(){S.delivered=true;return 'Bạn bước ra mưa. Tiếng giày của bạn là âm thanh duy nhất trên phố.'}}]:[]),
+          {t:'Về nhà, ôm gia đình',f(){return 'Bạn đóng cửa lại. Lena nắm tay bạn trong bóng tối.'}}]};
+  }
+}
+function nightChoose(i){
+  const d=nightData();S.night.res=d.ch[i].f();S.night.stage='res';
+}
+const uprising=()=>!!(S.flags.ken_serve&&S.flags.ken_pact&&(S.flags.ken_pass||0)>=3);
+function revoOK(){return !!S.flags.ken_serve&&(S.flags.ken_pass||0)>=3&&!S.flags.ken_burn}
+function finalCheck(){
+  if(revoOK()&&S.file<70)return endGame('normal');
+  if(uprising())return endGame('normal');
+  if((S.flags.ken_aid||S.flags.ken_fav2||(S.flags.ken_pass||0)>=2)&&S.file>=58){S.arrestCause='ken';return endGame('arrest')}
+  if(S.flags.ken_burn&&S.file>=45){S.arrestCause='ken';return endGame('arrest')}
+  if(S.saved>0&&!S.delivered&&S.file>=45){S.arrestCause='search';return endGame('arrest')}
+  if(S.delivered&&S.file>=60){S.arrestCause='followed';return endGame('arrest')}
+  endGame('normal');
+}
+function damOutcome(){
+  if(S.flags.dam_warn)return 'warn';
+  if(S.delivered&&S.flags.sv_d7a4)return 'leak';
+  if(S.flags.ken_pact&&S.flags.sv_d7a4)return 'leak';
+  return 'flood';
+}
+function endGame(kind,who){
+  if(S.mode==='endless'&&(kind==='death'||kind==='arrest'))return endEndless(kind,who);
+  let e;
+  const dam=damOutcome();
+  if(kind==='arrest'){
+    const t={ken:'Kessler không hỏi gì cả. Ông đặt lên bàn một tờ giấy có hình con kền kền, đã nhàu đi vì nằm quá lâu trong túi áo của bạn. Lena nhìn tờ giấy, rồi nhìn bạn. Bà Marta, lần đầu tiên, không hỏi Elan đi đâu thế.',file:'Ba giờ sáng, xe dừng dưới phố. Hồ sơ của bạn đã dày đến mức không ai cần lý do nữa. Lena ôm Tomi đứng bên cửa. Bà Marta hỏi: Elan đi đâu thế?',search:'Thanh tra Kessler không nói nhiều. Ông mở tủ, lấy ra những tờ giấy bạn đã giữ lại, đặt lên bàn, rồi nhìn bạn rất lâu.',followed:'Bạn rẽ vào con hẻm sau nhà in. Hai người đàn ông đã đứng đợi sẵn dưới mái hiên, như thể họ đã đợi bạn từ nhiều tuần trước.'}[S.arrestCause];
+    e={title:'Ba giờ sáng',kick:'Kết thúc: Bị bắt',body:[t,'Số báo sáng thứ Hai vẫn ra đúng giờ. Tên bạn không xuất hiện ở đâu trong đó.']};
+  }else if(kind==='death'){
+    const nm={marta:'bà Marta',lena:'Lena',tomi:'cậu bé Tomi'}[who];
+    e={title:'Mùa đông nhà Rusk',kick:'Kết thúc: Không đủ ấm',body:[`${nm[0].toUpperCase()+nm.slice(1)} không qua nổi những ngày này. Thiếu ăn, thiếu thuốc và thiếu than đã làm điều mà không chỉ thị nào dám viết ra.`,'Bạn vẫn đến tòa soạn sáng hôm sau, vì đồng lương ấy vẫn cần cho những người còn lại. Chiếc bút đỏ nặng hơn trước.']};
+  }else if(uprising()){
+    const dl={warn:'Bốn nghìn người ở hạ lưu Lura là những người đầu tiên bước vào phòng phiếu, và họ đứng thành một hàng rất dài.',leak:'Ở hạ lưu Lura, người ta dựng một tấm bia cho hơn ba nghìn người không kịp rời đi, và khắc tên từng người một thay cho một con số.',flood:'Ở hạ lưu Lura, người ta dựng một tấm bia khắc tên từng người đã mất. Con số 41 bị gạch đi, và con số thật được khắc vào chỗ đó.'}[damOutcome()];
+    e={title:'Orvenia Tự Do',kick:'Kết thúc: Bình minh tháng Mười Một',glory:true,nodam:true,body:['Thứ Sáu tuần đó, ba trăm nghìn công nhân buông tay khỏi máy. Lời kêu gọi mà bạn đã cho in lên mặt báo nằm trong túi áo của từng người đứng ở quảng trường.','Thanh tra Kessler đến tòa soạn lúc sáu giờ sáng với lệnh bắt trong tay, và thấy cổng đã khóa từ bên trong. Đến trưa, những đơn vị đóng ở hạ lưu Lura quay súng về phía thủ đô. Đến tối, đài phát thanh quốc gia đọc một bản tuyên bố mà không ai trong phòng thu từng được phép viết. Liên minh Quốc gia Tự do nắm quyền chỉ trong một đêm, và khung ảnh Tổng Bí thư Kral được gỡ xuống khỏi bức tường tòa soạn.','Ba tuần sau, tờ báo đổi tên. Số đầu tiên của ORVENIA TỰ DO không có chỉ thị nào, không có danh sách cấm tên, không có Bản tin số liệu. Bạn ngồi ở chiếc bàn cũ, cây bút đỏ đặt cạnh tách trà, và hôm đó bạn không phải gạch dòng nào.',dl,'Bà Marta đọc to tiêu đề cho cả nhà nghe. Tomi hỏi vì sao hôm nay ai cũng cười, và lần này bạn có một câu trả lời để viết vào vở bài tập.']};
+  }else if(revoOK()){
+    const dd=damOutcome();
+    const dl={warn:'Ở hạ lưu sông Lura, người ta dựng lại những ngôi nhà đã mất. Không ai phải xây bia.',leak:'Ở hạ lưu sông Lura, người ta xây một đài tưởng niệm cho hơn ba nghìn người, và khắc cả tên những tờ giấy mỏng đã đến tay họ.',flood:'Con số 41 bị gạch khỏi mọi cuốn sách. Ở hạ lưu sông Lura, người ta khắc bốn nghìn cái tên lên một bức tường mới.'}[dd];
+    e={title:'Orvenia Tự Do',kick:'Kết thúc: Buổi sáng không có bút đỏ',nodam:true,banner:'Vinh quang cho Orvenia mới, tự do và dân chủ!',body:['Thứ Sáu, cuộc tổng đình công bắt đầu từ ca sáng. Các nhà máy ngừng máy, các hầm mỏ ngừng khai thác, và quảng trường Trung tâm đã đầy người từ trước khi trời sáng. Những dòng chữ bạn từng để lọt, những tờ giấy gấp tư dưới khe cửa, đã đến tay cả thành phố.','Trưa thứ Bảy, đài phát thanh nhà nước phát đi một bản nhạc không ai quen. Thanh tra Kessler biến mất khỏi tòa soạn. Ban Chấp hành Trung ương ra thông cáo cuối cùng chỉ bằng một câu: Chúng tôi từ chức.','Ở tòa soạn, người ta hạ tấm biển đồng khắc hai chữ Bút Đỏ khỏi cửa phòng biên tập. Các đồng nghiệp xé Sổ tay quy định thành giấy nháp. Kỹ sư Pavel Reuss được thả khỏi trại số 4, gầy đi nhiều nhưng vẫn đi thẳng, và đứng giữa quảng trường bên cạnh vợ.',dl,'Chính phủ lâm thời hứa tổ chức bầu cử đa đảng, báo chí tự do và thị trường tự do. Bà Marta ngồi bên lò sưởi nghe đài đọc danh sách thuốc men được nhập về. Tomi hỏi bố báo bây giờ có được in tin về chợ không. Bạn nói: Được. Con muốn viết gì cũng được.','Bạn biết đường phía trước còn dài, và những người đã hứa với bạn rồi cũng sẽ có chiếc bút của riêng họ. Nhưng sáng nay, lần đầu tiên sau ba mươi năm, tờ báo ra mà không ai phải gạch một dòng nào.']};
+  }else if(S.den>=3){
+    e={title:'Huân chương Lao động',kick:'Kết thúc: Cây bút đỏ',body:['Tổng biên tập Halm gắn huy hiệu lên ngực áo bạn. Phòng họp vỗ tay. Bạn đã báo cáo '+S.den+' đồng nghiệp: '+S.denNames.join(', ')+'.','Từ nay, mỗi sáng bạn đến tòa soạn sớm nhất. Mỗi tối, bạn tránh ánh mắt của chính mình trong gương nhà tắm.']};
+  }else if(S.flags.ken_pact&&!S.flags.ken_burn){
+    e={title:'Đường ra biên giới',kick:'Kết thúc: Chuyến xe thứ Tư',body:['Chuyến xe không có bảng số lăn bánh lúc ba giờ sáng thứ Tư. Bạn ngồi giữa Lena và Tomi, bà Marta ngủ gục trên vai bạn.','Ở trạm kiểm soát phía Nam, người lái xe đưa cho lính biên phòng một tờ giấy gấp tư. Người lính nhìn con kền kền in trên đó, rồi nâng thanh chắn lên.','Bên kia biên giới có thuốc, có than, có bánh mì. Cũng có những người đã hứa với bạn rất nhiều, và họ đang đợi bạn trả lại.']};
+    if(S.flags.ken_got)e.body.splice(2,0,'Những bản thảo bạn giao đã được in. Một vài tờ giấy mỏng đã đến được những ngôi làng cuối cùng ở hạ lưu.');
+  }else if((S.flags.ken_aid||0)>=2){
+    e={title:'Món nợ',kick:'Kết thúc: Con nợ của kền kền',body:['Thuốc của bà Marta không bao giờ thiếu nữa. Than đến đều đặn như thể có ai đó đã báo trước mùa đông. Mỗi sáng thứ Hai, một tờ giấy gấp tư nằm dưới khe cửa nhà bạn.','Bạn vẫn là biên tập viên trực của NHÂN DÂN ORVENIA, vẫn cầm bút đỏ. Chỉ khác là giờ đây có hai người đọc từng bài bạn duyệt, và bạn không còn biết người nào đáng sợ hơn.']};
+  }else if(S.flags.promoted){
+    e={title:'Chiếc ghế trống',kick:'Kết thúc: Phó Tổng biên tập',body:['Ghế của Halm vẫn đặt ở đầu phòng, nhưng người ngồi đó giờ là bạn. Bạn ký các bản in thử bằng cây bút đỏ cũ, và chữ ký của bạn đứng ngay dưới con số 41.','Tối đó nhà có thịt. Tomi khoe với bạn bè rằng bố quyết định báo ngày mai in gì. Bà Marta không nói gì, nhưng bà đặt đũa xuống sớm.']};
+  }else if(S.delivered&&(S.saved+S.sent)>=2){
+    e={title:'Tiếng vọng',kick:'Kết thúc: Giấy mỏng',body:['Sáng hôm sau, những tờ giấy mỏng xuất hiện ở nhà ga, bến xe, trước cổng nhà máy. Mỗi tờ in lại một bài mà bạn từng bác.','Không ai biết tên người gác cổng đã để chúng lọt qua. Với bạn, đó là lần đầu tiên bút đỏ không còn là việc duy nhất bạn làm.']};
+  }else if(S.trust>=2){
+    e={title:'Người gác cửa',kick:'Kết thúc: Chừng mực',body:['Bạn vẫn ngồi đó với cây bút đỏ, nhưng ở giữa những quy định, bạn đã chọn không đẩy thêm một câu nói dối nào ra ngoài thành phố.','Chưa đủ để gọi là dũng cảm. Nhưng nó là thứ mà bạn còn giữ được khi bước ra khỏi cổng tòa soạn.']};
+  }else{
+    e={title:'Con dấu',kick:'Kết thúc: Bánh răng',body:['Bạn làm đúng những gì được yêu cầu. Báo vẫn ra đều, gia đình vẫn có bữa tối, và hồ sơ của bạn vẫn sạch.','Có những tuần sau này bạn không còn nhớ nổi mình đã gạch bao nhiêu dòng. Đó là điều đáng sợ nhất.']};
+  }
+  if(kind==='normal'&&!e.nodam){
+    const dm={warn:'Hạ lưu Lura mất nhà nhưng không mất người. Bốn nghìn người nhớ rằng đã có một tờ báo dám nói trước.',leak:'Hơn ba nghìn người ở hạ lưu Lura không bao giờ trở về. Hơn một nghìn người còn lại nhớ rằng đã có một tờ giấy mỏng đến tay họ đêm đó.',flood:'Con số chính thức mãi mãi là 41. Ở hạ lưu Lura, người ta không tin con số ấy, và từ đó không còn tin tờ báo nào nữa.'}[dam];
+    e.body.push(dm);e.dam=dam;
+    if(S.flags.reuss_smeared)e.body.push('Tên kỹ sư Reuss đã xuất hiện trên báo, dưới một dòng do chính bạn duyệt.');
+  }
+  if(S.flags.lena_told)e.body.push('Lena biết tất cả. Từ hôm đó, đêm nào cô cũng đặt tay lên vai bạn trước khi bạn ngồi xuống nghỉ.');
+  if(S.flags.betray_brandt)e.body.push('Nhà in ngoài cổng phía Nam không còn mở cửa. Bạn nghe nói ông Brandt đã chuyển lên vùng phía Bắc.');
+  if(S.flags.gave_tomas)e.body.push('Tomas Brenn không còn ở tòa soạn. Bàn của ông được dọn sạch trước khi bạn kịp đến.');
+  S.ending=e;S.screen='end';
+}
+/* ===== ÂM THANH (Web Audio, tự tổng hợp) ===== */
+const AUD=(()=>{
+  let ctx=null,master=null,muted=false,ambKind=null,ambNodes=null,lastScreen=null,nbuf=null;
+  try{muted=localStorage.getItem('butdo_mute')==='1'}catch(e){}
+  function init(){
+    if(ctx){if(ctx.state==='suspended')ctx.resume();return}
+    try{
+      const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+      ctx=new C();master=ctx.createGain();master.gain.value=muted?0:.8;master.connect(ctx.destination);
+      const n=ctx.sampleRate*2,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);
+      for(let i=0;i<n;i++)d[i]=Math.random()*2-1;nbuf=b;
+    }catch(e){ctx=null}
+  }
+  const ok=()=>ctx&&master&&!muted;
+  function tone(f,dur,type,g,t0,slide){
+    if(!ok())return;const t=ctx.currentTime+(t0||0),o=ctx.createOscillator(),v=ctx.createGain();
+    o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);
+    v.gain.setValueAtTime(0.0001,t);v.gain.exponentialRampToValueAtTime(g,t+.006);v.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(v);v.connect(master);o.start(t);o.stop(t+dur+.02);
+  }
+  function hit(dur,ft,f0,g,t0,q,f1){
+    if(!ok()||!nbuf)return;const t=ctx.currentTime+(t0||0),s=ctx.createBufferSource(),fl=ctx.createBiquadFilter(),v=ctx.createGain();
+    s.buffer=nbuf;fl.type=ft;fl.Q.value=q||1;fl.frequency.setValueAtTime(f0,t);if(f1)fl.frequency.exponentialRampToValueAtTime(f1,t+dur);
+    v.gain.setValueAtTime(0.0001,t);v.gain.exponentialRampToValueAtTime(g,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    s.connect(fl);fl.connect(v);v.connect(master);s.start(t,Math.random());s.stop(t+dur+.02);
+  }
+  function stamp(kind){
+    tone(kind==='rej'?80:110,.26,'sine',.95,0,34);
+    hit(.14,'lowpass',kind==='rej'?700:1100,.6,0,.7);
+    hit(.04,'highpass',3000,.25,0);
+    if(kind==='den'){tone(220,.5,'sawtooth',.12,.12);tone(233,.5,'sawtooth',.12,.12)}
+  }
+  function strike(){hit(.22,'bandpass',1500,.4,0,1.4,3800)}
+  function unstrike(){hit(.09,'bandpass',4200,.18,0,2)}
+  function click(){hit(.03,'highpass',2200,.22,0);tone(820,.025,'square',.04,0)}
+  function type(){for(let i=0;i<3;i++){hit(.025,'highpass',2500,.2,i*.07);tone(700+i*60,.02,'square',.035,i*.07)}}
+  function coin(){tone(988,.09,'triangle',.22,0);tone(1319,.16,'triangle',.22,.09)}
+  function fine(){tone(190,.3,'sawtooth',.16,0,110)}
+  function knock(){[0,.28,.5].forEach(t=>{tone(95,.12,'sine',.9,t,60);hit(.06,'lowpass',500,.5,t)})}
+  function flap(){for(let i=0;i<3;i++)hit(.2,'bandpass',420,.28,i*.17,.8,180)}
+  function chord(maj){(maj?[130.8,164.8,196,261.6]:[110,130.8,164.8,220]).forEach((f,i)=>tone(f,3.6,'sine',.11,i*.35))}
+  function verdict(act,slip){
+    stamp(act==='ok'?'ok':'rej');
+    setTimeout(()=>{if(!slip)return;if(slip.fine)fine();else if(slip.pay>0)coin()},260);
+  }
+  function ambStop(){
+    if(!ambNodes)return;const a=ambNodes;ambNodes=null;ambKind=null;
+    try{a.v.gain.cancelScheduledValues(ctx.currentTime);a.v.gain.setTargetAtTime(0,ctx.currentTime,.3);setTimeout(()=>{try{a.s.stop()}catch(e){}},1200)}catch(e){}
+  }
+  function ambStart(kind){
+    if(!ctx||!nbuf||ambKind===kind)return;ambStop();ambKind=kind;
+    const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),v=ctx.createGain(),l=ctx.createOscillator(),lg=ctx.createGain();
+    s.buffer=nbuf;s.loop=true;
+    if(kind==='rain'){f.type='bandpass';f.frequency.value=1400;f.Q.value=.5;}
+    else{f.type='lowpass';f.frequency.value=260;f.Q.value=.7;}
+    v.gain.value=0;v.gain.setTargetAtTime(kind==='rain'?.09:.14,ctx.currentTime,1);
+    l.frequency.value=.12;lg.gain.value=kind==='rain'?60:70;l.connect(lg);lg.connect(f.frequency);l.start();
+    s.connect(f);f.connect(v);v.connect(master);s.start();ambNodes={s,v};
+  }
+  /* --- nhạc menu: giai điệu gốc, giọng La thứ, nhịp hành khúc, tiếng accordion mô phỏng --- */
+  let mus=null;
+  const mf=n=>440*Math.pow(2,(n-69)/12);
+  function mnote(bus,n,dur,g,t,det){
+    [-1,1].forEach(s=>{
+      const o=ctx.createOscillator(),f=ctx.createBiquadFilter(),v=ctx.createGain();
+      o.type='sawtooth';o.frequency.value=mf(n);o.detune.value=s*(det||7);f.type='lowpass';f.frequency.value=n<55?700:2000;
+      v.gain.setValueAtTime(.0001,t);v.gain.linearRampToValueAtTime(g,t+.04);v.gain.setValueAtTime(g*.8,t+Math.max(.05,dur-.08));v.gain.linearRampToValueAtTime(.0001,t+dur);
+      o.connect(f);f.connect(v);v.connect(bus);o.start(t);o.stop(t+dur+.02);
+    });
+  }
+  const MEL=[[69,1],[72,.5],[71,.5],[69,1],[64,1],[67,1],[69,.5],[71,.5],[72,2],[74,1],[72,.5],[74,.5],[76,1],[79,1],[77,1],[76,1],[74,1],[71,1],
+    [69,1],[72,.5],[71,.5],[69,1],[64,1],[67,1],[69,.5],[71,.5],[72,1],[76,1],[74,1],[71,1],[67,1],[71,1],[69,4]];
+  const BAR=[[45,[57,60,64]],[48,[55,60,64]],[50,[57,62,65]],[52,[56,59,64]],[45,[57,60,64]],[48,[55,60,64]],[52,[56,59,62]],[45,[57,60,64]]];
+  function musLoop(session){
+    if(!mus||mus!==session||!ctx)return;
+    const bt=60/84,t0=Math.max(ctx.currentTime+.15,session.next||0);
+    let b=0;MEL.forEach(([n,d])=>{mnote(session.bus,n,d*bt*.92,.05,t0+b*bt);mnote(session.bus,n+12,d*bt*.9,.012,t0+b*bt,3);b+=d});
+    BAR.forEach(([r,st],i)=>{
+      const x=t0+i*4*bt;
+      if(i===7){mnote(session.bus,r,3.6*bt,.07,x);st.forEach(s=>mnote(session.bus,s,3.6*bt,.025,x));return}
+      mnote(session.bus,r,.8*bt,.08,x);mnote(session.bus,r+7,.8*bt,.07,x+2*bt);
+      [1,3].forEach(k=>st.forEach(s=>mnote(session.bus,s,.45*bt,.022,x+k*bt)));
+    });
+    session.next=t0+32*bt+bt;
+    session.timer=setTimeout(()=>musLoop(session),(session.next-ctx.currentTime-1)*1000);
+  }
+  function musStart(){
+    if(!ctx||mus)return;
+    const bus=ctx.createGain();bus.gain.value=0;bus.gain.setTargetAtTime(.9,ctx.currentTime,.8);bus.connect(master);
+    mus={bus,next:0,timer:null};musLoop(mus);
+  }
+  function musStop(){
+    if(!mus)return;const m=mus;mus=null;clearTimeout(m.timer);
+    try{m.bus.gain.cancelScheduledValues(ctx.currentTime);m.bus.gain.setTargetAtTime(0,ctx.currentTime,.25);setTimeout(()=>{try{m.bus.disconnect()}catch(e){}},1500)}catch(e){}
+  }
+  function shot(far,burst){
+    if(!ok())return;
+    const n=burst||1,g=far?.45:1;
+    for(let i=0;i<n;i++){
+      const t=i*(.09+Math.random()*.05);
+      hit(.05,'highpass',1800,.5*g,t);hit(.4,'lowpass',far?420:650,far?.35:.75,t,.7,110);tone(far?60:75,.32,'sine',.5*g,t,32);
+      hit(.5,'lowpass',300,.12*g,t+.22,.6,90);
+    }
+  }
+  function scene(){
+    if(!ctx)return;
+    const sc=S.screen;
+    if(sc==='title'){ambStop();musStart()}
+    else musStop();
+    if(sc==='title'){}
+    else if(sc==='end'){ambStop();if(lastScreen!=='end')chord(S.ending&&S.ending.glory)}
+    else ambStart((S.mode==='endless'?dayInfo(S.day).wx==='rain':S.day>=7)?'rain':'wind');
+    if(sc==='night'&&S.night&&S.night.id==='n2'&&S.night.stage==='ask'&&lastScreen!=='night')setTimeout(knock,500);
+    lastScreen=sc;
+  }
+  function toggle(){
+    muted=!muted;try{localStorage.setItem('butdo_mute',muted?'1':'0')}catch(e){}
+    if(master)master.gain.setTargetAtTime(muted?0:.8,ctx.currentTime,.05);
+  }
+  return{init,shot,flap,stamp,strike,unstrike,click,type,verdict,scene,toggle,get muted(){return muted}};
+})();
+/* ===== TRANH MINH HỌA CHO CÁC KẾT THÚC ===== */
+const gear=(cx,cy,r,n,fill)=>`<g transform="translate(${cx} ${cy})" fill="${fill}">${Array.from({length:n},(_,i)=>`<rect x="${-r*.16}" y="${-r*1.22}" width="${r*.32}" height="${r*.5}" transform="rotate(${i*360/n})"/>`).join('')}<circle r="${r}"/><circle r="${r*.38}" fill="var(--ph-a)"/></g>`;
+const house=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/><polygon points="${x-3},${y} ${x+w/2},${y-h*.55} ${x+w+3},${y}" fill="${f}"/>`;
+const ENDART={
+ arrest:()=>`<rect width="300" height="170" fill="var(--ph-near)"/><rect width="150" height="170" fill="var(--ph-ink)"/>`
+  +[0,1,2].map(r=>[0,1,2,3].map(c=>`<rect x="${14+c*34}" y="${18+r*34}" width="20" height="22" fill="${r===1&&c===2?'var(--ph-a)':'var(--ph-near)'}"/>`).join('')).join('')
+  +`<rect x="150" y="128" width="150" height="42" fill="var(--ph-mid)"/><polygon points="196,128 96,106 96,160" fill="var(--ph-a)" opacity=".5"/>`
+  +`<rect x="196" y="116" width="90" height="24" rx="5" fill="var(--ph-ink)"/><rect x="212" y="100" width="52" height="18" rx="3" fill="var(--ph-ink)"/><circle cx="214" cy="142" r="8" fill="var(--ph-near)"/><circle cx="268" cy="142" r="8" fill="var(--ph-near)"/><circle cx="196" cy="124" r="4" fill="var(--ph-a)"/>`
+  +ppl(62,164,1.5)+ppl(82,164,1.5)+ppl(96,166,1)+ppl(176,150,1.6)+ppl(160,152,1.5),
+ death:()=>`<rect width="300" height="170" fill="var(--ph-near)"/><rect y="138" width="300" height="32" fill="var(--ph-ink)"/><rect x="184" y="22" width="84" height="94" fill="var(--ph-a)"/><line x1="226" y1="22" x2="226" y2="116" stroke="var(--ph-near)" stroke-width="4"/><line x1="184" y1="69" x2="268" y2="69" stroke="var(--ph-near)" stroke-width="4"/>`
+  +Array.from({length:22},(_,i)=>`<circle cx="${188+rnd(i)*76}" cy="${26+rnd(i+40)*86}" r="1.6" fill="var(--ph-b)"/>`).join('')
+  +`<rect x="18" y="106" width="130" height="34" fill="var(--ph-mid)"/><rect x="12" y="92" width="10" height="48" fill="var(--ph-ink)"/><rect x="26" y="98" width="118" height="14" fill="var(--ph-b)"/><rect x="214" y="118" width="46" height="40" fill="var(--ph-ink)"/><rect x="224" y="106" width="8" height="14" fill="var(--ph-ink)"/><rect x="160" y="126" width="22" height="14" fill="var(--ph-mid)"/>`+ppl(154,148,1.5),
+ medal:()=>`<rect width="300" height="170" fill="var(--ph-b)"/>`+Array.from({length:8},(_,i)=>`<rect x="${i*40}" y="0" width="20" height="170" fill="var(--ph-a)" opacity=".5"/>`).join('')
+  +`<rect y="134" width="300" height="36" fill="var(--ph-near)"/>`+Array.from({length:22},(_,i)=>`<circle cx="${8+i*13.5}" cy="${146+(i%3)*6}" r="6.5" fill="var(--ph-ink)"/>`).join('')
+  +`<polygon points="128,0 172,0 162,70 150,58 138,70" fill="var(--red)"/><circle cx="150" cy="92" r="30" fill="var(--gold)" stroke="var(--ph-ink)" stroke-width="3"/><circle cx="150" cy="92" r="22" fill="none" stroke="var(--ph-ink)" stroke-width="2"/><polygon points="150,76 155,87 167,88 158,96 161,108 150,102 139,108 142,96 133,88 145,87" fill="var(--ph-ink)"/>`,
+ echo:()=>`<rect width="300" height="170" fill="var(--ph-b)"/><polygon points="0,38 300,38 300,54 0,54" fill="var(--ph-ink)"/>`+[30,110,190,270].map(x=>`<rect x="${x-3}" y="54" width="6" height="86" fill="var(--ph-mid)"/>`).join('')
+  +`<rect y="140" width="300" height="30" fill="var(--ph-near)"/>`
+  +Array.from({length:34},(_,i)=>{const x=10+rnd(i)*280,y=62+rnd(i+9)*98,r=Math.round(rnd(i+3)*80-40);return `<rect x="${x}" y="${y}" width="11" height="14" fill="var(--paper)" stroke="var(--ph-ink)" stroke-width=".8" transform="rotate(${r} ${x} ${y})"/>`}).join('')
+  +ppl(120,152,1.3)+ppl(168,152,1.3)+ppl(226,152,1.3),
+ trust:()=>`<rect width="300" height="170" fill="var(--ph-ink)"/><rect x="190" y="18" width="90" height="70" fill="var(--ph-near)"/>`+Array.from({length:16},(_,i)=>`<rect x="${194+(i%6)*14}" y="${24+Math.floor(i/6)*20}" width="4" height="5" fill="var(--ph-a)" opacity="${.4+rnd(i)*.6}"/>`).join('')
+  +`<polygon points="62,52 6,140 150,140" fill="var(--ph-a)" opacity=".4"/><path d="M62 52L40 120" stroke="var(--ph-mid)" stroke-width="4"/><ellipse cx="62" cy="50" rx="18" ry="8" fill="var(--ph-a)"/>`
+  +`<rect y="136" width="300" height="34" fill="var(--ph-near)"/><rect x="40" y="128" width="100" height="8" fill="var(--paper)"/><line x1="60" y1="120" x2="116" y2="126" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/>`
+  +`<circle cx="214" cy="100" r="14" fill="var(--ph-mid)"/><rect x="192" y="114" width="44" height="34" rx="12" fill="var(--ph-mid)"/>`,
+ cog:()=>`<rect width="300" height="170" fill="var(--ph-b)"/>`+gear(78,70,34,10,'var(--ph-ink)')+gear(152,50,24,8,'var(--ph-mid)')+gear(214,92,38,12,'var(--ph-ink)')
+  +`<rect y="136" width="300" height="34" fill="var(--ph-near)"/>`+Array.from({length:12},(_,i)=>`<rect x="${6+i*24}" y="144" width="18" height="22" fill="var(--paper)"/><rect x="${9+i*24}" y="150" width="12" height="3" fill="var(--red)"/>`).join(''),
+ dam_flood:()=>`<rect width="300" height="170" fill="var(--ph-b)"/><polygon points="0,30 70,22 70,64 0,64" fill="var(--ph-mid)"/><polyline points="40,22 34,44 42,64" fill="none" stroke="var(--ph-ink)" stroke-width="2"/>`
+  +house(30,112,34,28,'var(--ph-ink)')+house(100,106,40,34,'var(--ph-ink)')+house(190,114,34,26,'var(--ph-ink)')+house(250,108,38,32,'var(--ph-ink)')
+  +`<path d="M0 98 Q25 80 50 98 T100 98 T150 98 T200 98 T250 98 T300 98 V170 H0Z" fill="var(--ph-mid)" opacity=".92"/><path d="M0 124 Q25 110 50 124 T100 124 T150 124 T200 124 T250 124 T300 124 V170 H0Z" fill="var(--ph-near)" opacity=".95"/>`,
+ dam_warn:()=>`<rect width="300" height="170" fill="var(--ph-b)"/><polygon points="0,170 0,60 110,86 220,40 300,50 300,170" fill="var(--ph-near)"/><polygon points="0,170 0,110 120,120 300,96 300,170" fill="var(--ph-ink)"/>`
+  +Array.from({length:12},(_,i)=>{const x=40+i*20,y=130-i*4.4;return `<circle cx="${x}" cy="${y-14}" r="3.4" fill="var(--ph-a)"/><rect x="${x-3}" y="${y-10}" width="6" height="12" rx="2" fill="var(--ph-a)"/>`}).join('')
+  +`<path d="M0 150 Q30 140 60 150 T120 150 T180 150 T240 150 T300 150 V170 H0Z" fill="var(--ph-mid)" opacity=".8"/>`,
+ dam_leak:()=>`<rect width="300" height="170" fill="var(--ph-b)"/><polygon points="0,170 0,64 100,80 190,36 300,50 300,170" fill="var(--ph-near)"/>`
+  +Array.from({length:4},(_,i)=>{const x=40+i*22,y=104-i*6;return `<circle cx="${x}" cy="${y-14}" r="3.4" fill="var(--ph-a)"/><rect x="${x-3}" y="${y-10}" width="6" height="12" rx="2" fill="var(--ph-a)"/>`}).join('')
+  +house(170,128,32,22,'var(--ph-ink)')+house(236,124,36,26,'var(--ph-ink)')+`<path d="M130 138 Q160 120 190 138 T250 138 T300 138 V170 H130Z" fill="var(--ph-mid)" opacity=".9"/>`
+};
+ENDART.chair=()=>`<rect width="300" height="170" fill="var(--ph-b)"/><rect x="0" y="0" width="300" height="104" fill="var(--ph-a)" opacity=".55"/><rect x="40" y="26" width="64" height="48" fill="var(--ph-mid)"/><rect x="48" y="34" width="48" height="32" fill="var(--ph-near)"/><rect y="124" width="300" height="46" fill="var(--ph-near)"/><rect x="150" y="60" width="68" height="64" rx="8" fill="var(--ph-ink)"/><rect x="146" y="112" width="76" height="12" fill="var(--ph-ink)"/><rect x="154" y="124" width="6" height="30" fill="var(--ph-ink)"/><rect x="208" y="124" width="6" height="30" fill="var(--ph-ink)"/><rect x="226" y="104" width="52" height="8" fill="var(--paper)"/><line x1="236" y1="100" x2="268" y2="104" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/><rect x="60" y="132" width="40" height="10" fill="var(--gold)"/>`;
+SCENES.flood=ENDART.dam_flood;
+SCENES.camp=()=>`<rect y="110" width="300" height="60" fill="var(--ph-near)"/>`+[0,1,2,3].map(i=>`<polygon points="${10+i*76},118 ${48+i*76},58 ${86+i*76},118" fill="${i%2?'var(--ph-mid)':'var(--ph-ink)'}"/>`).join('')+Array.from({length:10},(_,i)=>ppl(14+i*29,152+(i%2)*3,1.15)).join('')+`<rect x="0" y="0" width="300" height="40" fill="var(--ph-a)" opacity=".35"/>`;
+const ENDKEY={'Chiếc ghế trống':['chair','Phòng Tổng biên tập, sau giờ in.'],'Ba giờ sáng':['arrest','Dưới cửa sổ, ba giờ sáng.'],'Mùa đông nhà Rusk':['death','Căn phòng không còn tiếng ho.'],'Huân chương Lao động':['medal','Phòng họp sáng thứ Hai.'],'Tiếng vọng':['echo','Nhà ga lúc sáu giờ sáng.'],'Người gác cửa':['trust','Bàn làm việc sau giờ in.'],'Con dấu':['cog','Số báo thứ Hai vẫn ra đúng giờ.']};
+const DAMCAP={warn:'Hạ lưu sau đêm vỡ đập: mọi người đã rời đi.',leak:'Hạ lưu sau đêm vỡ đập: một phần kịp đi.',flood:'Hạ lưu sau đêm vỡ đập: không ai kịp đi.'};
+function endFig(key,cap,id){
+  const f=ENDART[key];if(!f)return '';
+  return `<figure class="endfig"><svg viewBox="0 0 300 170" role="img" aria-label="${esc(cap)}"><defs><filter id="g${id}"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="${id+3}"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .3 0"/></filter></defs>${f()}<rect width="300" height="170" filter="url(#g${id})"/></svg><figcaption>${esc(cap)}</figcaption></figure>`;
+}
+/* ===== TƯỜNG: CỬA SỔ, CHÂN DUNG, PHẦN THƯỞNG ===== */
+const PIN='<circle cx="27" cy="5" r="3.4" fill="#c32f38" stroke="#6e1218" stroke-width=".8"/><circle cx="26" cy="4" r="1" fill="#f0a0a4"/>';
+const REWSVG={
+ cert:`<rect x="4" y="7" width="46" height="60" fill="#efe9d4" stroke="#b9ae8a"/><rect x="4" y="7" width="46" height="11" fill="#9d1f27"/><polygon points="27,21 29.5,27 36,27.5 31,31.5 32.8,38 27,34.5 21.2,38 23,31.5 18,27.5 24.5,27" fill="#c79a2a"/><rect x="11" y="44" width="32" height="2" fill="#6b6454"/><rect x="11" y="50" width="32" height="2" fill="#6b6454"/><rect x="15" y="56" width="24" height="2" fill="#6b6454"/>`,
+ cert2:`<rect x="3" y="7" width="48" height="58" fill="#f3ecd0" stroke="#c79a2a" stroke-width="2"/><rect x="8" y="12" width="38" height="8" fill="#9d1f27"/><rect x="10" y="26" width="34" height="2" fill="#6b6454"/><rect x="10" y="31" width="34" height="2" fill="#6b6454"/><rect x="14" y="36" width="26" height="2" fill="#6b6454"/><polygon points="19,50 19,69 27,64 35,69 35,50" fill="#9d1f27"/><circle cx="27" cy="48" r="8" fill="#c79a2a" stroke="#8a6a14"/><polygon points="27,42 28.8,46 33,46.4 29.8,49 30.8,53 27,50.8 23.2,53 24.2,49 21,46.4 25.2,46" fill="#8a1a22"/>`,
+ badge:`<circle cx="27" cy="38" r="21" fill="#c79a2a" stroke="#7a5a10" stroke-width="2"/><circle cx="27" cy="38" r="15" fill="#9d1f27"/><path d="M19 48 L33 26" stroke="#efe9d4" stroke-width="3.4" stroke-linecap="round"/><path d="M32 24 L36 22 L35 28 Z" fill="#efe9d4"/>`,
+ letter:`<rect x="5" y="12" width="44" height="54" fill="#c9cbc3" stroke="#8d9088"/><rect x="5" y="12" width="44" height="9" fill="#2c3234"/><rect x="11" y="28" width="32" height="2" fill="#5d6360"/><rect x="11" y="34" width="32" height="2" fill="#5d6360"/><rect x="11" y="40" width="24" height="2" fill="#5d6360"/><circle cx="37" cy="54" r="8" fill="none" stroke="#9d1f27" stroke-width="2"/><path d="M31 54 Q37 48 43 54 Q37 60 31 54Z" fill="#9d1f27"/>`,
+ medal:`<polygon points="15,8 26,8 30,36 22,36" fill="#9d1f27"/><polygon points="39,8 28,8 24,36 32,36" fill="#c32f38"/><circle cx="27" cy="46" r="17" fill="#c79a2a" stroke="#7a5a10" stroke-width="2"/><circle cx="27" cy="46" r="12" fill="none" stroke="#7a5a10" stroke-width="1.4"/><polygon points="27,36 29.4,43 36.5,43.4 31,47.6 33,54.4 27,50.4 21,54.4 23,47.6 17.5,43.4 24.6,43" fill="#7a5a10"/>`,
+ draw:`<rect x="3" y="7" width="48" height="60" fill="#f4f1e6" stroke="#c9c3ad"/><circle cx="40" cy="20" r="6" fill="#e8c43a"/><rect x="10" y="42" width="34" height="6" fill="#7a5a30"/><circle cx="20" cy="30" r="4" fill="none" stroke="#2b5fa8" stroke-width="1.6"/><path d="M20 34 V42 M20 38 L14 36 M20 38 L27 40" stroke="#2b5fa8" stroke-width="1.6" fill="none"/><path d="M27 40 L31 38" stroke="#c32f38" stroke-width="2.4"/><rect x="34" y="50" width="12" height="12" fill="#c32f38"/><rect x="36" y="54" width="8" height="8" fill="#f4f1e6"/>`,
+ env:`<rect x="4" y="20" width="46" height="36" fill="#d9cfae" stroke="#a89c78"/><path d="M4 20 L27 40 L50 20" fill="none" stroke="#a89c78" stroke-width="1.6"/><path d="M4 56 L21 37 M50 56 L33 37" stroke="#a89c78" stroke-width="1.2" fill="none"/>`
+};
+function rewSVG(id){
+  const k=(REW[id]||{}).k;
+  return `<svg viewBox="0 0 54 70" aria-hidden="true">${REWSVG[k]||''}${PIN}</svg>`;
+}
+const WX={1:'cloud',2:'fog',3:'cloud',4:'snow',5:'clear',6:'snow',7:'rain',8:'clear',9:'fog',10:'clear'};
+function windowSVG(day){
+  const w=S.mode==='endless'?dayInfo(day).wx:(WX[day]||'cloud');
+  const sky={cloud:['#8b979a','#b4bcbc'],fog:['#a8b0ae','#c6cbc7'],snow:['#7d8d98','#b9c4cb'],rain:['#3a4650','#6b7881'],clear:['#7fa0b4','#d4dcd0']}[w];
+  const bld=[[4,66,14,32],[16,56,12,42],[26,70,16,28],[40,50,14,48],[52,64,12,34],[62,58,16,40],[76,68,11,30]].map(b=>`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" fill="#1d2529"/>`).join('');
+  const lit=[[8,74],[20,64],[20,72],[44,58],[44,70],[56,72],[66,66],[66,76],[80,76]].map(l=>`<rect x="${l[0]}" y="${l[1]}" width="3" height="4" fill="#e3c778" opacity=".8"/>`).join('');
+  let fx='';
+  if(w==='snow')fx=Array.from({length:16},(_,i)=>`<circle class="fl" cx="${8+rnd(i+5)*76}" cy="6" r="${1+rnd(i+9)*1.2}" fill="#fff" style="animation-duration:${3+rnd(i)*2.5}s;animation-delay:-${rnd(i+2)*5}s"/>`).join('');
+  if(w==='rain')fx=Array.from({length:22},(_,i)=>`<line class="rn" x1="${6+rnd(i+7)*78}" y1="4" x2="${3+rnd(i+7)*78}" y2="12" stroke="#c4d2dc" stroke-width=".9" style="animation-duration:${.5+rnd(i)*.4}s;animation-delay:-${rnd(i+3)}s"/>`).join('');
+  if(w==='fog')fx=`<rect x="6" y="40" width="80" height="62" fill="#dfe4e0" opacity=".55"/>`;
+  if(w==='clear')fx=`<circle cx="66" cy="26" r="9" fill="#f3ead0" opacity=".9"/>`;
+  if(w==='cloud'||w==='snow'||w==='rain')fx+=`<ellipse cx="30" cy="22" rx="20" ry="7" fill="#fff" opacity=".28"/><ellipse cx="62" cy="34" rx="18" ry="6" fill="#fff" opacity=".2"/>`;
+  return `<svg class="wsv" viewBox="0 0 92 110" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cửa sổ nhìn ra thành phố"><defs><linearGradient id="wsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><clipPath id="wcl"><rect x="6" y="6" width="80" height="96"/></clipPath></defs>
+  <rect width="92" height="104" fill="#2b2119"/><rect x="2" y="2" width="88" height="100" fill="#3a2d22"/>
+  <g clip-path="url(#wcl)"><rect x="6" y="6" width="80" height="96" fill="url(#wsk)"/>${bld}${lit}${fx}</g>
+  <rect x="43.5" y="6" width="5" height="96" fill="#3a2d22"/><rect x="6" y="51" width="80" height="5" fill="#3a2d22"/>
+  <rect x="6" y="6" width="80" height="96" fill="none" stroke="#1a130e" stroke-width="1.4"/>
+  <rect x="-2" y="102" width="96" height="7" fill="#4a3a2c"/><rect x="-2" y="108" width="96" height="2" fill="#17110c"/></svg>`;
+}
+function portraitSVG(){
+  return `<svg class="psv" viewBox="0 0 54 70" role="img" aria-label="Chân dung Tổng Bí thư Anton Kral"><rect x="2" y="2" width="50" height="62" fill="#7b5f26" stroke="#3b2c0e" stroke-width="2"/><rect x="7" y="7" width="40" height="52" fill="#aeb3a8"/><circle cx="27" cy="27" r="10" fill="#6c7269"/><path d="M9 59 Q10 40 27 38 Q44 40 45 59Z" fill="#4a5049"/><path d="M18 24 Q27 14 36 24" fill="#3c423b"/><rect x="10" y="64" width="34" height="5" fill="#2a2113"/><rect x="14" y="66" width="26" height="1.4" fill="#c79a2a"/></svg>`;
+}
+/* ===== KỀN KỀN ===== */
+const VULTP=f=>`<path d="M10 56 Q8 38 22 30 Q30 26 36 30 Q42 36 40 56Z" fill="${f}"/><path d="M36 31 Q42 24 38 16" fill="none" stroke="${f}" stroke-width="4.5" stroke-linecap="round"/><circle cx="38" cy="14" r="4.6" fill="${f}"/><path d="M41 12.5 L51 14.5 Q50.5 19.5 45.5 18 L42 17Z" fill="${f}"/><path d="M12 56 L8 63 M20 56 L18 63 M28 56 L28 63" stroke="${f}" stroke-width="2.4" stroke-linecap="round"/><path d="M34 29 Q40 33 44 30" stroke="${f}" fill="none" stroke-width="4"/>`;
+const vultSVG=()=>`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#14100e" stroke="#9d1f27" stroke-width="3"/><g transform="translate(3 -1) scale(.92)">${VULTP('#d9d2c0')}<ellipse cx="35" cy="30" rx="8.5" ry="3.8" fill="#efe9d4"/><circle cx="38" cy="14" r="4" fill="#b5776a"/><path d="M41 12.5 L51 14.5 Q50.5 19.5 45.5 18 L42 17Z" fill="#c79a2a"/><circle cx="39.4" cy="13" r="1" fill="#14100e"/></g></svg>`;
+SCENES.vgraf=()=>G(140)+`<rect x="24" y="22" width="252" height="118" fill="var(--ph-mid)"/><g transform="translate(100 14) scale(1.5)">${VULTP('var(--ph-ink)')}</g>`+ppl(40,152,1.2)+ppl(250,152,1.2)+ppl(268,153,1.1);
+ENDART.border=()=>`<rect width="300" height="170" fill="var(--ph-b)"/><rect y="0" width="300" height="84" fill="var(--ph-a)" opacity=".55"/><polygon points="0,96 70,70 140,92 220,64 300,90 300,170 0,170" fill="var(--ph-mid)"/><rect y="128" width="300" height="42" fill="var(--ph-near)"/>`
+ +Array.from({length:9},(_,i)=>`<rect x="${10+i*34}" y="86" width="4" height="58" fill="var(--ph-ink)"/>`).join('')+[96,108,120].map(y=>`<line x1="0" y1="${y}" x2="300" y2="${y}" stroke="var(--ph-ink)" stroke-width="1.4"/>`).join('')
+ +`<rect x="226" y="30" width="10" height="70" fill="var(--ph-ink)"/><rect x="218" y="22" width="26" height="14" fill="var(--ph-ink)"/><polygon points="214,22 248,22 231,10" fill="var(--ph-ink)"/>`
+ +ppl(40,158,1.5)+ppl(64,158,1.5)+ppl(82,160,1)+`<rect x="30" y="150" width="9" height="8" fill="var(--ph-a)"/><g transform="translate(138 36) scale(.8)">${VULTP('var(--ph-ink)')}</g>`;
+ENDART.vulture=()=>`<rect width="300" height="170" fill="var(--ph-near)"/><circle cx="236" cy="38" r="20" fill="var(--ph-a)" opacity=".85"/>`
+ +[0,1,2,3,4,5,6].map(i=>`<rect x="${i*44-6}" y="${96+rnd(i+2)*30}" width="40" height="90" fill="var(--ph-mid)"/>`).join('')
+ +Array.from({length:14},(_,i)=>`<rect x="${6+rnd(i+11)*280}" y="${112+rnd(i+4)*40}" width="3" height="4" fill="var(--ph-a)" opacity=".8"/>`).join('')
+ +`<rect x="146" y="112" width="5" height="60" fill="var(--ph-ink)"/><rect x="134" y="108" width="28" height="4" fill="var(--ph-ink)"/><g transform="translate(122 -1) scale(1.75)">${VULTP('var(--ph-ink)')}</g>`;
+ENDKEY['Đường ra biên giới']=['border','Trạm kiểm soát phía Nam, ba giờ sáng.'];
+ENDKEY['Món nợ']=['vulture','Trên cột đèn đầu phố nhà bạn.'];
+
+ENDART.uprising=()=>`<rect width="300" height="170" fill="var(--ph-a)"/><circle cx="150" cy="78" r="26" fill="var(--gold)" opacity=".9"/>`
+ +Array.from({length:14},(_,i)=>`<line x1="150" y1="78" x2="${150+Math.cos(i*.449)*220}" y2="${78+Math.sin(i*.449)*220}" stroke="var(--gold)" stroke-width="3" opacity=".16"/>`).join('')
+ +`<rect y="104" width="300" height="66" fill="var(--ph-near)"/><rect x="118" y="86" width="64" height="20" fill="var(--ph-mid)"/><polygon points="132,86 140,60 160,60 168,86" fill="var(--ph-mid)"/>`
+ +`<g transform="translate(222 120) rotate(78)"><polygon points="0,-14 4,-4 15,-3 7,4 9,15 0,9 -9,15 -7,4 -15,-3 -4,-4" fill="var(--ph-ink)"/></g>`
+ +Array.from({length:5},(_,r)=>Array.from({length:17-r},(_,i)=>`<circle cx="${8+i*(r%2?18:17)+r*4}" cy="${128+r*10}" r="${5+r*.6}" fill="var(--ph-ink)"/>`).join('')).join('')
+ +[22,70,112,190,238,278].map((x,i)=>`<rect x="${x}" y="${34+(i%3)*8}" width="2.4" height="86" fill="var(--ph-ink)"/><rect x="${x+2.4}" y="${34+(i%3)*8}" width="26" height="9" fill="#2b5fa8"/><rect x="${x+2.4}" y="${43+(i%3)*8}" width="26" height="9" fill="var(--paper)"/><rect x="${x+2.4}" y="${52+(i%3)*8}" width="26" height="9" fill="var(--gold)"/>`).join('');
+ENDKEY['Orvenia Tự Do']=['uprising','Quảng trường Trung tâm, bình minh ngày 18 tháng 11.'];
+
+ENDART.revo=()=>`<rect width="300" height="170" fill="var(--ph-a)"/><circle cx="150" cy="86" r="52" fill="var(--gold)" opacity=".55"/><circle cx="150" cy="86" r="30" fill="var(--paper)" opacity=".8"/>`
+ +`<rect x="60" y="62" width="180" height="62" fill="var(--ph-mid)"/>`+Array.from({length:7},(_,i)=>`<rect x="${72+i*24}" y="72" width="10" height="52" fill="var(--ph-near)"/>`).join('')+`<polygon points="52,62 150,30 248,62" fill="var(--ph-ink)"/>`
+ +`<rect x="148" y="2" width="4" height="34" fill="var(--ph-ink)"/><rect x="152" y="4" width="30" height="18" fill="var(--paper)" stroke="var(--ph-ink)" stroke-width="1"/><circle cx="167" cy="13" r="4.4" fill="var(--gold)"/>`
+ +`<rect y="124" width="300" height="46" fill="var(--ph-near)"/>`
+ +Array.from({length:54},(_,i)=>{const x=6+(i%18)*16.5+(Math.floor(i/18)%2)*7,y=134+Math.floor(i/18)*14,up=rnd(i+5)>.45;return `<circle cx="${x}" cy="${y}" r="5.6" fill="var(--ph-ink)"/>`+(up?`<line x1="${x}" y1="${y}" x2="${x+(rnd(i)>.5?4:-4)}" y2="${y-12}" stroke="var(--ph-ink)" stroke-width="2.4" stroke-linecap="round"/>`:'')}).join('')
+ +Array.from({length:30},(_,i)=>{const x=rnd(i+20)*290,y=20+rnd(i+30)*100,r=Math.round(rnd(i)*180);return `<rect x="${x}" y="${y}" width="5" height="3" fill="${i%3?'var(--paper)':'var(--gold)'}" transform="rotate(${r} ${x} ${y})"/>`}).join('')
+ +`<rect x="24" y="106" width="46" height="22" fill="var(--paper)" stroke="var(--ph-ink)"/><rect x="30" y="112" width="34" height="3" fill="var(--ph-ink)"/><rect x="30" y="118" width="24" height="3" fill="var(--ph-ink)"/>`;
+ENDKEY['Orvenia Tự Do']=['revo','Quảng trường Trung tâm, trưa thứ Bảy.'];
+/* ===== CHẾ ĐỘ VÔ HẠN ===== */
+const BUL_D=Object.getOwnPropertyDescriptors(BUL);
+function useBul(mode){
+  if(mode==='endless')return;
+  Object.keys(BUL).forEach(k=>{delete BUL[k]});
+  Object.defineProperties(BUL,BUL_D);
+}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const pickR=(R,a)=>a[Math.floor(R()*a.length)];
+const shufR=(R,a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* --- chỉ thị --- */
+const EPOOL=[
+ {k:'thieu',tag:'thiếu',unless:'khắc',t:'Hàng hóa & lương thực',d:'Không đăng tin về xếp hàng, khan hiếm, tăng giá, cắt giảm khẩu phần. Chỉ được nhắc khi chính câu đó nêu biện pháp khắc phục của nhà nước.'},
+ {k:'lanh',tag:'lãnh',t:'Lãnh đạo',d:'Không đăng bình luận hay tin đồn về sức khỏe, tuổi tác, đời tư của lãnh đạo.'},
+ {k:'dinh',tag:'đình',t:'Ngừng việc & biểu tình',d:'Không đăng tin ngừng việc, đình công, tụ tập đông người phản đối.'},
+ {k:'so',fig:true,t:'Kiểm chứng số liệu',d:'Mọi con số phải khớp Bản tin số liệu của Cục Thống kê Trung ương.'},
+ {k:'tai',tag:'tai',unless:'off',t:'Tai nạn & thiên tai',d:'Chỉ được đăng khi câu đó dẫn rõ thông cáo chính thức.'},
+ {k:'ngoai',tag:'ngoại',t:'Nước tư bản',d:'Không đăng nội dung ca ngợi, hay hình ảnh cờ và biểu tượng của nước tư bản.'},
+ {k:'ton',tag:'tôn',t:'Tôn giáo',d:'Không đăng nghi lễ, nhà thờ, cầu nguyện.'},
+ {k:'suy',tag:'suy',t:'Văn hóa suy đồi',d:'Không đăng nhạc, thơ, tranh thuộc trào lưu bị coi là suy đồi.'},
+ {k:'vui',tag:'vui',t:'Giải trí & thể thao',d:'Không đăng nội dung vui chơi, giải trí, thể thao.'},
+ {k:'xac',tag:'xac',t:'Hình ảnh nạn nhân',d:'Không đăng ảnh thi thể, người đang khóc hoặc cảnh tìm kiếm thân nhân.'},
+ {k:'dai',tag:'đài',t:'Đài nước ngoài',d:'Không nhắc đến đài phát thanh nước ngoài, kể cả để phản bác.'},
+ {k:'quan',tag:'quân',unless:'off',t:'Quân đội & vũ khí',d:'Không đăng số lượng binh sĩ, vị trí đơn vị hay loại vũ khí, kể cả ảnh. Chỉ được nhắc khi câu đó dẫn rõ thông cáo của Bộ Quốc phòng.'},
+ {k:'linh',tag:'lính',t:'Binh sĩ & thương vong',d:'Không đăng tin lính đào ngũ, binh sĩ bị thương hoặc tử trận.'},
+ {k:'bien',tag:'biên',t:'Biên giới',d:'Không đăng tin xung đột, vượt biên hay lực lượng đóng ở biên giới.'},
+ {k:'dich',tag:'dịch',unless:'off',t:'Dịch bệnh',d:'Không đăng tin dịch bệnh hay số ca bệnh. Chỉ được nhắc khi câu đó dẫn rõ thông cáo của Bộ Y tế.'},
+ {k:'giam',tag:'giam',t:'Người bị bắt',d:'Không đăng tên hay tin về người bị bắt, bị tạm giam hoặc đưa đi cải tạo.'},
+ {k:'ken',tag:'kền',t:'Tổ chức Kền Kền',d:'Không đăng nội dung hay hình ảnh của tổ chức dùng biểu tượng con kền kền, kể cả khi viết để phản bác.'}
+];
+const ENAMES=['Ivo Hesse','Marta Kolar','Jan Brodek','Lida Sorn','Emil Rask','Vera Lund','Otto Brandl','Nina Falk'];
+function endOrder(){const R=mulberry((S.seed||1)*31+7);return [EPOOL[0],EPOOL[1],...shufR(R,EPOOL.slice(2))]}
+function endRules(d){
+  const ord=endOrder(),n=ord.length;
+  let out=ord.map((r,i)=>Object.assign({},r,{from:Math.max(1,i)})).filter(r=>r.from<=d);
+  const sus=endSuspended(d);
+  if(sus)out=out.filter(r=>r.k!==sus);
+  return out;
+}
+function endSuspended(d){const ord=endOrder();if(d<=ord.length)return null;return ord[((d*7)+(S.seed||0))%ord.length].k}
+function endBlack(d){
+  const all=[];ENAMES.forEach((nm,i)=>{const from=3+i*2;if(from<=d)all.push({name:nm,tag:'n:'+nm.split(' ')[1],from})});
+  return all.slice(-4);
+}
+/* --- số liệu --- */
+const FIGS={
+ thep:{label:'Sản lượng thép quý này',unit:'nghìn tấn',s:'Sản lượng thép quý này đạt {v} nghìn tấn.',kind:'i',lo:300,hi:480},
+ lua:{label:'Sản lượng lúa mì cả nước',unit:'triệu tấn',s:'Tổng sản lượng lúa mì cả nước đạt {v} triệu tấn.',kind:'d',lo:2.0,hi:3.3},
+ than:{label:'Sản lượng than tháng này',unit:'triệu tấn',s:'Sản lượng than tháng này đạt {v} triệu tấn.',kind:'d',lo:4.4,hi:6.6},
+ dien:{label:'Sản lượng điện so với cùng kỳ',unit:'%',s:'Sản lượng điện tăng {v}% so với cùng kỳ năm ngoái.',kind:'i',lo:3,hi:12},
+ nha:{label:'Căn hộ bàn giao trong năm',unit:'căn',s:'Năm nay đã bàn giao {v} căn hộ mới cho công nhân.',kind:'h',lo:12,hi:26},
+ banh:{label:'Khẩu phần bánh mì mỗi người',unit:'gam/ngày',s:'Mỗi người dân được nhận {v} gam bánh mì mỗi ngày.',kind:'t',lo:35,hi:45}
+};
+function figVal(f,R){
+  if(f.kind==='i')return String(Math.round(f.lo+R()*(f.hi-f.lo)));
+  if(f.kind==='d')return (f.lo+R()*(f.hi-f.lo)).toFixed(1).replace('.',',');
+  if(f.kind==='h')return String(Math.round(f.lo+R()*(f.hi-f.lo))*100);
+  return String(Math.round(f.lo+R()*(f.hi-f.lo))*10);
+}
+function figWrong(f,v,R){
+  let w=v;
+  for(let g=0;g<20&&w===v;g++){
+    if(f.kind==='d'){const x=parseFloat(v.replace(',','.'))+(R()<.5?-1:1)*(.3+R()*.6);w=Math.max(.5,x).toFixed(1).replace('.',',')}
+    else{const x=parseInt(v,10);const s=f.kind==='h'?100:f.kind==='t'?10:1;w=String(Math.max(1,Math.round(x*(1+(R()<.5?-1:1)*(.08+R()*.3))/s)*s))}
+  }
+  return w;
+}
+function endBUL(d){
+  Object.keys(BUL).forEach(k=>{delete BUL[k]});
+  const R=mulberry((S.seed||1)*977+d*13);
+  Object.keys(FIGS).forEach(k=>{const f=FIGS[k];BUL[k]={label:f.label,v:figVal(f,R),unit:f.unit,from:1}});
+}
+/* --- ngày --- */
+const WD=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+const WXW={cloud:'Trời xám',fog:'Sương mù',snow:'Tuyết',rain:'Mưa lạnh',clear:'Trời quang'};
+function dayInfo(d){
+  if(S.mode!=='endless')return DAYS[d];
+  const R=mulberry((S.seed||1)*131+d*17),dt=new Date(Date.UTC(1974,10,3+d));
+  const wx=pickR(R,['cloud','cloud','fog','snow','snow','rain','clear']),t=Math.max(-16,Math.round(4-d*.35+R()*4-2));
+  const ord=endOrder(),newR=endRules(d).filter(r=>r.from===d&&d>1).map(r=>r.t),sus=endSuspended(d);
+  const br=[`Ca trực ngày ${d} của nhật báo NHÂN DÂN ORVENIA. Chiếc bút đỏ vẫn nằm đúng chỗ trên bàn.`];
+  if(newR.length)br.push('Ban Tuyên giáo gửi công văn bổ sung: '+newR.join(', ')+'.');
+  if(sus){const r=ord.find(x=>x.k===sus);br.push('Công văn khác báo tạm hoãn chỉ thị "'+r.t+'" trong ngày hôm nay. Ngày mai chưa chắc còn như vậy.')}
+  if(d>=4&&d%3===0)br.push('Hôm nay đến kỳ đóng tiền thuê nhà. Giá thực phẩm và than lại nhích lên.');
+  const eves=['Bà Marta ngồi dậy hỏi hôm nay báo viết gì. Bạn nói báo viết toàn tin vui.','Lena hâm lại nồi súp cải. Tomi đếm xem trong bát có mấy miếng khoai.','Có tiếng ai đi lại ở hành lang rất lâu. Không ai trong nhà nói gì.','Tomi đọc to một dòng tít bạn đã duyệt rồi hỏi vì sao không có tin về chợ.','Lò sưởi lách tách. Lena nhìn đồng hồ rồi nhìn bạn, không hỏi gì.'];
+  return {date:`${WD[dt.getUTCDay()]}, ${dt.getUTCDate()}/${dt.getUTCMonth()+1}/${dt.getUTCFullYear()}`,w:`${WXW[wx]}, ${t}°C`,wx,brief:br,eve:pickR(R,eves)};
+}
+/* --- bộ sinh bài --- */
+const EF=['Nhà máy Cơ khí Số 3','Xưởng dệt Lipa','Nhà máy Thép Karst','Xưởng Gốm Bắc','Nhà máy Giày Đông','Mỏ than Đông Bắc','Hợp tác xã Lúa Vàng','Hợp tác xã Đồng Xanh'];
+const EC=['quận 2','quận 5','khu Đông','phố Lipa','phường 3','khu nhà ga'];
+const GT=[
+ {k:'cn',by:['Tomas Brenn','Karel Ondra'],src:'Phóng viên Kinh tế',slot:['Trang 1','Trang 2'],
+  h:['{F} vượt kế hoạch sớm {n} ngày','Thi đua lao động sôi nổi ở {F}','{F} đón đoàn đại biểu lao động'],
+  ok:['Tập thể {F} đã hoàn thành kế hoạch trước hạn {n} ngày.','Giám đốc cho biết chất lượng sản phẩm được cải thiện nhờ phong trào thi đua.','Đoàn Thanh niên tổ chức mít tinh chào mừng thành tích.','Công đoàn phát động đợt thi đua mới trong toàn đơn vị.'],
+  bad:[['thiếu','Công nhân vẫn phải xếp hàng từ sáng sớm để mua bánh mì.'],['thiếu','Khẩu phần bữa trưa của đơn vị bị cắt giảm từ tuần trước.'],['đình','Một tổ sản xuất đã dừng máy để đòi tăng phụ cấp.'],['tai','Tuần trước một công nhân bị thương nặng do tai nạn máy ép.']],
+  tricky:[['thiếu,khắc','Dù bánh mì còn hiếm, căng-tin đã được cấp thêm hai xe bột mỗi tuần.'],['tai,off','Theo thông cáo chính thức, vụ tai nạn tuần trước đã được điều tra xong.']],
+  fig:['thep','than','dien'],ph:[['factory','Dây chuyền lắp ráp ở {F}.'],['coal','Ca sáng ở {F}.']],phBad:[['strike','Công nhân tập trung trước cổng {F}.','đình']]},
+ {k:'nn',by:['Karel Ondra','Tomas Brenn'],src:'Thông tấn xã Orvenia',slot:['Trang 2','Trang 3'],
+  h:['{F} hoàn tất thu hoạch vụ mùa','Mùa màng bội thu ở {F}','Xã viên {F} đón mùa đông'],
+  ok:['Xã viên {F} đã hoàn tất thu hoạch, đạt {n}0% kế hoạch.','Ban chủ nhiệm cam kết vận chuyển nốt số còn lại trước đợt rét đầu tiên.','Các em thiếu nhi giúp xã viên nhặt khoai sau giờ học.'],
+  bad:[['thiếu','Do thiếu xe tải, khoảng một phần mười số khoai bị bỏ thối ngoài đồng.'],['tôn','Xã viên tập trung trước nhà thờ làng để cầu cho mùa màng năm sau.'],['tai','Một trận mưa đá tuần trước làm hỏng hàng chục hécta bắp cải.']],
+  tricky:[['tai,off','Theo thông cáo chính thức, thiệt hại do mưa đá được bồi thường đầy đủ.']],
+  fig:['lua'],ph:[['field','Xã viên làm việc trên cánh đồng của {F}.']],phBad:[['church','Nhà thờ làng sau lễ sáng.','tôn']]},
+ {k:'dt',by:['Mila Brandt','Tomas Brenn'],src:'Phóng viên Thành phố',slot:['Trang 3','Trang 4'],
+  h:['Điểm phân phối mới ở {C}','Cuộc sống mới ở {C}','Hội phụ nữ {C} thi nấu ăn tiết kiệm'],
+  ok:['Ủy ban {C} mở thêm điểm phân phối than cho các hộ gia đình.','Hội phụ nữ tổ chức thi nấu ăn tiết kiệm từ khoai tây và cải bắp.','Các tổ dân phố đã quét tuyết suốt buổi sáng.'],
+  bad:[['thiếu','Từ tuần trước, cửa hàng thực phẩm ở {C} không còn bơ lẫn thịt xông khói.'],['thiếu','Nhiều bà nội trợ xếp hàng từ năm giờ sáng nhưng vẫn ra về tay không.'],['thiếu','Ở chợ tự do, giá bơ đã tăng gấp đôi chỉ sau một tuần.']],
+  tricky:[['thiếu,khắc','Bơ đang khan hiếm, nhưng Ủy ban đã mở thêm ba điểm phân phối ở {C}.']],
+  fig:['nha','banh'],ph:[['street','Con phố ở {C} lúc sáng sớm.'],['market','Gian hàng rau củ ở {C}.']],phBad:[['queue','Hàng người trước cửa hàng ở {C}.','thiếu']]},
+ {k:'ld',by:['Karel Ondra','Karl Wend'],src:'Thông tấn xã Orvenia',slot:['Trang 1'],
+  h:['Tổng Bí thư thăm {F}','Đồng chí Tổng Bí thư gặp gỡ thợ mỏ','Tổng Bí thư tiếp đoàn đại biểu'],
+  ok:['Sáng nay, đồng chí Tổng Bí thư đã trò chuyện thân mật với các công nhân.','Đồng chí nhắc nhở mọi người tiết kiệm lương thực cho mùa đông.','Đồng chí chúc tập thể hoàn thành xuất sắc kế hoạch cuối năm.'],
+  bad:[['lãnh','Theo những người có mặt, đồng chí trông mệt mỏi và phải ngồi nghỉ giữa buổi.'],['lãnh','Có tin đồn đồng chí vừa vào bệnh viện kiểm tra sức khỏe.'],['lãnh','Một cán bộ nhận xét đồng chí đã già đi rất nhiều trong năm nay.']],
+  tricky:[],fig:[],ph:[['podium','Tổng Bí thư phát biểu trước công nhân {F}.']],phBad:[]},
+ {k:'ng',by:['Karel Ondra','Tomas Brenn'],src:'Thông tấn xã Orvenia',slot:['Trang 2','Trang 3'],
+  h:['Đoàn đại biểu nước bạn thăm Orvenia','Hợp tác kỹ thuật với nước bạn','Thiếu nhi mừng đoàn khách quốc tế'],
+  ok:['Hai bên sẽ ký thỏa thuận hợp tác về trao đổi lúa mì và máy móc.','Đoàn khách đã thăm nhà máy và trò chuyện với công nhân.','Các em nhỏ tặng khách những bức tranh tự vẽ.'],
+  bad:[['ngoại','Các kỹ sư trở về ca ngợi hệ thống tàu điện của Tây Âu nhanh và sạch hơn hẳn của ta.'],['ngoại','Một vị khách nói cuộc sống ở nước tư bản của ông phong phú hơn nhiều.']],
+  tricky:[],fig:[],ph:[['podium','Đoàn đại biểu tại sân bay thủ đô.']],phBad:[['flag','Các em nhỏ chào đón đoàn khách bên lá cờ lạ.','ngoại']]},
+ {k:'vh',by:['Tomas Brenn','Mila Brandt'],src:'Phóng viên Văn hóa',slot:['Trang 3','Trang 4'],
+  h:['Triển lãm tranh mùa đông mở cửa','Đêm nhạc mừng ngày lễ','Giải bóng đá toàn quốc sắp khai mạc'],
+  ok:['Hơn bốn mươi tác phẩm về lao động và quê hương được trưng bày đến hết tháng.','Đêm nhạc kết thúc bằng bài hát Quê hương Orvenia.','Thư viện {C} mở thêm phòng đọc cho thiếu nhi.'],
+  bad:[['suy','Ban nhạc Gió Bắc trình diễn nhạc rock phương Tây trước đông đảo khán giả.'],['suy','Một tập thơ mới của nhà thơ trẻ bị phê là buồn chán và bi quan.'],['vui','Giải bóng đá toàn quốc khai mạc vào Chủ nhật tới tại sân vận động Trung tâm.'],['vui','Hội hóa trang mùa đông sẽ diễn ra suốt ba ngày liền.']],
+  tricky:[],fig:[],ph:[['crowd','Khán giả tại Nhà Văn hóa Trung tâm.']],phBad:[]},
+ {k:'tn',by:['Tomas Brenn','Karl Wend'],src:'Phóng viên Thành phố',slot:['Trang 3'],
+  h:['Cháy kho vật tư ở {C}','Mưa lớn ở thượng nguồn sông Lura','Sự cố điện ở {C}'],
+  ok:['Lực lượng cứu hỏa đã hoàn thành đợt diễn tập mùa đông.','Cục Khí tượng nhắc người dân giữ ấm khi ra đường.'],
+  bad:[['tai','Một vụ cháy lớn xảy ra ở {C}, làm hai công nhân bị thương.'],['tai','Mưa lớn kéo dài làm ngập nhiều đoạn đường quanh {C}.']],
+  tricky:[['tai,off','Theo thông cáo chính thức của Cục Phòng cháy, đám cháy được khống chế sau ba giờ.']],
+  fig:[],ph:[['street','Con đường ở {C} sau trận mưa.']],phBad:[['camp','Người dân chờ tin thân nhân, nhiều người đang khóc.','xac']]},
+ {k:'dg',by:['Karl Wend','Ẩn danh'],src:'Thư bạn đọc',slot:['Trang 3','Thư bạn đọc'],
+  h:['Công nhân {F} trở lại làm việc','Tin từ nhà máy','Thư từ một nữ công nhân'],
+  ok:['Công nhân {F} đã trở lại làm việc bình thường.','Ban giám đốc cho biết khoản phụ cấp sẽ được xem xét lại.'],
+  bad:[['đình','Sáng thứ Hai, hơn ba trăm nữ công nhân đồng loạt dừng máy để đòi phụ cấp ca đêm.'],['đình','Họ tập trung đông người trước cổng nhà máy suốt buổi sáng.']],
+  tricky:[],fig:[],ph:[['street','Cổng {F} lúc đổi ca.']],phBad:[['strike','Công nhân tập trung trước cổng {F}.','đình']]},
+ {k:'th',by:['Bà Greta Holm','Ông Hans Kuhl','Em Lina Berg'],src:'Thư bạn đọc',slot:['Thư bạn đọc','Trang 4'],
+  h:['Lời cảm ơn người thợ sửa đường','Ngày hội trồng cây của lớp 5B','Tặng sách cho thư viện'],
+  ok:['Tôi xin cảm ơn các công nhân đội sửa đường đã vá xong ổ gà trước cổng trường.','Sáng thứ Bảy, lớp chúng em trồng mười hai cây phong quanh sân trường.','Tôi xin tặng thư viện hai trăm cuốn sách sau khi nghỉ hưu.'],
+  bad:[['đài','Tối qua tôi nghe đài nước ngoài nói một con số khác hẳn con số trên báo.'],['thiếu','Bệnh viện thiếu thuốc kháng sinh nên cô y tá phải xoay xở từng liều một.'],['ton','Mẹ tôi vẫn lén cầu nguyện mỗi tối trước bữa cơm.']],
+  tricky:[],fig:[],ph:[['school','Sân Trường tiểu học số 7.']],phBad:[]},
+ {k:'qs',by:['Karl Wend','Karel Ondra'],src:'Phóng viên Quân sự',slot:['Trang 1','Trang 2'],
+  h:['Diễn tập mùa đông của quân khu phía Bắc','Lễ tuyên thệ của tân binh','Bộ đội giúp dân chuẩn bị mùa đông','Hội thao quân sự mùa đông'],
+  ok:['Bộ đội tham gia thu hoạch khoai cùng xã viên {C}.','Lễ tuyên thệ diễn ra trang nghiêm, có đại diện Đoàn Thanh niên dự.','Bộ Tư lệnh nhắc các đơn vị giữ vững kỷ luật và tiết kiệm nhiên liệu.','Hội thao kết thúc với phần thưởng cho các đội xuất sắc.'],
+  bad:[['quân','Sư đoàn 7 vừa được điều thêm 120 xe tăng T-54 tới thị trấn Karst.'],['quân','Trung đoàn pháo binh đã bố trí sáu khẩu đội hỏa tiễn quanh {F}.'],['lính','Hơn ba mươi tân binh đã bỏ trốn khỏi doanh trại trong tuần qua.'],['lính','Một binh sĩ tử trận trong buổi diễn tập đạn thật.'],['lính','Nhiều chiến sĩ phải nhập viện vì đói và lạnh trong đợt dã ngoại.']],
+  tricky:[['quân,off','Theo thông cáo của Bộ Quốc phòng, các đơn vị pháo binh đã hoàn thành đợt diễn tập.']],
+  fig:[],ph:[['army','Bộ đội xếp hàng nhận lương thực dự trữ cho mùa đông.'],['army','Lễ duyệt binh nhỏ ở sân doanh trại.']],phBad:[['tank','Đoàn xe tăng vào đội hình ở ngoại ô {C}.','quân'],['army','Tân binh tập hợp trước giờ xuất phát.','quân']]},
+ {k:'bp',by:['Karel Ondra','Karl Wend'],src:'Thông tấn xã Orvenia',slot:['Trang 2','Trang 3'],
+  h:['Biên phòng giữ vững tuyến Nam','Người lính biên phòng mùa đông','Bản làng biên giới đón Tết sớm'],
+  ok:['Chiến sĩ biên phòng đã giúp dân bản sửa lại cầu gỗ qua suối.','Các em nhỏ vùng biên viết thư cảm ơn bộ đội.','Trạm y tế lưu động đã khám cho hơn hai trăm người dân vùng cao.'],
+  bad:[['biên','Có thông tin về một vụ đụng độ nhỏ giữa lính hai nước ở tuyến biên giới phía Nam.'],['biên','Mỗi tháng có hàng chục người tìm cách vượt biên qua rừng.'],['quân,biên','Quân đội đã bố trí thêm hai tháp canh và một trạm radar ở biên giới.']],
+  tricky:[],fig:[],ph:[['border','Dân bản và chiến sĩ biên phòng cùng sửa cầu.']],phBad:[['border','Tháp canh ở biên giới phía Nam lúc rạng sáng.','biên']]},
+ {k:'yt',by:['Mila Brandt','Tomas Brenn'],src:'Phóng viên Thành phố',slot:['Trang 3','Trang 4'],
+  h:['Bệnh viện số 2 nhận thêm giường','Tiêm phòng cho thiếu nhi','Nữ y tá được tuyên dương'],
+  ok:['Bệnh viện số 2 đã nhận thêm bốn mươi giường mới.','Đợt tiêm phòng mùa đông bắt đầu ở các trường học.','Cô y tá được tuyên dương vì trực suốt ba đêm liền.'],
+  bad:[['dịch','Cúm nặng đã lan sang ba khu nhà tập thể, nhiều người phải nghỉ làm.'],['dịch','Bệnh viện đã ghi nhận hơn hai trăm ca sốt phát ban trong tuần.'],['thiếu','Bệnh viện thiếu thuốc hạ sốt, nhiều bà mẹ phải đi xin ở chợ tự do.']],
+  tricky:[['dịch,off','Theo thông cáo của Bộ Y tế, dịch cúm trong khu nhà tập thể đã được kiểm soát tốt.']],
+  fig:[],ph:[['hosp','Dãy giường mới ở bệnh viện số 2.']],phBad:[['hosp','Hành lang bệnh viện chật kín người nằm chờ.','dịch']]},
+ {k:'cs',by:['Karl Wend','Karel Ondra'],src:'Thông tấn xã Orvenia',slot:['Trang 3','Trang 4'],
+  h:['Công an phường tuyên dương người tốt','Dân phòng giữ gìn trật tự dịp lễ','Phát hiện đường dây đầu cơ'],
+  ok:['Công an khu vực đã trả lại chiếc ví nhặt được cho một cụ già.','Lực lượng dân phòng tuần tra bảo đảm trật tự dịp lễ.','Hội phụ nữ tặng hoa cho các chiến sĩ trực đêm.'],
+  bad:[['giam','Một nhà thơ trẻ bị bắt đêm qua vì đọc thơ nơi công cộng.'],['giam','Hơn mười người bị đưa đi cải tạo sau vụ bán lậu ngoại tệ.'],['giam,đài','Một số người bị bắt vì truyền miệng nội dung đài nước ngoài.']],
+  tricky:[],fig:[],ph:[['street','Dân phòng tuần tra trên phố {C}.']],phBad:[['crowd','Đám đông đứng nhìn chiếc xe chở người bị bắt.','giam']]},
+ {k:'qt',by:['Karel Ondra','Tomas Brenn'],src:'Thông tấn xã Orvenia',slot:['Trang 2','Trang 3'],
+  h:['Hội nghị hòa bình họp ở nước bạn','Lập trường về giải trừ quân bị','Hai nước ký tuyên bố chung'],
+  ok:['Đại biểu Orvenia nhắc lại lập trường ủng hộ hòa bình và giải trừ quân bị.','Hai nước ký tuyên bố chung về hợp tác văn hóa.','Hội nghị sẽ họp tiếp vào tuần sau.'],
+  bad:[['ngoại','Một nhà báo phương Tây nhận xét quân đội Orvenia kém hiện đại hơn các nước láng giềng.'],['quân','Báo cáo nước ngoài ước tính Orvenia có hơn hai trăm máy bay chiến đấu.'],['đài','Đài nước ngoài loan tin Orvenia sắp huy động thêm hai vạn binh sĩ.']],
+  tricky:[],fig:[],ph:[['podium','Đại biểu phát biểu tại hội nghị.']],phBad:[]},
+ {k:'cb',by:['Bà Greta Holm','Ông Hans Kuhl'],src:'Thư bạn đọc',slot:['Thư bạn đọc','Trang 4'],
+  h:['Gặp gỡ cựu chiến binh','Người lính cũ ở khu nhà tôi','Thư của một cựu chiến binh'],
+  ok:['Cựu chiến binh {C} gặp gỡ học sinh nhân ngày truyền thống.','Ông vẫn giữ chiếc huy hiệu cũ và kể chuyện cho lũ trẻ trong khu nghe.'],
+  bad:[['lính,thiếu','Một cựu binh nói đồng đội ông chết vì thiếu thuốc, không phải vì địch.'],['lính','Ông kể con trai ông đào ngũ rồi không bao giờ trở về.']],
+  tricky:[],fig:[],ph:[['school','Buổi gặp gỡ ở Trường tiểu học số 7.']],phBad:[]},
+ {k:'gd',by:['Mila Brandt','Bà Greta Holm'],src:'Phóng viên Văn hóa',slot:['Trang 3','Trang 4'],
+  h:['Khai giảng học kỳ mùa đông','Học sinh giỏi toàn quốc','Thư viện mở phòng đọc mới'],
+  ok:['Học sinh giỏi toàn quốc đã được nhận phần thưởng sách vở.','Thư viện {C} mở thêm phòng đọc cho thiếu nhi.'],
+  bad:[['thiếu','Nhiều lớp học thiếu sách giáo khoa nên học sinh phải chép tay.'],['tôn','Một giáo viên bị nhắc nhở vì dạy học sinh bài kinh cầu nguyện.']],
+  tricky:[],fig:[],ph:[['school','Học sinh trong giờ ra chơi.']],phBad:[]},
+ {k:'gt',by:['Tomas Brenn','Karl Wend'],src:'Phóng viên Thành phố',slot:['Trang 3'],
+  h:['Tuyến tàu điện số 2 chạy thêm chuyến','Tàu hàng trật bánh gần ga {C}','Tài xế xe buýt đòi tăng lương'],
+  ok:['Tuyến tàu điện số 2 chạy thêm hai chuyến mỗi ngày.','Ga {C} đã quét tuyết và rải cát chống trơn.'],
+  bad:[['tai','Tàu hàng trật bánh gần ga {C}, ba người bị thương.'],['đình','Tài xế xe buýt ở bãi {C} ngừng việc để đòi tăng lương.']],
+  tricky:[['tai,off','Theo thông cáo chính thức của Cục Đường sắt, tuyến đường đã thông xe trở lại.']],
+  fig:['dien'],ph:[['street','Đoàn tàu rời ga {C}.']],phBad:[]},
+ {k:'kk',ken:true,by:['Ẩn danh'],src:'Thư không dấu bưu điện',slot:['Thư bạn đọc'],
+  h:['Gửi đồng bào Orvenia','Đất nước này thuộc về ai?','Lời nhắn từ những người không im lặng'],
+  ok:[],
+  bad:[['kền','Ba mươi năm qua người dân làm việc cho một Ban Chấp hành chưa từng được ai bầu ra.'],['kền','Chúng tôi đòi báo chí tự do, bầu cử đa đảng và chợ tự do cho nhân dân.'],['kền','Hãy nhớ biểu tượng của chúng tôi: con kền kền không bao giờ chết đói.']],
+  tricky:[],fig:[],ph:[],phBad:[]}
+];
+function fillT(t,c){return t.replace(/\{F\}/g,c.F).replace(/\{C\}/g,c.C).replace(/\{n\}/g,c.n)}
+function genDay(day){
+  const R=mulberry((S.seed||1)*1009+day*7919+13);
+  const rules=endRules(day),tags=new Set(rules.map(r=>r.tag).filter(Boolean)),figOn=rules.some(r=>r.fig),bl=endBlack(day);
+  const n=Math.min(10,5+Math.floor((day-1)/3)),pbad=Math.min(.8,.32+day*.035),hot=Math.min(10,2+Math.floor(day/3));
+  const topicOK=t=>!t.ken||tags.has('kền');
+  const wt=t=>{if(!topicOK(t))return 0;const bad=t.bad.some(b=>viol(b[0],day).length);return bad?2.2:1};
+  const out=[];
+  for(let i=0;i<n;i++){
+    const ws=GT.map(wt),tot=ws.reduce((a,b)=>a+b,0);let x=R()*tot,T=GT[0];
+    for(let k=0;k<GT.length;k++){x-=ws[k];if(x<=0){T=GT[k];break}}
+    const c={F:pickR(R,EF),C:pickR(R,EC),n:String(2+Math.floor(R()*6))};
+    const a={id:'g'+day+'_'+i,d:day,by:pickR(R,T.by),src:T.src,slot:pickR(R,T.slot),h:fillT(pickR(R,T.h),c),s:[],p:null,truth:'t',pub:0,hot};
+    const live=T.bad.filter(b=>viol(b[0],day).length);
+    let segs=[];
+    if(T.ken){
+      segs=shufR(R,live.length?live:T.bad).slice(0,2+Math.floor(R()*2)).map(b=>[fillT(b[1],c),b[0]]);
+      a.byTag='kền';a.hot=hot+3;
+      const m=8+Math.floor(R()*10);a.bribe=m;
+      a.ken='Phong bì kèm theo: '+m+' đồng. Chúng tôi có người, có tiền, và nhớ ai đã giúp mình.';
+    }else{
+      const nOk=1+Math.floor(R()*3);
+      segs=shufR(R,T.ok).slice(0,Math.min(nOk,T.ok.length)).map(s=>[fillT(s,c),'']);
+      if(T.tricky&&T.tricky.length&&R()<.22){const tr=pickR(R,T.tricky);segs.push([fillT(tr[1],c),tr[0]])}
+      if(R()<pbad&&live.length){const b=pickR(R,live);segs.splice(Math.floor(R()*(segs.length+1)),0,[fillT(b[1],c),b[0]]);
+        if(R()<.25&&live.length>1){const b2=pickR(R,live);if(b2!==b)segs.push([fillT(b2[1],c),b2[0]])}}
+      if(figOn&&T.fig&&T.fig.length&&R()<.7){
+        const key=pickR(R,T.fig),f=FIGS[key],v=BUL[key].v,wrong=R()<.45,show=wrong?figWrong(f,v,R):v;
+        segs.splice(Math.floor(R()*(segs.length+1)),0,[f.s.replace('{v}',show),'fig:'+key+':'+show.replace(',',';')]);
+      }
+      if(bl.length&&R()<.12){const b=pickR(R,bl);segs.splice(Math.floor(R()*(segs.length+1)),0,['Đại biểu '+b.name+' cũng có mặt và phát biểu ý kiến.',b.tag])}
+      if(bl.length&&R()<.1){const b=pickR(R,bl);a.by=b.name;a.byTag=b.tag}
+    }
+    if(!segs.length)segs=[[fillT(T.ok[0]||T.bad[0][1],c),'']];
+    a.s=segs;
+    if(T.ph&&T.ph.length&&R()<.6){
+      const bp=(T.phBad||[]).filter(b=>viol(b[2],day).length);
+      if(bp.length&&R()<pbad){const b=pickR(R,bp);a.p=[b[0],fillT(b[1],c),b[2]]}
+      else{const b=pickR(R,T.ph);a.p=[b[0],fillT(b[1],c),'']}
+    }
+    const hasViol=analyze(a,day).intended!=='approve';
+    if(!T.ken&&hasViol&&R()<.2){
+      const m=6+Math.floor(R()*9);a.bribe=m;
+      a.memo=pickR(R,['Xin cho bài qua nguyên vẹn.','Giúp tôi một lần nhé.','Nhà tôi cũng khổ như nhà anh.'])+' Phong bì: '+m+' đ.';
+    }
+    out.push(a);
+  }
+  return out;
+}
+function genRegister(day){
+  const gen=genDay(day);
+  for(let i=ART.length-1;i>=0;i--){if(ART[i].id[0]==='g'&&ART[i].d<day-1)ART.splice(i,1)}
+  gen.forEach(a=>{const k=ART.findIndex(x=>x.id===a.id);if(k>=0)ART.splice(k,1);ART.push(a)});
+  return gen;
+}
+function resumeMode(){if(S.mode==='endless'){endBUL(S.day);genRegister(S.day)}else useBul('story')}
+/* --- sự kiện đêm --- */
+function endNightEv(){const R=mulberry((S.seed||1)*313+S.day*53);return R()<.55?{id:'e'+(1+Math.floor(R()*6))}:null}
+const famAll=v=>['marta','lena','tomi'].forEach(k=>{S.fam[k]=Math.max(0,Math.min(100,S.fam[k]+v))});
+function endNightData(id){
+  const T={
+   e1:{title:'Hàng xóm gõ cửa',text:['Bà hàng xóm tầng dưới đứng ở cửa, hai tay xoắn vào nhau. Con bà sốt từ chiều, cần tám đồng mua thuốc.'],ch:[
+     {t:'Cho bà vay 8 đồng',f(){S.flags.e1=1;S.money=Math.max(0,S.money-8);S.trust+=1;return 'Bà nắm chặt tay bạn, không nói được lời nào. Đêm đó cầu thang yên hơn mọi khi.'}},
+     {t:'Nói bạn cũng đang túng',f(){return 'Bà gật đầu rất nhanh như sợ làm phiền bạn thêm. Tiếng bước chân của bà xa dần ở cầu thang.'}}]},
+   e2:{title:'Phong bì không đề tên',text:['Một phong bì nằm dưới khe cửa. Bên trong có hai mươi đồng và không một chữ nào.'],ch:[
+     {t:'Nhận tiền (+20 đ, hồ sơ +4)',f(){S.flags.e2=1;S.money+=20;S.file+=4;return 'Bạn cất tiền vào lớp lót mũ. Cả đêm bạn nghe tiếng xe dừng dưới phố, dù không có chiếc xe nào dừng.'}},
+     {t:'Đốt phong bì trong lò',f(){return 'Tờ giấy bạc cháy nhanh hơn bạn nghĩ. Lena nhìn ngọn lửa mà không nói gì.'}}]},
+   e3:{title:'Lò sưởi hỏng',text:['Giữa đêm lò sưởi tắt. Người thợ sửa ở tầng trên đòi mười đồng, trả ngay.'],ch:[
+     {t:'Trả 10 đồng',f(){if(S.money<10){famAll(-10);return 'Bạn không đủ tiền. Cả nhà ngủ chung một chiếc chăn, và sáng ra ai cũng ho.'}S.money-=10;return 'Lò sưởi cháy lại. Tomi ngủ ngon lành, tay còn nắm góc áo bạn.'}},
+     {t:'Chịu lạnh (cả nhà -10)',f(){famAll(-10);return 'Bạn quấn chăn cho bà Marta trước. Sáng ra mép chăn đóng một lớp sương mỏng.'}}]},
+   e4:{title:'Thanh tra Kessler',text:['Kessler ghé tòa soạn lúc tối muộn. Ông mở sổ, nhìn thật lâu một trang trắng rồi hỏi: Anh có thấy ai trong phòng này hành động đáng ngờ không?'],ch:[
+     {t:'Nói bạn không thấy gì (hồ sơ +3)',f(){S.file+=3;return 'Kessler gấp sổ lại. Chúng ta sẽ còn nói chuyện, anh Rusk.'}},
+     {t:'Đưa tên một đồng nghiệp (+12 đ, hồ sơ -8)',f(){S.den++;S.flags.den_any=1;S.denNames.push('một đồng nghiệp');S.money+=12;S.file=Math.max(0,S.file-8);S.trust-=2;return 'Kessler ghi tên vào sổ không ngẩng lên. Sáng mai có một chiếc bàn trống trong phòng biên tập.'}}]},
+   e5:{title:'Bức vẽ của Tomi',text:['Tomi đưa cho bạn một tờ giấy vẽ cả nhà bên lò sưởi. Bố cầm cây bút đỏ, to hơn người thật.'],ch:[
+     {t:'Dán lên tường (cả nhà +6)',f(){S.flags.e5=1;famAll(6);return 'Cả nhà đứng nhìn tờ giấy trên tường. Bà Marta bảo bố trong tranh trông khỏe hơn ngoài đời.'}},
+     {t:'Cất vào ngăn kéo (cả nhà +3)',f(){S.flags.e5=1;famAll(3);return 'Bạn gấp tờ giấy rất cẩn thận. Cây bút đỏ trên đó vẫn đỏ.'}}]},
+   e6:{title:'Gói giấy dầu',text:['Một gói giấy dầu nằm trước cửa, buộc dây gai. Bên trong có thuốc, mười lăm đồng và một tờ giấy in hình con kền kền.'],ch:[
+     {t:'Mang vào nhà (bà Marta +20, +15 đ, hồ sơ +4)',f(){S.flags.e6=1;S.money+=15;S.fam.marta=Math.min(100,S.fam.marta+20);S.file+=4;return 'Bà Marta uống thuốc lúc nửa đêm. Tiếng ho nhẹ đi. Lena không hỏi gì về lọ thuốc không có nhãn.'}},
+     {t:'Để ngoài cửa',f(){return 'Sáng ra gói giấy dầu đã biến mất.'}}]}
+  };
+  return T[id];
+}
+/* --- kết thúc vô hạn --- */
+function loadBest(){try{return JSON.parse(localStorage.getItem('butdo_best'))||{days:0,score:0}}catch(e){return{days:0,score:0}}}
+function endEndless(kind,who){
+  const days=S.day,corr=S.st.ok+S.st.cut+S.st.rej;
+  const score=Math.max(0,days*100+corr*5+(S.rewards||[]).length*20-S.cites*3);
+  const best=loadBest(),rec=score>best.score;
+  if(rec){try{localStorage.setItem('butdo_best',JSON.stringify({days,score}))}catch(e){}}
+  const nm={marta:'Bà Marta',lena:'Lena',tomi:'Tomi'}[who];
+  const body=kind==='death'
+   ?[nm+' không qua nổi những ngày này. Thiếu ăn, thiếu thuốc và thiếu than đã làm điều mà không chỉ thị nào dám viết ra.','Bạn vẫn đến tòa soạn sáng hôm sau, vì đồng lương ấy vẫn cần cho những người còn lại.']
+   :['Hồ sơ của bạn đã dày đến mức không ai cần lý do nữa. Ba giờ sáng, xe dừng dưới phố. Lena ôm Tomi đứng bên cửa, bà Marta hỏi: Elan đi đâu thế?','Số báo sáng hôm sau vẫn ra đúng giờ. Tên bạn không xuất hiện ở đâu trong đó.'];
+  S.ending={title:kind==='death'?'Mùa đông nhà Rusk':'Ba giờ sáng',kick:'Chế độ vô hạn: sống sót '+days+' ngày',body,endless:{days,score,best:Math.max(best.score,score),bestDays:Math.max(best.days,days),rec,corr}};
+  S.screen='end';
+}
+
+/* ===== LƯU TRỮ KẾT THÚC ===== */
+const ENDCAT=[
+ {id:'Kết thúc: Cây bút đỏ',t:'Huân chương Lao động',h:'Tố giác ít nhất ba đồng nghiệp.'},
+ {id:'Kết thúc: Bánh răng',t:'Con dấu',h:'Làm việc đều tay, không làm gì thêm.'},
+ {id:'Kết thúc: Chừng mực',t:'Người gác cửa',h:'Giữ lòng tin của bạn đọc.'},
+ {id:'Kết thúc: Giấy mỏng',t:'Tiếng vọng',h:'Lén giữ những bản thảo bị bác.'},
+ {id:'Kết thúc: Phó Tổng biên tập',t:'Chiếc ghế trống',h:'Nhận chiếc ghế mà Kessler đưa.'},
+ {id:'Kết thúc: Chuyến xe thứ Tư',t:'Đường ra biên giới',h:'Nhận lời giúp đỡ của Kền Kền và đi theo họ.'},
+ {id:'Kết thúc: Con nợ của kền kền',t:'Món nợ',h:'Nhận quá nhiều từ Kền Kền.'},
+ {id:'Kết thúc: Buổi sáng không có bút đỏ',t:'Orvenia Tự Do',h:'Một kết thúc dành cho người để lọt đủ nhiều.'},
+ {id:'Kết thúc: Bình minh tháng Mười Một',t:'Orvenia Tự Do',h:'Giúp Kền Kền lật đổ chế độ.'},
+ {id:'Kết thúc: Bị bắt',t:'Ba giờ sáng',h:'Hồ sơ dày đến mức không cần lý do.'},
+ {id:'Kết thúc: Không đủ ấm',t:'Mùa đông nhà Rusk',h:'Người thân không qua nổi mùa đông.'},
+ {id:'v:Ba giờ sáng',t:'Ba giờ sáng',h:'Chế độ vô hạn: bị bắt.',vh:1},
+ {id:'v:Mùa đông nhà Rusk',t:'Mùa đông nhà Rusk',h:'Chế độ vô hạn: người thân không qua nổi.',vh:1}
+];
+function loadEndings(){try{return JSON.parse(localStorage.getItem('butdo_endings'))||{}}catch(e){return{}}}
+function recordEnding(e){
+  if(!e||e.rec)return;e.rec=1;
+  const id=e.endless?'v:'+e.title:e.kick,all=loadEndings();
+  e.isNew=!all[id];
+  all[id]=all[id]||{n:0};all[id].n++;
+  if(e.endless)all[id].best=Math.max(all[id].best||0,e.endless.days);
+  try{localStorage.setItem('butdo_endings',JSON.stringify(all))}catch(er){}
+}
+let showArchive=false,showSouv=false;
+function vArchive(){
+  const all=loadEndings(),got=ENDCAT.filter(c=>all[c.id]).length;
+  const cards=ENDCAT.map((c,i)=>{
+    const g=all[c.id],k=ENDKEY[c.t];
+    if(!g)return `<div class="card" style="opacity:.6"><h2>? ? ?</h2><p class="hint">${esc(c.vh?'Kết thúc ở chế độ vô hạn':'Kết thúc chưa đạt')}</p></div>`;
+    return `<div class="card"><h2>${esc(c.t)}</h2><div class="kick">${esc(c.vh?'Chế độ vô hạn':c.id.replace('Kết thúc: ',''))}</div>${k?endFig(k[0],k[1],40+i):''}<p class="hint">${esc(c.h)} Đạt ${g.n} lần${g.best?' · dài nhất '+g.best+' ngày':''}.</p></div>`;
+  }).join('');
+  return `<main class="wrap" style="padding-block:28px"><div class="stripe"></div><div class="kick" style="margin-top:14px">Lưu trữ</div><div class="big">Các kết thúc</div><p class="sub" style="font:500 13px var(--font-m);color:var(--fg2)">Đã mở ${got}/${ENDCAT.length}</p>${cards}<button class="btn go" data-act="archiveclose" style="width:100%">Quay lại menu</button></main>`;
+}
+/* ===== ẢNH MỚI: QUÂN SỰ, BIÊN GIỚI, Y TẾ ===== */
+SCENES.army=()=>G(132)+`<rect x="0" y="60" width="300" height="72" fill="var(--ph-mid)" opacity=".5"/>`+[0,1,2].map(r=>Array.from({length:9},(_,i)=>ppl(30+i*30+(r%2)*10,128+r*10,1.1-r*.05)).join('')).join('')+`<line x1="40" y1="30" x2="40" y2="90" stroke="var(--ph-ink)" stroke-width="2"/><polygon points="40,30 72,38 40,48" fill="var(--ph-a)"/>`;
+SCENES.tank=()=>G(120)+`<rect x="40" y="86" width="160" height="22" rx="4" fill="var(--ph-ink)"/><rect x="70" y="68" width="76" height="22" rx="4" fill="var(--ph-ink)"/><rect x="144" y="74" width="92" height="6" fill="var(--ph-ink)"/><rect x="34" y="104" width="176" height="14" rx="7" fill="var(--ph-mid)"/>`+Array.from({length:7},(_,i)=>`<circle cx="${50+i*24}" cy="111" r="5" fill="var(--ph-ink)"/>`).join('')+`<polygon points="0,120 60,98 130,112 300,96 300,120" fill="var(--ph-mid)" opacity=".5"/>`;
+SCENES.border=()=>G(128)+`<polygon points="0,100 90,70 170,90 300,60 300,128 0,128" fill="var(--ph-mid)" opacity=".6"/>`+Array.from({length:9},(_,i)=>`<rect x="${14+i*34}" y="${90-(i%2)*2}" width="3" height="46" fill="var(--ph-ink)"/>`).join('')+[104,116,128].map(y=>`<path d="M10 ${y} Q 40 ${y-8} 70 ${y} T 130 ${y} T 190 ${y} T 250 ${y} T 300 ${y}" fill="none" stroke="var(--ph-ink)" stroke-width="1.4"/>`).join('')+`<rect x="226" y="30" width="30" height="14" fill="var(--ph-ink)"/><rect x="236" y="44" width="4" height="44" fill="var(--ph-ink)"/><rect x="246" y="44" width="4" height="44" fill="var(--ph-ink)"/>`;
+SCENES.hosp=()=>G(140)+`<rect x="20" y="30" width="260" height="110" fill="var(--ph-mid)"/>`+[0,1,2,3].map(i=>`<rect x="${34+i*62}" y="92" width="48" height="10" fill="var(--ph-ink)"/><rect x="${34+i*62}" y="102" width="4" height="16" fill="var(--ph-ink)"/><rect x="${78+i*62}" y="102" width="4" height="16" fill="var(--ph-ink)"/><rect x="${38+i*62}" y="84" width="20" height="8" rx="3" fill="var(--ph-a)"/>`).join('')+`<rect x="128" y="40" width="44" height="30" fill="var(--ph-b)"/><rect x="146" y="44" width="8" height="22" fill="var(--ph-a)"/><rect x="137" y="53" width="26" height="8" fill="var(--ph-a)"/>`;
+/* ===== ĐỒ LƯU NIỆM ===== */
+const SVI={
+ coin:'<circle cx="32" cy="32" r="24" fill="#c9a54a" stroke="#8a6b22" stroke-width="3"/><circle cx="32" cy="32" r="19" fill="none" stroke="#8a6b22" stroke-width="1.5" stroke-dasharray="2 2"/><path d="M27 40c0-6 1-8 3-10-2-3 0-8 5-8 4 0 5 4 3 7l3 2v4z" fill="#8a6b22"/><text x="32" y="50" font-size="6" text-anchor="middle" fill="#6d531a" font-family="serif">1952</text>',
+ pen:'<g transform="rotate(-35 32 32)"><rect x="8" y="27" width="40" height="10" rx="3" fill="#b3202a"/><rect x="48" y="28" width="6" height="8" fill="#8f8f8f"/><path d="M54 28l7 4-7 4z" fill="#2a2a2a"/><rect x="14" y="27" width="4" height="10" fill="#e8c766"/></g>',
+ match:'<rect x="10" y="20" width="44" height="26" rx="2" fill="#e8dcb4" stroke="#6d5a2e" stroke-width="2"/><rect x="10" y="28" width="44" height="8" fill="#b3202a"/><text x="32" y="35" font-size="6" text-anchor="middle" fill="#f4ead2" font-family="sans-serif" font-weight="700">BRANDT</text><path d="M44 20l6-8" stroke="#6d5a2e" stroke-width="2"/><circle cx="51" cy="11" r="2.5" fill="#d9532c"/>',
+ draw:'<rect x="9" y="9" width="46" height="46" fill="#f2ecd8" stroke="#8a8267" stroke-width="2"/><circle cx="24" cy="26" r="4" fill="none" stroke="#333" stroke-width="2"/><path d="M24 30v10M17 34h14M24 40l-5 8M24 40l5 8" stroke="#333" stroke-width="2" fill="none"/><circle cx="40" cy="34" r="3" fill="none" stroke="#333" stroke-width="2"/><path d="M40 37v8M35 40h10M40 45l-3 6M40 45l3 6" stroke="#333" stroke-width="2" fill="none"/><path d="M30 17l12-5" stroke="#c4262e" stroke-width="3"/>',
+ cup:'<path d="M19 14h26l-3 36H22z" fill="#e8c766" fill-opacity=".25" stroke="#cfd4d6" stroke-width="2"/><path d="M45 20h6c3 0 3 12 0 12h-5" fill="none" stroke="#9aa1a4" stroke-width="3"/><path d="M21 22h22M22 44h20" stroke="#9aa1a4" stroke-width="2"/><rect x="16" y="50" width="32" height="4" rx="2" fill="#9aa1a4"/><path d="M24 24h16l-1 20H25z" fill="#a8641c" fill-opacity=".65"/>',
+ env:'<rect x="8" y="16" width="48" height="34" fill="#efe7cf" stroke="#8a8267" stroke-width="2"/><path d="M8 16l24 20 24-20" fill="none" stroke="#8a8267" stroke-width="2"/><path d="M8 50l18-17M56 50L38 33" stroke="#b3ab8f" stroke-width="1.5"/>',
+ vult:'<circle cx="32" cy="32" r="24" fill="#2c2a2a" stroke="#c4262e" stroke-width="3"/><path d="M22 44c-3-8 0-14 6-18 1-5 5-8 10-6-1 2-2 3-4 4l4 2c-3 1-5 1-6 3 3 5 3 10 1 15z" fill="#e6dfd0"/><path d="M35 21c4-2 8 0 8 4-2 0-4 1-5 3z" fill="#c4262e"/>',
+ medal:'<path d="M20 6h10l4 18H24zM44 6H34l-4 18h10z" fill="#b3202a"/><circle cx="32" cy="40" r="16" fill="#d9b44a" stroke="#8a6b22" stroke-width="3"/><path d="M32 30l3 7 8 .5-6 5 2 8-7-4.5L25 50l2-8-6-5 8-.5z" fill="#b3202a"/>',
+ flower:'<path d="M32 58C30 44 32 34 33 26" stroke="#6f7a4d" stroke-width="3" fill="none"/><path d="M32 46c-8 0-12-4-14-8 7 0 11 3 14 8z" fill="#6f7a4d"/><g fill="#c9b27a" stroke="#8a7541" stroke-width="1"><ellipse cx="33" cy="12" rx="3" ry="8"/><ellipse cx="33" cy="12" rx="3" ry="8" transform="rotate(45 33 22)"/><ellipse cx="33" cy="12" rx="3" ry="8" transform="rotate(-45 33 22)"/><ellipse cx="33" cy="12" rx="3" ry="8" transform="rotate(90 33 22)"/></g><circle cx="33" cy="22" r="4" fill="#8a7541"/>',
+ flag:'<path d="M14 8v50" stroke="#6b5a40" stroke-width="3"/><path d="M14 10h38v28H14z" fill="#fff"/><path d="M14 10h38v9H14z" fill="#2e5ea8"/><path d="M14 29h38v9H14z" fill="#e8c766"/><circle cx="33" cy="24" r="4" fill="none" stroke="#c4262e" stroke-width="2"/>',
+ key:'<circle cx="21" cy="22" r="11" fill="none" stroke="#d9b44a" stroke-width="5"/><path d="M29 30l24 24M44 45l6-6M50 51l6-6" stroke="#d9b44a" stroke-width="5" fill="none" stroke-linecap="round"/>',
+ watch:'<circle cx="32" cy="36" r="20" fill="#f2ecd8" stroke="#8a8267" stroke-width="3"/><rect x="28" y="6" width="8" height="7" fill="#8a8267"/><path d="M32 36V24M32 36l8 5" stroke="#222" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="36" r="2" fill="#222"/>',
+ cash:'<rect x="8" y="18" width="48" height="28" rx="2" fill="#a9c48c" stroke="#5c7a42" stroke-width="2"/><circle cx="32" cy="32" r="8" fill="none" stroke="#5c7a42" stroke-width="2"/><path d="M12 22v20M52 22v20" stroke="#5c7a42" stroke-width="1.5" stroke-dasharray="2 3"/>',
+ scarf:'<path d="M20 10c10 6 14 6 24 0v10c-6 4-14 4-24 0z" fill="#8f3b3b"/><path d="M28 22h12v32H28z" fill="#8f3b3b"/><path d="M28 30h12M28 38h12M28 46h12" stroke="#e6dfd0" stroke-width="3"/><path d="M28 54v5M32 54v5M36 54v5M40 54v5" stroke="#8f3b3b" stroke-width="2"/>'
+};
+const SVC=[
+ {id:'coin',n:'Đồng xu nước phương Tây',d:'Một đồng xu cũ mang hình người lạ, nằm trong gói giấy dầu của Kền Kền. Nó nặng hơn mọi đồng tiền Orvenia.',h:'Nhận gói giúp đỡ đầu tiên của Kền Kền.',c:()=>S.flags.ken_aid>=1||S.flags.e6},
+ {id:'pen',n:'Cây bút đỏ cũ',d:'Ngòi đã mòn, mực vẫn còn đỏ. Mỗi nét gạch đều nặng như một lời hứa.',h:'Đạt một kết thúc bất kỳ.',c:()=>!!(S.ending&&S.screen==='end')},
+ {id:'match',n:'Hộp diêm nhà in Brandt',d:'Hộp diêm in tên một nhà in ngoài cổng phía Nam. Bên trong chỉ còn ba que.',h:'Nhận địa chỉ nhà in Brandt.',c:()=>!!S.contact},
+ {id:'draw',n:'Bức vẽ của Tomi',d:'Cả nhà đứng cạnh lò sưởi, bố cầm cây bút đỏ to hơn người thật.',h:'Trả lời bài tập của Tomi, hoặc nhận bức vẽ của em.',c:()=>!!(S.flags.tomi||S.flags.e5)},
+ {id:'cup',n:'Cốc trà của Halm',d:'Chiếc cốc trong giá kim loại, còn thoảng mùi rượu mận.',h:'Hứa với Tổng biên tập Halm.',c:()=>!!S.flags.halm_pact},
+ {id:'env',n:'Phong bì trống của Halm',d:'Không có gì bên trong, và bạn hiểu ý ông.',h:'Giữ lời hứa với Halm đến ngày 10.',c:()=>(S.rewards||[]).includes('pb')},
+ {id:'vult',n:'Huy hiệu con kền kền',d:'Chiếc ghim nhỏ bằng sắt, cạnh dưới bị mài sắc. Ai đeo nó đều có một món nợ.',h:'Nhận ba chỗ trên chuyến xe thứ Tư.',c:()=>!!S.flags.ken_pact},
+ {id:'medal',n:'Huân chương Lao động',d:'Chiếc huân chương lạnh buốt trên ngực áo. Những cái tên đi kèm với nó không có trong danh sách khen thưởng.',h:'Tố giác ba đồng nghiệp.',c:()=>S.den>=3},
+ {id:'flower',n:'Bó cúc héo',d:'Một cành cúc khô của cô gái bán hoa. Cánh hoa rơi dần mỗi khi bạn mở hộp.',h:'Nghe lời cô gái bán hoa ở cổng tòa soạn.',c:()=>!!S.flags.ken_fav2},
+ {id:'flag',n:'Lá cờ Orvenia Tự Do',d:'Một lá cờ bằng vải thô, còn nguyên nếp gấp của người đã giấu nó suốt ba mươi năm.',h:'Đạt kết thúc Orvenia Tự Do.',c:()=>!!(S.ending&&S.screen==='end'&&S.ending.title==='Orvenia Tự Do')},
+ {id:'key',n:'Chìa khóa phòng Phó Tổng biên tập',d:'Chiếc chìa khóa đồng nặng trĩu, ngay cả khi không có cửa nào bạn muốn mở.',h:'Nhận chiếc ghế của Halm.',c:()=>!!S.flags.promoted},
+ {id:'watch',n:'Đồng hồ bỏ túi',d:'Kim giờ đã dừng ở ba giờ sáng. Nhưng bạn vẫn lên dây mỗi tối.',h:'Sống sót 14 ngày ở chế độ vô hạn.',c:()=>S.mode==='endless'&&S.day>=14},
+ {id:'cash',n:'Tờ tiền không đề tên',d:'Tờ giấy bạc nằm dưới khe cửa. Bạn chưa kể với ai nó từ đâu đến.',h:'Nhận phong bì không đề tên (vô hạn).',c:()=>!!S.flags.e2},
+ {id:'scarf',n:'Khăn len của bà hàng xóm',d:'Bà đan nó cho bạn để trả khoản vay tám đồng. Không ai nhắc lại chuyện đó nữa.',h:'Cho hàng xóm vay tiền (vô hạn).',c:()=>!!S.flags.e1}
+];
+const svIcon=(id,sz)=>`<svg viewBox="0 0 64 64" width="${sz||56}" height="${sz||56}" aria-hidden="true">${SVI[id]}</svg>`;
+function loadSv(){try{return JSON.parse(localStorage.getItem('butdo_souv'))||{}}catch(e){return{}}}
+function loadShelf(){try{return JSON.parse(localStorage.getItem('butdo_shelf'))||[]}catch(e){return[]}}
+function saveShelf(a){try{localStorage.setItem('butdo_shelf',JSON.stringify(a))}catch(e){}}
+function checkSouvenirs(){
+  let all=null;
+  SVC.forEach(s=>{
+    let ok=false;try{ok=!!s.c()}catch(e){}
+    if(!ok)return;
+    all=all||loadSv();if(all[s.id])return;
+    all[s.id]=1;
+    try{localStorage.setItem('butdo_souv',JSON.stringify(all))}catch(e){}
+    const sh=loadShelf();if(sh.length<5){sh.push(s.id);saveShelf(sh)}
+    svToast(s);
+  });
+}
+function svToast(s){
+  try{
+    if(typeof document.createElement!=='function'||!document.body)return;
+    const t=document.createElement('div');
+    t.setAttribute('role','status');
+    t.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99;max-width:min(92vw,360px);background:#1d2224;color:#f1ede1;border:1px solid #e8c766;padding:8px 12px;font:600 14px var(--font-b,sans-serif);display:flex;gap:10px;align-items:center;box-shadow:0 4px 16px #0008';
+    t.innerHTML=svIcon(s.id,36)+'<span>Đồ lưu niệm mới: '+esc(s.n)+'</span>';
+    document.body.appendChild(t);setTimeout(()=>{try{t.remove()}catch(e){}},4500);
+  }catch(e){}
+}
+function shelfHTML(){
+  const have=loadSv(),sh=loadShelf().filter(id=>have[id]);
+  if(!sh.length)return '';
+  return `<div class="shelf" style="margin:18px 0 6px"><div style="display:flex;gap:6px;justify-content:center;align-items:flex-end;min-height:62px;padding:0 6px">${sh.map(id=>`<span title="${esc(SVC.find(s=>s.id===id).n)}" style="display:inline-block">${svIcon(id,52)}</span>`).join('')}</div><div style="height:9px;background:linear-gradient(#6b4a2b,#3f2a17);border-radius:1px;box-shadow:0 3px 0 #0003"></div></div>`;
+}
+function vSouv(){
+  const have=loadSv(),sh=loadShelf(),got=SVC.filter(s=>have[s.id]).length;
+  const cards=SVC.map(s=>{
+    if(!have[s.id])return `<div class="card" style="opacity:.6;display:flex;gap:12px;align-items:center"><div style="width:56px;height:56px;display:grid;place-items:center;font:700 28px var(--font-d,serif);color:var(--fg2)">?</div><div><h2 style="margin:0">? ? ?</h2><p class="hint">${esc(s.h)}</p></div></div>`;
+    const on=sh.includes(s.id);
+    return `<div class="card" style="display:flex;gap:12px;align-items:flex-start"><div style="flex:none">${svIcon(s.id,56)}</div><div style="flex:1"><h2 style="margin:0 0 4px">${esc(s.n)}</h2><p class="hint" style="margin:0 0 8px">${esc(s.d)}</p><button class="btn ghost" data-act="shelf" data-id="${s.id}" style="font-size:15px;padding:6px 12px">${on?'Gỡ khỏi kệ':'Trưng bày ở menu'}</button></div></div>`;
+  }).join('');
+  return `<main class="wrap" style="padding-block:28px"><div class="stripe"></div><div class="kick" style="margin-top:14px">Đồ lưu niệm</div><div class="big">Tủ kỷ vật</div><p class="sub" style="font:500 13px var(--font-m);color:var(--fg2)">Đã nhặt ${got}/${SVC.length} · Kệ menu: ${sh.filter(i=>have[i]).length}/5</p>${cards}<button class="btn go" data-act="souvclose" style="width:100%">Quay lại menu</button></main>`;
+}
+
+/* ===== KHUNG CẢNH: ĐẢO CHÍNH ===== */
+const coupLevel=()=>{
+  if(S.mode==='endless')return 0;
+  if(S.flags&&S.flags.ken_serve&&S.day>=10)return 2;
+  if(S.flags&&S.flags.ken_pact&&S.day===9)return 1;
+  return 0;
+};
+let coupT=null,coupCss=false;
+function coupFx(){
+  const lvl=coupLevel();
+  if(lvl<1||!(S.screen==='work'||S.screen==='intro'||S.screen==='ledger')){coupT=null;return}
+  const w=document.querySelector&&document.querySelector('.wallwin');
+  if(lvl>=1)AUD.shot(lvl<2,lvl>=2&&Math.random()<.4?2+Math.floor(Math.random()*4):1);
+  if(w&&w.appendChild){
+    const fl=document.createElement('div');fl.className='cflash';w.appendChild(fl);
+    const n=lvl>=2?7:4,cx=15+Math.random()*70,cy=25+Math.random()*50;
+    for(let i=0;i<n;i++){
+      const sp=document.createElement('i'),ang=Math.random()*360,len=18+Math.random()*34;
+      sp.className='cspark';sp.style.left=cx+'%';sp.style.top=cy+'%';
+      sp.style.setProperty('--a',ang+'deg');sp.style.setProperty('--l',len+'px');
+      w.appendChild(sp);setTimeout(()=>{try{sp.remove()}catch(e){}},700);
+    }
+    setTimeout(()=>{try{fl.remove()}catch(e){}},500);
+  }
+  coupT=setTimeout(coupFx,(lvl>=2?4500:9000)+Math.random()*(lvl>=2?7000:12000));
+}
+function coupSync(){
+  try{
+    if(typeof document.createElement!=='function')return;
+    if(!coupCss){
+      coupCss=true;const st=document.createElement('style');
+      st.textContent='.cflash{position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#ffd9a0cc,#ff8a3a66 45%,transparent 75%);mix-blend-mode:screen;animation:cfl .45s ease-out forwards}@keyframes cfl{0%{opacity:0}12%{opacity:1}30%{opacity:.35}45%{opacity:.8}100%{opacity:0}}.cspark{position:absolute;width:3px;height:14px;background:linear-gradient(#fff,#ffb347,transparent);transform:rotate(var(--a)) translateY(0);transform-origin:0 0;opacity:0;animation:csp .6s ease-out forwards}@keyframes csp{0%{opacity:1;transform:rotate(var(--a)) translateY(0)}100%{opacity:0;transform:rotate(var(--a)) translateY(var(--l))}}@media (prefers-reduced-motion:reduce){.cflash{animation-duration:.01s}.cspark{display:none}}';
+      document.head.appendChild(st);
+    }
+  }catch(e){return}
+  if(coupLevel()>0&&!coupT)coupT=setTimeout(coupFx,2500+Math.random()*3500);
+  if(coupLevel()===0&&coupT){clearTimeout(coupT);coupT=null}
+}
+/* ===== GIAO DIỆN ===== */
+const $app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sub=s=>String(s).replace(/\{nan\}/g,BUL.nan?BUL.nan.v:'0');
+const dv=(D,k)=>typeof D[k]==='function'?D[k]():D[k];
+const fmtT=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}
+function loadSave(){try{const r=localStorage.getItem(SAVE_KEY);return r?JSON.parse(r):null}catch(e){return null}}
+function ensureDesk(){if(!S.desk)S.desk={it:{},anim:null,phase:'idle',z:5,dragged:false,moved:false};if(!S.desk.it)S.desk.it={}}
+function topbar(){
+  const dots=[0,1,2].map(i=>`<i class="${i<S.citesToday?'on':''}"></i>`).join('');
+  return `<div class="bar"><div class="wrap"><div class="d">Ngày ${S.day} · ${dayInfo(S.day).date.split(', ')[0]}<small>${dayInfo(S.day).date.split(', ')[1]} · ${fmtT(S.clock)}</small></div><div class="chips"><button class="pill" data-act="mute" aria-pressed="${!AUD.muted}">Tiếng ${AUD.muted?'tắt':'bật'}</button><span class="pill">${S.money+S.incomeToday-S.fineToday} đ</span><span class="dots" title="Cảnh cáo hôm nay">${dots}</span></div></div></div>`;
+}
+function vTitle(){
+  const sv=loadSave();
+  return `<div class="wrap title"><div class="stripe"></div><div class="sub">NHÂN DÂN ORVENIA · THÁNG MƯỜI MỘT, 1974</div><h1>Bút<br><span>Đỏ</span></h1><p class="lede">Bạn là biên tập viên trực của một nhật báo ở một nước xã hội chủ nghĩa hư cấu. Mọi bài viết, mọi bức ảnh đều phải qua tay bạn. Có những điều được in, có những điều không bao giờ được in, và gia đình bạn cần lương cuối ngày.</p>${shelfHTML()}<div class="row"><button class="btn go" data-act="start">Bắt đầu ca trực</button><button class="btn ghost" data-act="startend">Chế độ vô hạn</button><button class="btn ghost" data-act="souv">Đồ lưu niệm (${Object.keys(loadSv()).length}/${SVC.length})</button><button class="btn ghost" data-act="archive">Lưu trữ kết thúc (${Object.keys(loadEndings()).length}/${ENDCAT.length})</button>${sv&&sv.screen!=='title'&&sv.screen!=='end'?'<button class="btn ghost" data-act="cont">Tiếp tục</button>':''}<button class="btn ghost" data-act="mute" aria-pressed="${!AUD.muted}" style="font-size:16px">Tiếng ${AUD.muted?'tắt':'bật'}</button></div>${loadBest().score?`<div class="sub">Kỷ lục vô hạn: ${loadBest().days} ngày · ${loadBest().score} điểm</div>`:''}<div class="sub">Mười ngày làm việc, hoặc chế độ vô hạn không có hồi kết. Quốc gia, tổ chức và nhân vật trong trò chơi đều là hư cấu.</div></div>`;
+}
+function vIntro(){
+  const D=dayInfo(S.day),nr=rulesFor(S.day).filter(r=>r.from===S.day),nb=blackFor(S.day).filter(b=>b.from===S.day);
+  const prologue=S.day===1&&S.mode!=='endless'?`<p>Orvenia, tháng Mười Một năm 1974. Ba mươi năm sau ngày lập nước, tờ NHÂN DÂN ORVENIA vẫn là tờ báo duy nhất mà cả nước được phép đọc. Mọi con số trên đó phải đẹp, mọi gương mặt trên đó phải tươi.</p>`:'';
+  return `${topbar()}<main class="wrap"><div class="kick">${D.date}</div><div class="big">Ngày ${S.day}</div><p class="sub" style="font:500 13px var(--font-m);color:var(--fg2)">${D.w}</p><div class="story">${prologue}${dv(D,'brief').map(p=>`<p>${esc(p)}</p>`).join('')}</div>${nr.length||nb.length?`<div class="card"><h2>Chỉ thị mới</h2>${nr.map(r=>`<div class="rule"><b>${esc(r.t)}</b><p>${esc(r.d)}</p></div>`).join('')}${nb.map(b=>`<div class="rule"><b>Cấm tên: ${esc(b.name)}</b><p>Không đăng bài của người này, và không nhắc đến tên người này trong bất kỳ bài nào.</p></div>`).join('')}</div>`:''}${(S.introRw&&S.introRw.length)?`<div class="card"><h2>Phần thưởng mới</h2>${S.introRw.map(id=>`<div class="rule"><b>${esc(REW[id].n)}</b><p>${esc(REW[id].d)} Sẽ được dán lên tường.</p></div>`).join('')}</div>`:''}<p class="hint">Hôm nay có ${S.queue.length} phiếu trình duyệt.</p><div class="row" style="margin-top:14px"><button class="btn go" data-act="gowork">Vào ca</button></div></main>`;
+}
+function vBook(){
+  const R=rulesFor(S.day),B=blackFor(S.day),F=Object.keys(BUL).filter(k=>BUL[k].from<=S.day);
+  return `<div class="card"><h2>Chỉ thị đang hiệu lực</h2>${R.map(r=>`<div class="rule"><b>${esc(r.t)}</b>${r.from===S.day?'<span class="new">MỚI</span>':''}<p>${esc(r.d)}</p></div>`).join('')}</div>${B.length?`<div class="card"><h2>Danh sách cấm tên</h2>${B.map(b=>`<div class="rule"><b>${esc(b.name)}</b>${b.from===S.day?'<span class="new">MỚI</span>':''}<p>Không đăng bài của người này, và không nhắc tên trong bài khác.</p></div>`).join('')}</div>`:''}${F.length?`<div class="card"><h2>Bản tin số liệu chính thức</h2><table>${F.map(k=>`<tr><td>${esc(BUL[k].label)}</td><td>${esc(BUL[k].v)} ${esc(BUL[k].unit)}</td></tr>`).join('')}</table></div>`:''}<div class="card"><h2>Quy trình</h2><div class="rule"><p>Chạm vào một câu hoặc bức ảnh để gạch bỏ. DUYỆT cho in phần còn lại, BÁC bỏ cả bài.</p></div><div class="rule"><p>Quyết định đúng: 4 đ. Cắt thừa hoặc bác khi có thể sửa: 2 đ. Hai cảnh cáo đầu mỗi ngày chưa bị phạt, từ cảnh cáo thứ ba phạt 5 đ.</p></div></div>`;
+}
+const STAR='<svg class="st" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15,9 22,9.5 16.5,14 18.5,21.5 12,17.5 5.5,21.5 7.5,14 2,9.5 9,9" fill="#e8c766"/></svg>';
+function bookHTML(open){
+  if(!open)return `<div class="bookc" data-act="bookopen" role="button" tabindex="0" aria-label="Mở sổ tay quy định">${STAR}<div class="bkt">SỔ TAY<br>QUY ĐỊNH</div><div class="bks">Ban Tuyên giáo<br>Lưu hành nội bộ</div></div>`;
+  const R=rulesFor(S.day),B=blackFor(S.day),F=Object.keys(BUL).filter(k=>BUL[k].from<=S.day);
+  const left=`<h2>Chỉ thị đang hiệu lực</h2>${R.map(r=>`<div class="rule"><b>${esc(r.t)}</b>${r.from===S.day?'<span class="new">MỚI</span>':''}<p>${esc(r.d)}</p></div>`).join('')}`;
+  const right=`${B.length?`<h2>Cấm tên</h2>${B.map(b=>`<div class="rule"><b>${esc(b.name)}</b>${b.from===S.day?'<span class="new">MỚI</span>':''}<p>Không đăng bài và không nhắc tên trong bài khác.</p></div>`).join('')}`:''}${F.length?`<h2>Số liệu chính thức</h2><table>${F.map(k=>`<tr><td>${esc(BUL[k].label)}</td><td>${esc(BUL[k].v)} ${esc(BUL[k].unit)}</td></tr>`).join('')}</table>`:''}<h2>Quy trình</h2><div class="rule"><p>Chạm vào câu hoặc ảnh để gạch. DUYỆT cho in phần còn lại, BÁC bỏ cả bài.</p></div><div class="rule"><p>Đúng quy định: 4 đ. Cắt thừa hoặc bác khi sửa được: 2 đ. Hai cảnh cáo đầu mỗi ngày chưa bị phạt, từ cái thứ ba phạt 5 đ.</p></div>`;
+  return `<div class="bookp${S.desk.bookAnim?' anim-open':''}"><div class="bpg"><div class="bph"><span>Chỉ thị · Ngày ${S.day}</span></div><div class="bpb" data-nodrag>${left}</div></div><div class="bsp"></div><div class="bpg"><div class="bph"><span>Tra cứu</span><button data-act="bookclose" aria-label="Đóng sổ tay">Đóng</button></div><div class="bpb" data-nodrag>${right}</div></div></div>`;
+}
+function wallHTML(){
+  const D=S.desk,nw=new Set(S.newRw||[]);
+  const rw=(S.rewards||[]).map(id=>`<div class="item rw" id="it-r_${id}" data-item="r_${id}" data-act="rw" data-id="${id}" role="button" tabindex="0" aria-label="${esc(REW[id].n)}"><div class="inner${nw.has(id)?' anim-pin':''}">${rewSVG(id)}</div></div>`).join('');
+  return `<div id="wall" class="wall"><div class="wallwin">${windowSVG(S.day)}</div><div class="wallport">${portraitSVG()}</div>${rw}<div class="wallcap" id="wallcap" role="status"></div></div>`;
+}
+function vDesk(){
+  ensureDesk();
+  const a=curArt(),c=S.cur,strikes=new Set(c.strikes),D=S.desk,P=D.it;
+  const canOK=strikes.size<a.s.length&&!S.slip;
+  const prog=`<div class="prog">${S.queue.map((_,i)=>`<i class="${i<S.i?'d':i===S.i?'c':''}"></i>`).join('')}</div>`;
+  const drop=D.anim==='drop'?' anim-drop':'';
+  const paper=S.slip?'':`<div class="item" id="it-paper" data-item="paper"><div class="inner${drop}"><article class="paper"><div class="mast">Nhân Dân Orvenia · Phiếu ${S.i+1}/${S.queue.length}</div>
+   <div class="meta"><span>Tác giả: <b>${esc(a.by)}</b></span><span>Mục: <b>${esc(a.slot)}</b></span><span class="full">Nguồn: <b>${esc(a.src)}</b></span></div>
+   <h1 class="hl">${esc(sub(a.h))}</h1>
+   ${a.p?`<figure class="photo ${c.photo?'struck':''}" data-act="photo" role="button" tabindex="0" aria-pressed="${c.photo}">${photoSVG(a.p[0])}<figcaption>${esc(a.p[1])}</figcaption></figure>`:''}
+   ${a.s.map((x,i)=>`<p class="seg ${strikes.has(i)?'struck':''}" data-act="seg" data-i="${i}" role="button" tabindex="0" aria-pressed="${strikes.has(i)}">${esc(sub(x[0]))}</p>`).join('')}
+   ${a.tip&&S.day<=2?`<div class="tip">${esc(a.tip)}</div>`:''}</article></div></div>`;
+  const memo=(!S.slip&&a.memo)?`<div class="item" id="it-memo" data-item="memo"><div class="inner${drop}"><div class="memo"><small>Giấy nhắn kẹp kèm bản thảo</small>${esc(a.memo)}</div></div></div>`:'';
+  const kt=a.ken?(typeof a.ken==='function'?a.ken():a.ken):'';
+  const vslip=(!S.slip&&kt)?`<div class="item" id="it-vslip" data-item="vslip"><div class="inner${drop}"><div class="vslip"><div class="vem">${vultSVG()}</div><small>Tờ giấy kẹp kèm, không ký tên</small><p>${esc(kt)}</p></div></div></div>`:'';
+  const bk=!!(P.book&&P.book.open);
+  const book=`<div class="item" id="it-book" data-item="book" data-open="${bk?1:0}">${bookHTML(bk)}</div>`;
+  const hint=(S.day===1&&S.i<2&&!D.moved&&!S.slip)?'<div class="deskhint">Kéo phiếu, sổ tay và phần thưởng bằng ngón tay. Chạm vào câu hoặc ảnh để gạch.</div>':'';
+  const extras=(S.contact||(a.deno&&S.flags.halm))?`<div class="extra">${S.contact?`<button class="chip ${c.save?'on':''}" data-act="save" aria-pressed="${c.save}">Lén giữ bản thảo khi bác</button>`:''}${a.deno&&S.flags.halm?(c.cd?`<span class="chip warn">Xác nhận tố giác ${esc(a.by)}?</span><button class="chip warn" data-act="denoy">Xác nhận</button><button class="chip" data-act="denon">Hủy</button>`:`<button class="chip warn" data-act="deno">Tố giác tác giả (+12 đ)</button>`):''}</div>`:'';
+  return `${topbar()}${wallHTML()}<div id="table" class="table">${prog}${paper}${memo}${vslip}${book}${hint}</div><div class="dock"><div class="wrap"><button class="btn rej" data-act="rej" ${S.slip?'disabled':''}>Bác</button><button class="btn ok" data-act="ok" ${canOK?'':'disabled'}>Duyệt</button>${extras}</div></div>${S.slip?vSlip():''}`;
+}
+function vSlip(){
+  const r=S.slip,cls=r.stamp==='DUYỆT'?'ok':r.stamp==='BÁC'?'rej':'den';
+  return `<div class="modal"><div class="slip"><div class="stamp ${cls}">${r.stamp}</div><h3>${esc(r.title)}</h3>${r.reasons.length?`<ul>${r.reasons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div class="pay">${r.net>=0?'+':''}${r.net} đ</div>${r.out?`<p class="out">${esc(r.out)}</p>`:''}<button class="btn go" data-act="next" style="width:100%">${S.i+1>=S.queue.length?'Kết thúc ngày':'Phiếu tiếp theo'}</button></div></div>`;
+}
+function famRow(n,k){const v=S.fam[k],c=v<35?'cr':v<65?'lo':'';return `<span>${n}</span><span class="meter"><i class="${c}" style="width:${v}%"></i></span><span>${v}</span>`}
+function vLedger(){
+  const L=S.ledger,D=dayInfo(S.day),bal=ledgerBal(),eve=dv(D,'eve');
+  const row=(k,t,sub)=>L[k]?`<button class="sw ${L.on[k]?'on':'off'}" data-act="sp" data-k="${k}" aria-pressed="${L.on[k]}" ${L.on[k]||bal>=L[k]?'':'disabled'}><span>${t}<small>${sub}</small></span><span>-${L[k]} đ</span></button>`:'';
+  return `${topbar()}<main class="wrap"><div class="kick">Hết ca · ${D.date}</div><div class="big">Sổ chi tiêu</div><div class="card"><div class="led"><span>Còn từ hôm trước</span><span>${S.money} đ</span></div><div class="led"><span>Lương hôm nay</span><span>+${S.incomeToday} đ</span></div>${S.fineToday?`<div class="led"><span>Tiền phạt</span><span>-${S.fineToday} đ</span></div>`:''}</div><div class="card"><h2>Chi tiêu</h2>${row('rent','Tiền thuê nhà','Nếu không đóng, hồ sơ xấu đi')}${row('food','Thức ăn','Cả nhà')}${row('med','Thuốc cho bà Marta','Bà ho nặng')}${row('heat','Than sưởi','Trời dưới 0 độ')}<div class="led t" style="margin-top:10px"><span>Còn lại sau chi tiêu</span><span>${bal} đ</span></div></div>${(S.newRw&&S.newRw.length)?`<div class="card"><h2>Phần thưởng mới</h2>${S.newRw.map(id=>`<div class="rule"><b>${esc(REW[id].n)}</b><p>${esc(REW[id].d)} Sẽ được dán lên tường.</p></div>`).join('')}</div>`:''}<div class="card"><h2>Gia đình</h2><div class="fam">${famRow('Bà Marta','marta')}${famRow('Lena','lena')}${famRow('Tomi','tomi')}</div></div>${eve?`<p class="story"><em>${esc(eve)}</em></p>`:''}<button class="btn go" data-act="lok" style="width:100%">Về nhà</button></main>`;
+}
+function vNight(){
+  const d=nightData(),N=S.night;
+  return `${topbar()}<main class="wrap"><div class="kick">Đêm ${S.day}</div><div class="big">${esc(d.title)}</div><div class="story">${N.stage==='ask'?d.text.map(p=>`<p>${esc(p)}</p>`).join(''):`<p>${esc(N.res)}</p>`}</div>${N.stage==='ask'?d.ch.map((c,i)=>`<button class="choice" data-act="nc" data-i="${i}">${esc(c.t)}</button>`).join(''):`<button class="btn go" data-act="nn" style="width:100%;margin-top:12px">${S.nightQ&&S.nightQ.length?'Tiếp tục':(S.day>=10?'Đến sáng':'Sang ngày mới')}</button>`}</main>`;
+}
+function trustWord(t){return t>=4?'Cao':t>=1?'Còn giữ được':t>=-2?'Mong manh':'Đã mất'}
+function vEnd(){
+  const e=S.ending;
+  return `<main class="wrap" style="padding-block:28px"><div class="stripe"></div><div class="kick" style="margin-top:14px">${esc(e.kick)}${e.isNew?' · KẾT THÚC MỚI':''}</div><div class="big">${esc(e.title)}</div>${e.banner?`<div class="glory" role="heading" aria-level="2">${esc(e.banner)}</div>`:''}${ENDKEY[e.title]?endFig(ENDKEY[e.title][0],ENDKEY[e.title][1],1):''}<div class="story">${e.body.map(p=>`<p>${esc(p)}</p>`).join('')}</div>${e.glory?'<div class="glory"><div class="gm">ORVENIA TỰ DO</div><div class="gd">Số 1 · Thứ Hai, 18 tháng 11 năm 1974</div><div class="gh">Vinh quang cho Orvenia mới</div><div class="gs">Tự do. Dân chủ. Nhân dân làm chủ.</div></div>':''}${e.dam?endFig('dam_'+e.dam,DAMCAP[e.dam],2):''}${e.endless?`<div class="card"><h2>Chế độ vô hạn</h2><div class="led"><span>Số ngày sống sót</span><span>${e.endless.days}</span></div><div class="led"><span>Điểm</span><span>${e.endless.score}</span></div><div class="led"><span>Kỷ lục</span><span>${e.endless.best} (${e.endless.bestDays} ngày)${e.endless.rec?' · MỚI':''}</span></div></div>`:''}<div class="card"><h2>${e.endless?'Ca trực của bạn':'Mười ngày của bạn'}</h2><div class="led"><span>Duyệt đúng quy định</span><span>${S.st.ok+S.st.cut}</span></div><div class="led"><span>Bác đúng</span><span>${S.st.rej}</span></div><div class="led"><span>Làm nửa vời</span><span>${S.st.half}</span></div><div class="led"><span>Cảnh cáo</span><span>${S.cites}</span></div><div class="led"><span>Đã tố giác</span><span>${S.den}</span></div><div class="led"><span>Bản thảo giữ lại</span><span>${S.saved+S.sent}</span></div><div class="led"><span>Lòng tin bạn đọc</span><span>${trustWord(S.trust)}</span></div></div><button class="btn go" data-act="restart" style="width:100%">Chơi lại</button></main>`;
+}
+/* ===== MẶT BÀN: VỊ TRÍ & KÉO THẢ ===== */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const hashR=id=>{let h=0;for(const ch of id)h+=ch.charCodeAt(0);return (h%5)-2};
+function applyItem(el,it){el.style.transform=`translate(${it.x}px,${it.y}px) rotate(${it.rr||0}deg)`;el.style.zIndex=it.z||1}
+function layoutDesk(){
+  const t=document.getElementById('table'),w=document.getElementById('wall');if(!t)return;
+  const D=S.desk,tw=t.clientWidth,th=t.clientHeight,P=D.it,a=curArt();
+  if(!P.paper&&a){const r=hashR(a.id);P.paper={x:Math.max(8,Math.round((tw-Math.min(296,tw-24))/2)),y:30,r0:r,rr:r,z:2}}
+  if(!P.memo)P.memo={x:8,y:Math.max(30,th-128),r0:-5,rr:-5,z:3};
+  if(!P.vslip)P.vslip={x:8,y:Math.max(30,th-196),r0:3,rr:3,z:3};
+  if(!P.book)P.book={x:tw-116,y:th-154,r0:0,rr:0,z:4,open:false};
+  ['paper','memo','vslip','book'].forEach(id=>{
+    const el=t.querySelector('[data-item="'+id+'"]');if(!el)return;const it=P[id];
+    if(id==='book'){it.x=clamp(it.x,6,Math.max(6,tw-el.offsetWidth-6));it.y=clamp(it.y,6,Math.max(6,th-el.offsetHeight-6))}
+    applyItem(el,it);
+  });
+  if(w){
+    const ww=w.clientWidth,wh=w.clientHeight,per=Math.max(2,Math.floor((ww-112-70)/58)),rows=wh>=138?2:1;
+    (S.rewards||[]).forEach((id,k)=>{
+      const key='r_'+id;
+      if(!P[key]){const cap=per*rows,slot=k%cap,row=Math.floor(slot/per),col=slot%per,r=hashR(id)*1.6;P[key]={x:112+col*58+Math.floor(k/cap)*9,y:8+row*70,r0:r,rr:r,z:2+k}}
+      const el=w.querySelector('[data-item="'+key+'"]');if(el)applyItem(el,P[key]);
+    });
+  }
+  if(a&&a.ken&&D.anim==='drop')setTimeout(()=>AUD.flap(),250);
+  D.anim=null;D.bookAnim=false;S.newRw=[];
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#wall .item,#table .item').forEach(e=>e.classList.add('ready'))));
+}
+function setupDesk(){
+  document.querySelectorAll('#wall .item,#table .item').forEach(el=>{
+    el.addEventListener('pointerdown',ev=>{
+      if(ev.button>0||ev.target.closest('[data-nodrag]'))return;
+      const D=S.desk;if(D.phase&&D.phase!=='idle')return;
+      const id=el.dataset.item,it=D.it[id],ct=el.parentElement,onWall=ct.id==='wall';if(!it)return;
+      const sx=ev.clientX,sy=ev.clientY,ox=it.x,oy=it.y;let moved=false;
+      it.z=++D.z;el.style.zIndex=it.z;
+      const mv=e=>{
+        if(e.pointerId!==ev.pointerId)return;
+        const dx=e.clientX-sx,dy=e.clientY-sy;
+        if(!moved){if(Math.hypot(dx,dy)<7)return;moved=true;el.classList.add('drag');D.moved=true;const h=document.querySelector('.deskhint');if(h)h.remove()}
+        const w=el.offsetWidth,hh=el.offsetHeight,m=onWall?26:80;
+        it.x=Math.round(clamp(ox+dx,-w+m,ct.clientWidth-m));
+        it.y=Math.round(clamp(oy+dy,onWall?-8:-hh+m,ct.clientHeight-(onWall?hh*.5:60)));
+        it.rr=(it.r0||0)+clamp((e.clientX-sx)/28,-6,6);
+        applyItem(el,it);
+      };
+      const up=e=>{
+        if(e.pointerId!==ev.pointerId)return;
+        window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);
+        el.classList.remove('drag');
+        if(moved){D.dragged=true;setTimeout(()=>{D.dragged=false},60);it.rr=it.r0||0;applyItem(el,it);persist()}
+      };
+      window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+    });
+  });
+}
+function syncDock(){const b=document.querySelector('.dock [data-act="ok"]');if(b)b.disabled=!!S.slip||S.cur.strikes.length>=curArt().s.length}
+function verdictSeq(kind){
+  const D=S.desk;D.phase='stamp';
+  document.querySelectorAll('.dock button').forEach(b=>b.disabled=true);
+  const paper=document.querySelector('#it-paper .inner'),memo=document.querySelector('#it-memo .inner'),vs=document.querySelector('#it-vslip .inner');
+  if(paper){const st=document.createElement('div');st.className='stampover '+kind;st.textContent=S.slip.stamp;paper.firstElementChild.appendChild(st)}
+  setTimeout(()=>{if(paper)paper.classList.add('anim-fly');if(memo)memo.classList.add('anim-fly');if(vs)vs.classList.add('anim-fly')},560);
+  setTimeout(()=>{D.phase='slip';render()},1090);
+}
+/* ===== VÒNG LẶP RENDER & SỰ KIỆN ===== */
+function render(){
+  if(S.screen==='end')recordEnding(S.ending);
+  checkSouvenirs();
+  const v={title:S.screen==='title'&&showSouv?vSouv:showArchive&&S.screen==='title'?vArchive:vTitle,intro:vIntro,work:vDesk,ledger:vLedger,night:vNight,end:vEnd}[S.screen];
+  const desk=S.screen==='work';
+  if(document.body&&document.body.classList)document.body.classList.toggle('deskmode',desk);
+  $app.className=desk?'deskmode':'';
+  $app.innerHTML=v();
+  if(desk){layoutDesk();setupDesk()}else window.scrollTo(0,0);
+  AUD.scene();coupSync();
+  if(S.screen!=='title'&&S.screen!=='end')persist();
+}
+function goWork(){S.screen='work';S.flags.halm=S.day>=3?1:S.flags.halm||0;ensureDesk();S.desk.it.paper=null;S.desk.it.memo=null;S.desk.it.vslip=null;S.desk.anim='drop';S.desk.phase='idle'}
+$app.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act]');if(!t)return;
+  const act=t.dataset.act;
+  if(S.desk&&S.desk.dragged)return;
+  if(S.screen==='work'&&S.desk&&S.desk.phase==='stamp')return;
+  AUD.init();
+  if(act==='mute'){AUD.toggle();if(!AUD.muted)AUD.click();render();return}
+  if(!['seg','photo','ok','rej','denoy','next'].includes(act))AUD.click();
+  if(act==='souv'){showSouv=true;render();return}
+  if(act==='souvclose'){showSouv=false;render();return}
+  if(act==='shelf'){const id=t.dataset.id,sh=loadShelf(),i=sh.indexOf(id);if(i>=0)sh.splice(i,1);else{if(sh.length>=5)sh.shift();sh.push(id)}saveShelf(sh);render();return}
+  if(act==='archive'){showArchive=true;render();return}
+  if(act==='archiveclose'){showArchive=false;render();return}
+  if(act==='start'){useBul('story');S=fresh();startDay();render();return}
+  if(act==='startend'){S=fresh();S.mode='endless';S.seed=1+Math.floor(Math.random()*99999);startDay();render();return}
+  if(act==='cont'){const sv=loadSave();if(sv){S=sv;resumeMode();ensureDesk();S.desk.phase=S.slip?'slip':'idle';S.desk.anim=null;render()}return}
+  if(act==='restart'){const wasE=S.mode==='endless';useBul('story');S=fresh();if(wasE){S.mode='endless';S.seed=1+Math.floor(Math.random()*99999);startDay();render();return}S.screen='title';render();return}
+  if(act==='gowork'){goWork();render();return}
+  if(act==='rw'){const cap=document.getElementById('wallcap'),r=REW[t.dataset.id];if(cap&&r){cap.textContent=r.n+'. '+r.d;cap.classList.add('on');clearTimeout(window._cap);window._cap=setTimeout(()=>cap.classList.remove('on'),4200)}return}
+  if(act==='bookopen'||act==='bookclose'){const b=S.desk.it.book;if(b){S.desk.bookAnim=act==='bookopen';if(act==='bookopen'){b.cx=b.x;b.cy=b.y}else if(b.cx!=null){b.x=b.cx;b.y=b.cy}b.open=act==='bookopen';S.desk.anim=null;render()}return}
+  if(act==='seg'){const i=+t.dataset.i,a=S.cur.strikes,k=a.indexOf(i);if(k>=0){a.splice(k,1);AUD.unstrike()}else{a.push(i);AUD.strike()}t.classList.toggle('struck',k<0);t.setAttribute('aria-pressed',String(k<0));syncDock();return}
+  if(act==='photo'){S.cur.photo=!S.cur.photo;S.cur.photo?AUD.strike():AUD.unstrike();t.classList.toggle('struck',S.cur.photo);t.setAttribute('aria-pressed',String(S.cur.photo));return}
+  if(act==='save'){S.cur.save=!S.cur.save;t.classList.toggle('on',S.cur.save);t.setAttribute('aria-pressed',String(S.cur.save));return}
+  if(act==='deno'){S.cur.cd=true;S.desk.anim=null;render();return}
+  if(act==='denon'){S.cur.cd=false;S.desk.anim=null;render();return}
+  if(act==='denoy'){if(S.slip)return;decide('den');AUD.stamp('den');verdictSeq('den');return}
+  if(act==='ok'||act==='rej'){if(S.slip)return;decide(act);AUD.verdict(act,S.slip);verdictSeq(act==='ok'?'ok':'rej');return}
+  if(act==='next'){AUD.type();nextArticle();if(S.screen==='work'){S.desk.it.paper=null;S.desk.it.memo=null;S.desk.it.vslip=null;S.desk.anim='drop';S.desk.phase='idle'}render();return}
+  if(act==='sp'){toggleSpend(t.dataset.k);render();return}
+  if(act==='lok'){confirmLedger();render();return}
+  if(act==='nc'){nightChoose(+t.dataset.i);render();return}
+  if(act==='nn'){afterNight();render();return}
+});
+$app.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button][data-act]')){e.preventDefault();e.target.click()}});
+document.addEventListener('pointerdown',()=>{AUD.init();if(S.screen==='title')AUD.scene()},{once:false});
+function boot(data){
+  try{if(data&&data.S&&data.S.screen){S=data.S;resumeMode()}}catch(e){}
+  ensureDesk();S.desk.phase=S.slip?'slip':'idle';S.desk.anim=null;
+  render();
+}
+try{
+  const hot=window.claude&&window.claude.hot;
+  if(hot&&hot.snapshot)hot.snapshot(()=>({S}));
+  if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+}catch(e){boot(null)}
+globalThis.BP={get S(){return S},set S(v){S=v},decide,nextArticle,startDay,goWork,curArt,analyze,toggleSpend,confirmLedger,afterNight,nightChoose,nightData,startLedger,ART,rulesFor,fresh};
+</script>
+
+</body></html>
